@@ -407,6 +407,7 @@
     "shanghai/round/2026-11-29/main/men/1000/semifinal/-/groups": "published",
     "shanghai/round/2026-11-29/main/men/1000/semifinal/-/results": "official",
     "shanghai/round/2026-11-29/main/men/5000/final/-/groups": "published",
+    "shanghai/round/2026-11-29/main/men/5000/final/-/results": "official",
     "shanghai/round/2026-11-29/main/mixed/2000/final/-/groups": "published",
     "shanghai/round/2026-11-29/main/mixed/2000/final/-/results": "official",
     "shanghai/round/2026-11-29/main/women/1500/final/-/groups": "published",
@@ -704,21 +705,6 @@
     "vancouver/time/2026-10-25/repechage/women/500/semifinal/-": "2026-10-26 04:11"
   },
   "events": [
-    {
-      "id": "1d622178857af045",
-      "station": "shanghai",
-      "kind": "time_change",
-      "at": "2026-11-26T13:58:24+00:00",
-      "local_date": "2026-11-27",
-      "round": "heats",
-      "group": null,
-      "repechage": false,
-      "gender": "men",
-      "distance_m": 1000,
-      "format": "individual",
-      "previous": "2026-11-27 07:05",
-      "current": "2026-11-27 15:05"
-    },
     {
       "id": "256554f0b5c2e5d6",
       "station": "shanghai",
@@ -3713,6 +3699,38 @@
       "kind": "rankings",
       "at": "2026-11-29T09:21:13+00:00",
       "changed": true
+    },
+    {
+      "id": "859fb98a657781b8",
+      "station": "shanghai",
+      "at": "2026-11-29T09:51:15+00:00",
+      "local_date": "2026-11-29",
+      "round": "final",
+      "group": "A",
+      "repechage": false,
+      "gender": "men",
+      "distance_m": 5000,
+      "format": "relay",
+      "kind": "results",
+      "china": [],
+      "china_results": [],
+      "podium": [
+        {
+          "rank": 1,
+          "name": "Netherlands",
+          "country": "NED"
+        },
+        {
+          "rank": 2,
+          "name": "Canada",
+          "country": "CAN"
+        },
+        {
+          "rank": 3,
+          "name": "Ain2",
+          "country": "AIN2"
+        }
+      ]
     }
   ]
 }
