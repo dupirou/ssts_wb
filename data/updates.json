@@ -409,6 +409,8 @@
     "shanghai/round/2026-11-29/repechage/men/1000/quarterfinal/-/results": "official",
     "shanghai/round/2026-11-29/repechage/men/1000/semifinal/-/groups": "published",
     "shanghai/round/2026-11-29/repechage/women/1500/quarterfinal/-/groups": "published",
+    "shanghai/round/2026-11-29/repechage/women/1500/quarterfinal/-/results": "official",
+    "shanghai/round/2026-11-29/repechage/women/1500/semifinal/-/groups": "published",
     "shanghai/round/2026-11-29/repechage/women/500/heats/-/groups": "published",
     "shanghai/round/2026-11-29/repechage/women/500/heats/-/results": "official",
     "shanghai/round/2026-11-29/repechage/women/500/quarterfinal/-/groups": "published",
@@ -684,36 +686,6 @@
     "vancouver/time/2026-10-25/repechage/women/500/semifinal/-": "2026-10-26 04:11"
   },
   "events": [
-    {
-      "id": "c2422d7466ca9d57",
-      "station": "shanghai",
-      "kind": "time_change",
-      "at": "2026-11-26T11:01:10+00:00",
-      "local_date": "2026-11-27",
-      "round": "quarterfinal",
-      "group": null,
-      "repechage": false,
-      "gender": "men",
-      "distance_m": 1500,
-      "format": "individual",
-      "previous": "2026-11-27 16:32",
-      "current": "2026-11-27 08:32"
-    },
-    {
-      "id": "cc60dc47c20fa60e",
-      "station": "shanghai",
-      "kind": "time_change",
-      "at": "2026-11-26T11:01:10+00:00",
-      "local_date": "2026-11-27",
-      "round": "preliminaries",
-      "group": null,
-      "repechage": false,
-      "gender": "women",
-      "distance_m": 1000,
-      "format": "individual",
-      "previous": "2026-11-27 10:09",
-      "current": "2026-11-27 02:09"
-    },
     {
       "id": "ccb8465bb9af2e67",
       "station": "shanghai",
@@ -3475,6 +3447,46 @@
         "Jiarui SONG",
         "Li GONG",
         "Xinran WANG"
+      ]
+    },
+    {
+      "id": "cd55273b08d463c3",
+      "station": "shanghai",
+      "at": "2026-11-29T04:31:29+00:00",
+      "local_date": "2026-11-29",
+      "round": "semifinal",
+      "group": null,
+      "repechage": true,
+      "gender": "women",
+      "distance_m": 1500,
+      "format": "individual",
+      "kind": "groups",
+      "heats": 2,
+      "china": [
+        "Jiayan NAN"
+      ]
+    },
+    {
+      "id": "f95a350015e8d549",
+      "station": "shanghai",
+      "at": "2026-11-29T04:31:29+00:00",
+      "local_date": "2026-11-29",
+      "round": "quarterfinal",
+      "group": null,
+      "repechage": true,
+      "gender": "women",
+      "distance_m": 1500,
+      "format": "individual",
+      "kind": "results",
+      "china": [
+        "Jiayan NAN"
+      ],
+      "china_results": [
+        {
+          "name": "Jiayan NAN",
+          "rank": 1,
+          "status": "advanced"
+        }
       ]
     }
   ]
