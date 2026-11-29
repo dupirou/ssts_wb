@@ -331,7 +331,7 @@
     "seoul/time/2026-11-22/repechage/women/500/quarterfinal/-": "2026-11-22 10:16",
     "seoul/time/2026-11-22/repechage/women/500/semifinal/-": "2026-11-22 10:52",
     "shanghai/entries": "b30a2e89c1d49cf8",
-    "shanghai/rankings": "2f1e9e66a604ecee",
+    "shanghai/rankings": "48de901ae89da62d",
     "shanghai/round/2026-11-27/qualifying/men/1000/heats/-/groups": "published",
     "shanghai/round/2026-11-27/qualifying/men/1000/heats/-/results": "official",
     "shanghai/round/2026-11-27/qualifying/men/1000/preliminaries/-/groups": "published",
@@ -401,6 +401,7 @@
     "shanghai/round/2026-11-28/repechage/women/1000/semifinal/-/groups": "published",
     "shanghai/round/2026-11-28/repechage/women/1000/semifinal/-/results": "official",
     "shanghai/round/2026-11-29/main/men/1000/final/-/groups": "published",
+    "shanghai/round/2026-11-29/main/men/1000/final/-/results": "official",
     "shanghai/round/2026-11-29/main/men/1000/quarterfinal/-/groups": "published",
     "shanghai/round/2026-11-29/main/men/1000/quarterfinal/-/results": "official",
     "shanghai/round/2026-11-29/main/men/1000/semifinal/-/groups": "published",
@@ -700,36 +701,6 @@
     "vancouver/time/2026-10-25/repechage/women/500/semifinal/-": "2026-10-26 04:11"
   },
   "events": [
-    {
-      "id": "f6dd4acc73796b8d",
-      "station": "shanghai",
-      "kind": "time_change",
-      "at": "2026-11-26T11:01:10+00:00",
-      "local_date": "2026-11-28",
-      "round": "heats",
-      "group": null,
-      "repechage": true,
-      "gender": "men",
-      "distance_m": 500,
-      "format": "individual",
-      "previous": "2026-11-28 09:30",
-      "current": "2026-11-28 01:30"
-    },
-    {
-      "id": "f7ceb0a45c5a7b0c",
-      "station": "shanghai",
-      "kind": "time_change",
-      "at": "2026-11-26T11:01:10+00:00",
-      "local_date": "2026-11-28",
-      "round": "semifinal",
-      "group": null,
-      "repechage": false,
-      "gender": "women",
-      "distance_m": 3000,
-      "format": "relay",
-      "previous": "2026-11-28 16:18",
-      "current": "2026-11-28 08:18"
-    },
     {
       "id": "febfe7ac795c397e",
       "station": "shanghai",
@@ -3655,6 +3626,52 @@
       "kind": "rankings",
       "at": "2026-11-29T08:01:19+00:00",
       "changed": true
+    },
+    {
+      "id": "09de323194fd69c4",
+      "station": "shanghai",
+      "kind": "rankings",
+      "at": "2026-11-29T08:21:12+00:00",
+      "changed": true
+    },
+    {
+      "id": "9cf9de0bd77b8bbd",
+      "station": "shanghai",
+      "at": "2026-11-29T08:21:12+00:00",
+      "local_date": "2026-11-29",
+      "round": "final",
+      "group": "A",
+      "repechage": false,
+      "gender": "men",
+      "distance_m": 1000,
+      "format": "individual",
+      "kind": "results",
+      "china": [
+        "Long SUN"
+      ],
+      "china_results": [
+        {
+          "name": "Long SUN",
+          "rank": 1
+        }
+      ],
+      "podium": [
+        {
+          "rank": 1,
+          "name": "Jens VAN 'T WOUT",
+          "country": "NED"
+        },
+        {
+          "rank": 2,
+          "name": "William DANDJINOU",
+          "country": "CAN"
+        },
+        {
+          "rank": 3,
+          "name": "Thomas NADALINI",
+          "country": "ITA"
+        }
+      ]
     }
   ]
 }
