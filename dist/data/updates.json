@@ -2,6 +2,49 @@
   "schema_version": 1,
   "events": [
     {
+      "id": "f550ba7c4fabb067",
+      "station": "shanghai",
+      "at": "2026-11-29T04:41:16+00:00",
+      "local_date": "2026-11-29",
+      "round": "quarterfinal",
+      "group": null,
+      "repechage": false,
+      "gender": "men",
+      "distance_m": 1000,
+      "format": "individual",
+      "kind": "groups",
+      "heats": 4,
+      "china": [
+        "孙龙",
+        "王天佑",
+        "张子夏"
+      ]
+    },
+    {
+      "id": "2bfebbc1d9064d06",
+      "station": "shanghai",
+      "at": "2026-11-29T04:41:16+00:00",
+      "local_date": "2026-11-29",
+      "round": "semifinal",
+      "group": null,
+      "repechage": true,
+      "gender": "men",
+      "distance_m": 1000,
+      "format": "individual",
+      "kind": "results",
+      "china": [
+        "张柏浩"
+      ],
+      "china_results": [
+        {
+          "name": "张柏浩",
+          "rank": 2,
+          "status": "out",
+          "name_latin": "Bohao ZHANG"
+        }
+      ]
+    },
+    {
       "id": "f95a350015e8d549",
       "station": "shanghai",
       "at": "2026-11-29T04:31:29+00:00",
@@ -2832,36 +2875,6 @@
       "format": "individual",
       "previous": "2026-11-28 10:27",
       "current": "2026-11-28 02:27"
-    },
-    {
-      "id": "cf4373f039d07952",
-      "station": "shanghai",
-      "kind": "time_change",
-      "at": "2026-11-26T11:01:10+00:00",
-      "local_date": "2026-11-29",
-      "round": "final",
-      "group": null,
-      "repechage": false,
-      "gender": "women",
-      "distance_m": 500,
-      "format": "individual",
-      "previous": "2026-11-29 15:45",
-      "current": "2026-11-29 07:45"
-    },
-    {
-      "id": "ccb8465bb9af2e67",
-      "station": "shanghai",
-      "kind": "time_change",
-      "at": "2026-11-26T11:01:10+00:00",
-      "local_date": "2026-11-29",
-      "round": "quarterfinal",
-      "group": null,
-      "repechage": true,
-      "gender": "women",
-      "distance_m": 1500,
-      "format": "individual",
-      "previous": "2026-11-29 12:02",
-      "current": "2026-11-29 04:02"
     }
   ]
 }
