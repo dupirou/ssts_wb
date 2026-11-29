@@ -403,6 +403,8 @@
     "shanghai/round/2026-11-29/main/men/5000/final/-/groups": "published",
     "shanghai/round/2026-11-29/main/mixed/2000/final/-/groups": "published",
     "shanghai/round/2026-11-29/repechage/men/1000/heats/-/groups": "published",
+    "shanghai/round/2026-11-29/repechage/men/1000/heats/-/results": "official",
+    "shanghai/round/2026-11-29/repechage/men/1000/quarterfinal/-/groups": "published",
     "shanghai/round/2026-11-29/repechage/women/1500/quarterfinal/-/groups": "published",
     "shanghai/round/2026-11-29/repechage/women/500/heats/-/groups": "published",
     "shanghai/round/2026-11-29/repechage/women/500/heats/-/results": "official",
@@ -676,36 +678,6 @@
     "vancouver/time/2026-10-25/repechage/women/500/semifinal/-": "2026-10-26 04:11"
   },
   "events": [
-    {
-      "id": "982e581527899270",
-      "station": "shanghai",
-      "kind": "time_change",
-      "at": "2026-11-26T11:01:10+00:00",
-      "local_date": "2026-11-27",
-      "round": "quarterfinal",
-      "group": null,
-      "repechage": false,
-      "gender": "women",
-      "distance_m": 1500,
-      "format": "individual",
-      "previous": "2026-11-27 15:52",
-      "current": "2026-11-27 07:52"
-    },
-    {
-      "id": "a3ab28506c4f39db",
-      "station": "shanghai",
-      "kind": "time_change",
-      "at": "2026-11-26T11:01:10+00:00",
-      "local_date": "2026-11-27",
-      "round": "heats",
-      "group": null,
-      "repechage": false,
-      "gender": "men",
-      "distance_m": 500,
-      "format": "individual",
-      "previous": "2026-11-27 13:54",
-      "current": "2026-11-27 05:54"
-    },
     {
       "id": "a9107abc73bb6c42",
       "station": "shanghai",
@@ -3451,6 +3423,36 @@
       "kind": "groups",
       "heats": 6,
       "china": []
+    },
+    {
+      "id": "320c9acd543ca32a",
+      "station": "shanghai",
+      "at": "2026-11-29T02:51:12+00:00",
+      "local_date": "2026-11-29",
+      "round": "quarterfinal",
+      "group": null,
+      "repechage": true,
+      "gender": "men",
+      "distance_m": 1000,
+      "format": "individual",
+      "kind": "groups",
+      "heats": 5,
+      "china": []
+    },
+    {
+      "id": "b04324dfdced3c53",
+      "station": "shanghai",
+      "at": "2026-11-29T02:51:12+00:00",
+      "local_date": "2026-11-29",
+      "round": "heats",
+      "group": null,
+      "repechage": true,
+      "gender": "men",
+      "distance_m": 1000,
+      "format": "individual",
+      "kind": "results",
+      "china": [],
+      "china_results": []
     }
   ]
 }
