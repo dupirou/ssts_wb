@@ -2676,7 +2676,12 @@ export function buildFusedCandidatePool({
         const ratings = {};
         for (const id of new Set([...junior.keys(), ...(domestic?.keys() || [])])) {
           if (seniorPool.engine.disciplines.get(dk)?.get(id)?.nStarts > 0) continue;
-          const fused = fusePoolsIVW([junior.get(id), domestic?.get(id)]);
+          const domesticRating = domestic?.get(id);
+          // Doubling variance halves the weight of a lone domestic result in the debut rating.
+          const debutDomesticRating = domesticRating?.count === 1 && !domesticRating.has_cumulative
+            ? { ...domesticRating, sigma: domesticRating.sigma * Math.SQRT2 }
+            : domesticRating;
+          const fused = fusePoolsIVW([junior.get(id), debutDomesticRating]);
           if (fused) ratings[id] = { mu: +fused.mu.toFixed(6), sigma: +fused.sigma.toFixed(6) };
         }
         return [dk, ratings];
