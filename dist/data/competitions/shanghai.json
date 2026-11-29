@@ -2545,8 +2545,8 @@
   "rounds": {
     "status": "available",
     "update_status": "ok",
-    "checked_at": "2026-11-29T07:51:12+00:00",
-    "updated_at": "2026-11-29T07:51:12+00:00",
+    "checked_at": "2026-11-29T08:01:19+00:00",
+    "updated_at": "2026-11-29T08:01:19+00:00",
     "source_urls": [
       "https://www.isu-skating.com/en/short-track/events/eventdetail/isu-short-track-world-tour-4-shanghai/?tab=results_16265&type=16430&round=23620",
       "https://www.isu-skating.com/en/short-track/events/eventdetail/isu-short-track-world-tour-4-shanghai/?tab=results_16265&type=16430&round=23621",
@@ -22718,9 +22718,9 @@
         "group": "A",
         "heat_number": null,
         "heat_label": "Final",
-        "source_start": "2026-11-29T15:47:00.000Z",
-        "result_status": "Start List",
-        "evidence": "official_start_list",
+        "source_start": "2026-11-29T15:51:45.000Z",
+        "result_status": "Official",
+        "evidence": "official_results",
         "has_china": true,
         "source_url": "https://www.isu-skating.com/en/short-track/events/eventdetail/isu-short-track-world-tour-4-shanghai/?tab=results_16265&type=16431&round=23723",
         "participants": [
@@ -22731,8 +22731,8 @@
             "official_skater_id": 7447,
             "helmet_number": 3,
             "starting_position": 1,
-            "rank": null,
-            "result": null,
+            "rank": 1,
+            "result": "42.446",
             "qualification": null,
             "penalty": null
           },
@@ -22743,8 +22743,8 @@
             "official_skater_id": 6159,
             "helmet_number": 1,
             "starting_position": 2,
-            "rank": null,
-            "result": null,
+            "rank": 2,
+            "result": "42.467",
             "qualification": null,
             "penalty": null
           },
@@ -22755,20 +22755,8 @@
             "official_skater_id": 1231,
             "helmet_number": 4,
             "starting_position": 3,
-            "rank": null,
-            "result": null,
-            "qualification": null,
-            "penalty": null
-          },
-          {
-            "athlete_id": "ath-3eaa973ae7925d335ead",
-            "name": "Danae BLAIS",
-            "country": "CAN",
-            "official_skater_id": 743,
-            "helmet_number": 25,
-            "starting_position": 4,
-            "rank": null,
-            "result": null,
+            "rank": 3,
+            "result": "42.584",
             "qualification": null,
             "penalty": null
           },
@@ -22779,11 +22767,23 @@
             "official_skater_id": 6617,
             "helmet_number": 54,
             "starting_position": 5,
-            "rank": null,
-            "result": null,
+            "rank": 4,
+            "result": "42.656",
             "qualification": null,
             "penalty": null,
             "name_latin": "Jiarui SONG"
+          },
+          {
+            "athlete_id": "ath-3eaa973ae7925d335ead",
+            "name": "Danae BLAIS",
+            "country": "CAN",
+            "official_skater_id": 743,
+            "helmet_number": 25,
+            "starting_position": 4,
+            "rank": 5,
+            "result": "1:05.459",
+            "qualification": null,
+            "penalty": null
           }
         ]
       },
@@ -23080,9 +23080,10 @@
   "rankings": {
     "status": "available",
     "update_status": "ok",
-    "checked_at": "2026-11-29T00:01:13+00:00",
-    "updated_at": "2026-11-28T09:31:27+00:00",
+    "checked_at": "2026-11-29T08:01:19+00:00",
+    "updated_at": "2026-11-29T08:01:19+00:00",
     "source_urls": [
+      "https://www.isu-skating.com/en/short-track/events/classification/isu-short-track-world-tour-4-shanghai/16431/",
       "https://www.isu-skating.com/en/short-track/events/classification/isu-short-track-world-tour-4-shanghai/16433/",
       "https://www.isu-skating.com/en/short-track/events/classification/isu-short-track-world-tour-4-shanghai/16435/",
       "https://www.isu-skating.com/en/short-track/events/classification/isu-short-track-world-tour-4-shanghai/16436/"
@@ -23267,6 +23268,66 @@
         "official_details": "1:31.165",
         "source_url": "https://www.isu-skating.com/en/short-track/events/classification/isu-short-track-world-tour-4-shanghai/16433/",
         "name_latin": "Xinran WANG"
+      },
+      {
+        "id": "event/women/500/ath-387545148a759a14a937",
+        "athlete_id": "ath-387545148a759a14a937",
+        "ranking_type": "event",
+        "gender": "women",
+        "distance_m": 500,
+        "format": "individual",
+        "name": "宋佳蕊",
+        "country": "CHN",
+        "rank": 5,
+        "points": null,
+        "official_details": "42.806",
+        "source_url": "https://www.isu-skating.com/en/short-track/events/classification/isu-short-track-world-tour-4-shanghai/16431/",
+        "name_latin": "Jiarui SONG"
+      },
+      {
+        "id": "event/women/500/ath-7526110b176497878d3f",
+        "athlete_id": "ath-7526110b176497878d3f",
+        "ranking_type": "event",
+        "gender": "women",
+        "distance_m": 500,
+        "format": "individual",
+        "name": "公俐",
+        "country": "CHN",
+        "rank": 19,
+        "points": null,
+        "official_details": "43.620",
+        "source_url": "https://www.isu-skating.com/en/short-track/events/classification/isu-short-track-world-tour-4-shanghai/16431/",
+        "name_latin": "Li GONG"
+      },
+      {
+        "id": "event/women/500/ath-f538c26b063aaebfc376",
+        "athlete_id": "ath-f538c26b063aaebfc376",
+        "ranking_type": "event",
+        "gender": "women",
+        "distance_m": 500,
+        "format": "individual",
+        "name": "王欣然",
+        "country": "CHN",
+        "rank": 7,
+        "points": null,
+        "official_details": "42.798",
+        "source_url": "https://www.isu-skating.com/en/short-track/events/classification/isu-short-track-world-tour-4-shanghai/16431/",
+        "name_latin": "Xinran WANG"
+      },
+      {
+        "id": "event/women/500/ath-f5df095326a0281962ea",
+        "athlete_id": "ath-f5df095326a0281962ea",
+        "ranking_type": "event",
+        "gender": "women",
+        "distance_m": 500,
+        "format": "individual",
+        "name": "张珈宁",
+        "country": "CHN",
+        "rank": 9,
+        "points": null,
+        "official_details": "43.205",
+        "source_url": "https://www.isu-skating.com/en/short-track/events/classification/isu-short-track-world-tour-4-shanghai/16431/",
+        "name_latin": "Jianing ZHANG"
       }
     ]
   }
