@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
   "season": "2026-2027",
-  "generated_at": "2026-11-28T08:13:07+00:00",
+  "generated_at": "2026-11-29T00:23:20+00:00",
   "config_version": "2026.27.1",
   "penalty_source": "seoul.json",
   "penalty_target_stop": "shanghai",
   "wrd_as_of": {
-    "men_500": "2026-11-28T08:13:07+00:00",
+    "men_500": "2026-11-29T00:23:20+00:00",
     "men_1000": "2026-11-28T08:13:07+00:00",
-    "men_1500": "2026-11-28T08:13:07+00:00",
+    "men_1500": "2026-11-29T00:23:20+00:00",
     "women_500": "2026-11-28T08:13:07+00:00",
-    "women_1000": "2026-11-28T08:13:07+00:00",
+    "women_1000": "2026-11-29T00:23:20+00:00",
     "women_1500": "2026-11-28T08:13:07+00:00"
   },
   "relay_as_of": {
@@ -1224,14 +1224,16 @@
           "country": "AIN2",
           "gender": "women",
           "max_roster_size": 6,
-          "four_skater_distances": [],
+          "four_skater_distances": [
+            "1000m"
+          ],
           "top40_counts": {
             "500m": 2,
-            "1000m": 2,
+            "1000m": 4,
             "1500m": 2
           },
           "slots_500m": 3,
-          "slots_1000m": 3,
+          "slots_1000m": 4,
           "slots_1500m": 3
         },
         "AUS": {
@@ -1291,7 +1293,7 @@
           ],
           "top40_counts": {
             "500m": 6,
-            "1000m": 6,
+            "1000m": 4,
             "1500m": 6
           },
           "slots_500m": 4,
@@ -1305,7 +1307,7 @@
           "four_skater_distances": [],
           "top40_counts": {
             "500m": 1,
-            "1000m": 0,
+            "1000m": 1,
             "1500m": 1
           },
           "slots_500m": 3,
@@ -1335,7 +1337,7 @@
           ],
           "top40_counts": {
             "500m": 3,
-            "1000m": 2,
+            "1000m": 0,
             "1500m": 0
           },
           "slots_500m": 4,
@@ -1391,7 +1393,7 @@
           "four_skater_distances": [],
           "top40_counts": {
             "500m": 1,
-            "1000m": 1,
+            "1000m": 2,
             "1500m": 1
           },
           "slots_500m": 3,
@@ -1425,7 +1427,7 @@
           ],
           "top40_counts": {
             "500m": 1,
-            "1000m": 1,
+            "1000m": 2,
             "1500m": 3
           },
           "slots_500m": 3,
@@ -1459,7 +1461,7 @@
           ],
           "top40_counts": {
             "500m": 3,
-            "1000m": 5,
+            "1000m": 4,
             "1500m": 4
           },
           "slots_500m": 4,
@@ -1650,9 +1652,9 @@
             "1500m"
           ],
           "top40_counts": {
-            "500m": 1,
+            "500m": 2,
             "1000m": 2,
-            "1500m": 3
+            "1500m": 4
           },
           "slots_500m": 3,
           "slots_1000m": 3,
@@ -1664,9 +1666,9 @@
           "max_roster_size": 6,
           "four_skater_distances": [],
           "top40_counts": {
-            "500m": 0,
+            "500m": 1,
             "1000m": 1,
-            "1500m": 1
+            "1500m": 2
           },
           "slots_500m": 3,
           "slots_1000m": 3,
@@ -1692,9 +1694,9 @@
           "max_roster_size": 6,
           "four_skater_distances": [],
           "top40_counts": {
-            "500m": 1,
+            "500m": 0,
             "1000m": 0,
-            "1500m": 1
+            "1500m": 0
           },
           "slots_500m": 3,
           "slots_1000m": 3,
@@ -1754,7 +1756,7 @@
           "top40_counts": {
             "500m": 5,
             "1000m": 5,
-            "1500m": 4
+            "1500m": 5
           },
           "slots_500m": 4,
           "slots_1000m": 4,
@@ -1770,9 +1772,9 @@
             "1500m"
           ],
           "top40_counts": {
-            "500m": 6,
+            "500m": 4,
             "1000m": 6,
-            "1500m": 3
+            "1500m": 5
           },
           "slots_500m": 4,
           "slots_1000m": 4,
@@ -1826,7 +1828,7 @@
           "max_roster_size": 6,
           "four_skater_distances": [],
           "top40_counts": {
-            "500m": 0,
+            "500m": 1,
             "1000m": 1,
             "1500m": 1
           },
@@ -1856,7 +1858,7 @@
           "top40_counts": {
             "500m": 0,
             "1000m": 0,
-            "1500m": 1
+            "1500m": 0
           },
           "slots_500m": 3,
           "slots_1000m": 3,
@@ -1868,7 +1870,7 @@
           "max_roster_size": 6,
           "four_skater_distances": [],
           "top40_counts": {
-            "500m": 0,
+            "500m": 1,
             "1000m": 1,
             "1500m": 1
           },
@@ -1923,16 +1925,15 @@
           "gender": "men",
           "max_roster_size": 6,
           "four_skater_distances": [
-            "500m",
             "1000m",
             "1500m"
           ],
           "top40_counts": {
-            "500m": 3,
+            "500m": 2,
             "1000m": 3,
             "1500m": 3
           },
-          "slots_500m": 4,
+          "slots_500m": 3,
           "slots_1000m": 4,
           "slots_1500m": 4
         },
@@ -1947,7 +1948,7 @@
           "top40_counts": {
             "500m": 4,
             "1000m": 2,
-            "1500m": 4
+            "1500m": 3
           },
           "slots_500m": 4,
           "slots_1000m": 3,
@@ -1957,15 +1958,17 @@
           "country": "KAZ",
           "gender": "men",
           "max_roster_size": 6,
-          "four_skater_distances": [],
+          "four_skater_distances": [
+            "1500m"
+          ],
           "top40_counts": {
-            "500m": 2,
+            "500m": 1,
             "1000m": 1,
-            "1500m": 2
+            "1500m": 3
           },
           "slots_500m": 3,
           "slots_1000m": 3,
-          "slots_1500m": 3
+          "slots_1500m": 4
         },
         "KOR": {
           "country": "KOR",
@@ -2065,9 +2068,9 @@
             "1500m"
           ],
           "top40_counts": {
-            "500m": 4,
+            "500m": 5,
             "1000m": 5,
-            "1500m": 5
+            "1500m": 3
           },
           "slots_500m": 4,
           "slots_1000m": 4,
@@ -2261,17 +2264,16 @@
           "max_roster_size": 6,
           "four_skater_distances": [
             "500m",
-            "1000m",
-            "1500m"
+            "1000m"
           ],
           "top40_counts": {
             "500m": 4,
             "1000m": 4,
-            "1500m": 3
+            "1500m": 2
           },
           "slots_500m": 4,
           "slots_1000m": 4,
-          "slots_1500m": 4
+          "slots_1500m": 3
         },
         "UZB": {
           "country": "UZB",
@@ -2302,7 +2304,6 @@
         ],
         "world_ranks": {
           "500m": 13,
-          "1000m": 33,
           "1500m": 11
         }
       },
@@ -2317,9 +2318,9 @@
           "500m"
         ],
         "world_ranks": {
-          "500m": 85,
+          "500m": 74,
           "1000m": 111,
-          "1500m": 92
+          "1500m": 88
         }
       },
       {
@@ -2333,9 +2334,9 @@
           "500m"
         ],
         "world_ranks": {
-          "500m": 32,
+          "500m": 28,
           "1000m": 41,
-          "1500m": 98
+          "1500m": 31
         }
       }
     ],
@@ -2349,9 +2350,9 @@
         "blocked_count": 0,
         "blocked_distances": [],
         "world_ranks": {
-          "500m": 10,
+          "500m": 8,
           "1000m": 65,
-          "1500m": 25
+          "1500m": 29
         }
       },
       {
@@ -2363,9 +2364,9 @@
         "blocked_count": 0,
         "blocked_distances": [],
         "world_ranks": {
-          "500m": 4,
+          "500m": 3,
           "1000m": 4,
-          "1500m": 2
+          "1500m": 3
         }
       },
       {
@@ -2377,7 +2378,7 @@
         "blocked_count": 0,
         "blocked_distances": [],
         "world_ranks": {
-          "1000m": 13,
+          "1000m": 9,
           "1500m": 19
         }
       },
@@ -2390,9 +2391,9 @@
         "blocked_count": 0,
         "blocked_distances": [],
         "world_ranks": {
-          "500m": 64,
+          "500m": 83,
           "1000m": 21,
-          "1500m": 26
+          "1500m": 28
         }
       },
       {
@@ -2419,7 +2420,7 @@
         "blocked_distances": [],
         "world_ranks": {
           "500m": 15,
-          "1000m": 4,
+          "1000m": 11,
           "1500m": 6
         }
       },
@@ -2433,7 +2434,7 @@
         "blocked_distances": [],
         "world_ranks": {
           "500m": 26,
-          "1000m": 7,
+          "1000m": 10,
           "1500m": 24
         }
       },
@@ -2446,9 +2447,9 @@
         "blocked_count": 0,
         "blocked_distances": [],
         "world_ranks": {
-          "500m": 53,
+          "500m": 47,
           "1000m": 48,
-          "1500m": 49
+          "1500m": 55
         }
       },
       {
@@ -2460,8 +2461,9 @@
         "blocked_count": 0,
         "blocked_distances": [],
         "world_ranks": {
-          "500m": 49,
-          "1000m": 73
+          "500m": 35,
+          "1000m": 73,
+          "1500m": 79
         }
       },
       {
@@ -2487,9 +2489,9 @@
         "blocked_count": 0,
         "blocked_distances": [],
         "world_ranks": {
-          "500m": 24,
+          "500m": 9,
           "1000m": 27,
-          "1500m": 43
+          "1500m": 41
         }
       },
       {
@@ -2502,7 +2504,7 @@
         "blocked_distances": [],
         "world_ranks": {
           "500m": 52,
-          "1000m": 25,
+          "1000m": 16,
           "1500m": 17
         }
       },
@@ -2515,9 +2517,9 @@
         "blocked_count": 0,
         "blocked_distances": [],
         "world_ranks": {
-          "500m": 8,
+          "500m": 7,
           "1000m": 5,
-          "1500m": 61
+          "1500m": 65
         }
       },
       {
@@ -2542,9 +2544,9 @@
         "blocked_count": 0,
         "blocked_distances": [],
         "world_ranks": {
-          "500m": 65,
+          "500m": 64,
           "1000m": 42,
-          "1500m": 37
+          "1500m": 43
         }
       },
       {
@@ -2556,9 +2558,9 @@
         "blocked_count": 0,
         "blocked_distances": [],
         "world_ranks": {
-          "500m": 29,
+          "500m": 18,
           "1000m": 11,
-          "1500m": 10
+          "1500m": 5
         }
       },
       {
@@ -2570,9 +2572,9 @@
         "blocked_count": 0,
         "blocked_distances": [],
         "world_ranks": {
-          "500m": 23,
+          "500m": 32,
           "1000m": 23,
-          "1500m": 33
+          "1500m": 39
         }
       },
       {
@@ -2585,7 +2587,7 @@
         "blocked_distances": [],
         "world_ranks": {
           "500m": 28,
-          "1000m": 51,
+          "1000m": 47,
           "1500m": 51
         }
       }
