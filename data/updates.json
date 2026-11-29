@@ -403,6 +403,7 @@
     "shanghai/round/2026-11-29/main/men/1000/quarterfinal/-/groups": "published",
     "shanghai/round/2026-11-29/main/men/5000/final/-/groups": "published",
     "shanghai/round/2026-11-29/main/mixed/2000/final/-/groups": "published",
+    "shanghai/round/2026-11-29/main/mixed/2000/final/-/results": "official",
     "shanghai/round/2026-11-29/main/women/1500/semifinal/-/groups": "published",
     "shanghai/round/2026-11-29/main/women/500/quarterfinal/-/groups": "published",
     "shanghai/round/2026-11-29/repechage/men/1000/heats/-/groups": "published",
@@ -690,21 +691,6 @@
     "vancouver/time/2026-10-25/repechage/women/500/semifinal/-": "2026-10-26 04:11"
   },
   "events": [
-    {
-      "id": "e01e1ac40e82bc9c",
-      "station": "shanghai",
-      "kind": "time_change",
-      "at": "2026-11-26T11:01:10+00:00",
-      "local_date": "2026-11-29",
-      "round": "quarterfinal",
-      "group": null,
-      "repechage": true,
-      "gender": "men",
-      "distance_m": 1000,
-      "format": "individual",
-      "previous": "2026-11-29 11:17",
-      "current": "2026-11-29 03:17"
-    },
     {
       "id": "e05a817239cac152",
       "station": "shanghai",
@@ -3514,6 +3500,38 @@
           "name": "Jiayan NAN",
           "rank": 3,
           "status": "out"
+        }
+      ]
+    },
+    {
+      "id": "271ca21ecbdb5b48",
+      "station": "shanghai",
+      "at": "2026-11-29T06:21:11+00:00",
+      "local_date": "2026-11-29",
+      "round": "final",
+      "group": "A",
+      "repechage": false,
+      "gender": "mixed",
+      "distance_m": 2000,
+      "format": "relay",
+      "kind": "results",
+      "china": [],
+      "china_results": [],
+      "podium": [
+        {
+          "rank": 1,
+          "name": "Netherlands",
+          "country": "NED"
+        },
+        {
+          "rank": 2,
+          "name": "Canada",
+          "country": "CAN"
+        },
+        {
+          "rank": 3,
+          "name": "Poland",
+          "country": "POL"
         }
       ]
     }
