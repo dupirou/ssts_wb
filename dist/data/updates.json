@@ -2,6 +2,61 @@
   "schema_version": 1,
   "events": [
     {
+      "id": "bc008e22c6ba0bc2",
+      "station": "shanghai",
+      "at": "2026-11-29T07:11:11+00:00",
+      "local_date": "2026-11-29",
+      "round": "semifinal",
+      "group": null,
+      "repechage": false,
+      "gender": "men",
+      "distance_m": 1000,
+      "format": "individual",
+      "kind": "groups",
+      "heats": 2,
+      "china": [
+        "孙龙"
+      ]
+    },
+    {
+      "id": "362ca825e4e502f9",
+      "station": "shanghai",
+      "at": "2026-11-29T07:11:11+00:00",
+      "local_date": "2026-11-29",
+      "round": "quarterfinal",
+      "group": null,
+      "repechage": false,
+      "gender": "men",
+      "distance_m": 1000,
+      "format": "individual",
+      "kind": "results",
+      "china": [
+        "孙龙",
+        "王天佑",
+        "张子夏"
+      ],
+      "china_results": [
+        {
+          "name": "孙龙",
+          "rank": 3,
+          "status": "advanced",
+          "name_latin": "Long SUN"
+        },
+        {
+          "name": "王天佑",
+          "rank": 5,
+          "status": "out",
+          "name_latin": "Tianyou WANG"
+        },
+        {
+          "name": "张子夏",
+          "rank": 5,
+          "status": "out",
+          "name_latin": "Zixia ZHANG"
+        }
+      ]
+    },
+    {
       "id": "ca226cb8857f550b",
       "station": "shanghai",
       "at": "2026-11-29T07:01:11+00:00",
@@ -2912,36 +2967,6 @@
       "format": "relay",
       "previous": "2026-11-28 12:40",
       "current": "2026-11-28 04:40"
-    },
-    {
-      "id": "e7be106cb79b6a62",
-      "station": "shanghai",
-      "kind": "time_change",
-      "at": "2026-11-26T11:01:10+00:00",
-      "local_date": "2026-11-29",
-      "round": "quarterfinal",
-      "group": null,
-      "repechage": true,
-      "gender": "women",
-      "distance_m": 500,
-      "format": "individual",
-      "previous": "2026-11-29 10:44",
-      "current": "2026-11-29 02:44"
-    },
-    {
-      "id": "e58b0c721c5e89f7",
-      "station": "shanghai",
-      "kind": "time_change",
-      "at": "2026-11-26T11:01:10+00:00",
-      "local_date": "2026-11-29",
-      "round": "final",
-      "group": null,
-      "repechage": false,
-      "gender": "men",
-      "distance_m": 5000,
-      "format": "relay",
-      "previous": "2026-11-29 17:19",
-      "current": "2026-11-29 09:19"
     }
   ]
 }
