@@ -331,7 +331,7 @@
     "seoul/time/2026-11-22/repechage/women/500/quarterfinal/-": "2026-11-22 10:16",
     "seoul/time/2026-11-22/repechage/women/500/semifinal/-": "2026-11-22 10:52",
     "shanghai/entries": "b30a2e89c1d49cf8",
-    "shanghai/rankings": "48de901ae89da62d",
+    "shanghai/rankings": "aa16eb7e1135b653",
     "shanghai/round/2026-11-27/qualifying/men/1000/heats/-/groups": "published",
     "shanghai/round/2026-11-27/qualifying/men/1000/heats/-/results": "official",
     "shanghai/round/2026-11-27/qualifying/men/1000/preliminaries/-/groups": "published",
@@ -410,6 +410,7 @@
     "shanghai/round/2026-11-29/main/mixed/2000/final/-/groups": "published",
     "shanghai/round/2026-11-29/main/mixed/2000/final/-/results": "official",
     "shanghai/round/2026-11-29/main/women/1500/final/-/groups": "published",
+    "shanghai/round/2026-11-29/main/women/1500/final/-/results": "official",
     "shanghai/round/2026-11-29/main/women/1500/semifinal/-/groups": "published",
     "shanghai/round/2026-11-29/main/women/1500/semifinal/-/results": "official",
     "shanghai/round/2026-11-29/main/women/500/final/-/groups": "published",
@@ -703,36 +704,6 @@
     "vancouver/time/2026-10-25/repechage/women/500/semifinal/-": "2026-10-26 04:11"
   },
   "events": [
-    {
-      "id": "0d26f207ececd78c",
-      "station": "shanghai",
-      "kind": "time_change",
-      "at": "2026-11-26T13:58:24+00:00",
-      "local_date": "2026-11-28",
-      "round": "quarterfinal",
-      "group": null,
-      "repechage": true,
-      "gender": "men",
-      "distance_m": 1500,
-      "format": "individual",
-      "previous": "2026-11-28 03:30",
-      "current": "2026-11-28 11:30"
-    },
-    {
-      "id": "1cc5416c8ff07096",
-      "station": "shanghai",
-      "kind": "time_change",
-      "at": "2026-11-26T13:58:24+00:00",
-      "local_date": "2026-11-28",
-      "round": "semifinal",
-      "group": null,
-      "repechage": true,
-      "gender": "men",
-      "distance_m": 1500,
-      "format": "individual",
-      "previous": "2026-11-28 04:10",
-      "current": "2026-11-28 12:10"
-    },
     {
       "id": "1d622178857af045",
       "station": "shanghai",
@@ -3696,6 +3667,52 @@
           "status": "out"
         }
       ]
+    },
+    {
+      "id": "45b59380805cce01",
+      "station": "shanghai",
+      "at": "2026-11-29T09:21:13+00:00",
+      "local_date": "2026-11-29",
+      "round": "final",
+      "group": "A",
+      "repechage": false,
+      "gender": "women",
+      "distance_m": 1500,
+      "format": "individual",
+      "kind": "results",
+      "china": [
+        "Jianing ZHANG"
+      ],
+      "china_results": [
+        {
+          "name": "Jianing ZHANG",
+          "rank": 5
+        }
+      ],
+      "podium": [
+        {
+          "rank": 1,
+          "name": "Courtney SARAULT",
+          "country": "CAN"
+        },
+        {
+          "rank": 2,
+          "name": "Elisa CONFORTOLA",
+          "country": "ITA"
+        },
+        {
+          "rank": 3,
+          "name": "Ann-Sophie BACHAND",
+          "country": "CAN"
+        }
+      ]
+    },
+    {
+      "id": "4643f2b535f7e9c7",
+      "station": "shanghai",
+      "kind": "rankings",
+      "at": "2026-11-29T09:21:13+00:00",
+      "changed": true
     }
   ]
 }
