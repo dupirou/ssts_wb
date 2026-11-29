@@ -409,7 +409,9 @@
     "shanghai/round/2026-11-29/main/men/5000/final/-/groups": "published",
     "shanghai/round/2026-11-29/main/mixed/2000/final/-/groups": "published",
     "shanghai/round/2026-11-29/main/mixed/2000/final/-/results": "official",
+    "shanghai/round/2026-11-29/main/women/1500/final/-/groups": "published",
     "shanghai/round/2026-11-29/main/women/1500/semifinal/-/groups": "published",
+    "shanghai/round/2026-11-29/main/women/1500/semifinal/-/results": "official",
     "shanghai/round/2026-11-29/main/women/500/final/-/groups": "published",
     "shanghai/round/2026-11-29/main/women/500/final/-/results": "official",
     "shanghai/round/2026-11-29/main/women/500/quarterfinal/-/groups": "published",
@@ -701,36 +703,6 @@
     "vancouver/time/2026-10-25/repechage/women/500/semifinal/-": "2026-10-26 04:11"
   },
   "events": [
-    {
-      "id": "febfe7ac795c397e",
-      "station": "shanghai",
-      "kind": "time_change",
-      "at": "2026-11-26T11:01:10+00:00",
-      "local_date": "2026-11-28",
-      "round": "quarterfinal",
-      "group": null,
-      "repechage": true,
-      "gender": "women",
-      "distance_m": 1000,
-      "format": "individual",
-      "previous": "2026-11-28 10:45",
-      "current": "2026-11-28 02:45"
-    },
-    {
-      "id": "038e590ebb8e6a76",
-      "station": "shanghai",
-      "kind": "time_change",
-      "at": "2026-11-26T13:58:24+00:00",
-      "local_date": "2026-11-29",
-      "round": "final",
-      "group": null,
-      "repechage": false,
-      "gender": "men",
-      "distance_m": 1000,
-      "format": "individual",
-      "previous": "2026-11-29 08:04",
-      "current": "2026-11-29 16:04"
-    },
     {
       "id": "0d26f207ececd78c",
       "station": "shanghai",
@@ -3670,6 +3642,58 @@
           "rank": 3,
           "name": "Thomas NADALINI",
           "country": "ITA"
+        }
+      ]
+    },
+    {
+      "id": "5578c48ee9e3205a",
+      "station": "shanghai",
+      "at": "2026-11-29T08:41:11+00:00",
+      "local_date": "2026-11-29",
+      "round": "final",
+      "group": "A",
+      "repechage": false,
+      "gender": "women",
+      "distance_m": 1500,
+      "format": "individual",
+      "kind": "groups",
+      "heats": 2,
+      "china": [
+        "Jianing ZHANG"
+      ]
+    },
+    {
+      "id": "fb4f780c5da8be3a",
+      "station": "shanghai",
+      "at": "2026-11-29T08:41:11+00:00",
+      "local_date": "2026-11-29",
+      "round": "semifinal",
+      "group": null,
+      "repechage": false,
+      "gender": "women",
+      "distance_m": 1500,
+      "format": "individual",
+      "kind": "results",
+      "china": [
+        "Jianing ZHANG",
+        "Jiarui SONG",
+        "Yan ZHANG"
+      ],
+      "china_results": [
+        {
+          "name": "Jianing ZHANG",
+          "rank": 2,
+          "status": "advanced"
+        },
+        {
+          "name": "Jiarui SONG",
+          "rank": 5,
+          "status": "out"
+        },
+        {
+          "name": "Yan ZHANG",
+          "rank": 6,
+          "status": "out"
         }
       ]
     }

@@ -2,6 +2,61 @@
   "schema_version": 1,
   "events": [
     {
+      "id": "fb4f780c5da8be3a",
+      "station": "shanghai",
+      "at": "2026-11-29T08:41:11+00:00",
+      "local_date": "2026-11-29",
+      "round": "semifinal",
+      "group": null,
+      "repechage": false,
+      "gender": "women",
+      "distance_m": 1500,
+      "format": "individual",
+      "kind": "results",
+      "china": [
+        "张珈宁",
+        "宋佳蕊",
+        "张延"
+      ],
+      "china_results": [
+        {
+          "name": "张珈宁",
+          "rank": 2,
+          "status": "advanced",
+          "name_latin": "Jianing ZHANG"
+        },
+        {
+          "name": "宋佳蕊",
+          "rank": 5,
+          "status": "out",
+          "name_latin": "Jiarui SONG"
+        },
+        {
+          "name": "张延",
+          "rank": 6,
+          "status": "out",
+          "name_latin": "Yan ZHANG"
+        }
+      ]
+    },
+    {
+      "id": "5578c48ee9e3205a",
+      "station": "shanghai",
+      "at": "2026-11-29T08:41:11+00:00",
+      "local_date": "2026-11-29",
+      "round": "final",
+      "group": "A",
+      "repechage": false,
+      "gender": "women",
+      "distance_m": 1500,
+      "format": "individual",
+      "kind": "groups",
+      "heats": 2,
+      "china": [
+        "张珈宁"
+      ]
+    },
+    {
       "id": "9cf9de0bd77b8bbd",
       "station": "shanghai",
       "at": "2026-11-29T08:21:12+00:00",
@@ -3021,36 +3076,6 @@
       "format": "individual",
       "previous": "2026-11-28 03:30",
       "current": "2026-11-28 11:30"
-    },
-    {
-      "id": "038e590ebb8e6a76",
-      "station": "shanghai",
-      "kind": "time_change",
-      "at": "2026-11-26T13:58:24+00:00",
-      "local_date": "2026-11-29",
-      "round": "final",
-      "group": null,
-      "repechage": false,
-      "gender": "men",
-      "distance_m": 1000,
-      "format": "individual",
-      "previous": "2026-11-29 08:04",
-      "current": "2026-11-29 16:04"
-    },
-    {
-      "id": "febfe7ac795c397e",
-      "station": "shanghai",
-      "kind": "time_change",
-      "at": "2026-11-26T11:01:10+00:00",
-      "local_date": "2026-11-28",
-      "round": "quarterfinal",
-      "group": null,
-      "repechage": true,
-      "gender": "women",
-      "distance_m": 1000,
-      "format": "individual",
-      "previous": "2026-11-28 10:45",
-      "current": "2026-11-28 02:45"
     }
   ]
 }
