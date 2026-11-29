@@ -407,9 +407,11 @@
     "shanghai/round/2026-11-29/main/mixed/2000/final/-/groups": "published",
     "shanghai/round/2026-11-29/main/mixed/2000/final/-/results": "official",
     "shanghai/round/2026-11-29/main/women/1500/semifinal/-/groups": "published",
+    "shanghai/round/2026-11-29/main/women/500/final/-/groups": "published",
     "shanghai/round/2026-11-29/main/women/500/quarterfinal/-/groups": "published",
     "shanghai/round/2026-11-29/main/women/500/quarterfinal/-/results": "official",
     "shanghai/round/2026-11-29/main/women/500/semifinal/-/groups": "published",
+    "shanghai/round/2026-11-29/main/women/500/semifinal/-/results": "official",
     "shanghai/round/2026-11-29/repechage/men/1000/heats/-/groups": "published",
     "shanghai/round/2026-11-29/repechage/men/1000/heats/-/results": "official",
     "shanghai/round/2026-11-29/repechage/men/1000/quarterfinal/-/groups": "published",
@@ -695,36 +697,6 @@
     "vancouver/time/2026-10-25/repechage/women/500/semifinal/-": "2026-10-26 04:11"
   },
   "events": [
-    {
-      "id": "e88e10dbcdab6a11",
-      "station": "shanghai",
-      "kind": "time_change",
-      "at": "2026-11-26T11:01:10+00:00",
-      "local_date": "2026-11-28",
-      "round": "semifinal",
-      "group": null,
-      "repechage": false,
-      "gender": "mixed",
-      "distance_m": 2000,
-      "format": "relay",
-      "previous": "2026-11-28 12:40",
-      "current": "2026-11-28 04:40"
-    },
-    {
-      "id": "f4100a88aeb5eab8",
-      "station": "shanghai",
-      "kind": "time_change",
-      "at": "2026-11-26T11:01:10+00:00",
-      "local_date": "2026-11-29",
-      "round": "final",
-      "group": null,
-      "repechage": false,
-      "gender": "mixed",
-      "distance_m": 2000,
-      "format": "relay",
-      "previous": "2026-11-29 14:05",
-      "current": "2026-11-29 06:05"
-    },
     {
       "id": "f46ced65ea525d40",
       "station": "shanghai",
@@ -3589,6 +3561,60 @@
       "heats": 2,
       "china": [
         "Long SUN"
+      ]
+    },
+    {
+      "id": "3d134198f792dd80",
+      "station": "shanghai",
+      "at": "2026-11-29T07:17:45+00:00",
+      "local_date": "2026-11-29",
+      "round": "final",
+      "group": "A",
+      "repechage": false,
+      "gender": "women",
+      "distance_m": 500,
+      "format": "individual",
+      "kind": "groups",
+      "heats": 2,
+      "china": [
+        "Jianing ZHANG",
+        "Jiarui SONG",
+        "Xinran WANG"
+      ]
+    },
+    {
+      "id": "46d0a44b58c800b6",
+      "station": "shanghai",
+      "at": "2026-11-29T07:17:45+00:00",
+      "local_date": "2026-11-29",
+      "round": "semifinal",
+      "group": null,
+      "repechage": false,
+      "gender": "women",
+      "distance_m": 500,
+      "format": "individual",
+      "kind": "results",
+      "china": [
+        "Jianing ZHANG",
+        "Jiarui SONG",
+        "Xinran WANG"
+      ],
+      "china_results": [
+        {
+          "name": "Jianing ZHANG",
+          "rank": 5,
+          "status": "final_b"
+        },
+        {
+          "name": "Jiarui SONG",
+          "rank": 3,
+          "status": "advanced"
+        },
+        {
+          "name": "Xinran WANG",
+          "rank": 4,
+          "status": "final_b"
+        }
       ]
     }
   ]
