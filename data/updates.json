@@ -405,6 +405,8 @@
     "shanghai/round/2026-11-29/repechage/men/1000/heats/-/groups": "published",
     "shanghai/round/2026-11-29/repechage/men/1000/heats/-/results": "official",
     "shanghai/round/2026-11-29/repechage/men/1000/quarterfinal/-/groups": "published",
+    "shanghai/round/2026-11-29/repechage/men/1000/quarterfinal/-/results": "official",
+    "shanghai/round/2026-11-29/repechage/men/1000/semifinal/-/groups": "published",
     "shanghai/round/2026-11-29/repechage/women/1500/quarterfinal/-/groups": "published",
     "shanghai/round/2026-11-29/repechage/women/500/heats/-/groups": "published",
     "shanghai/round/2026-11-29/repechage/women/500/heats/-/results": "official",
@@ -680,36 +682,6 @@
     "vancouver/time/2026-10-25/repechage/women/500/semifinal/-": "2026-10-26 04:11"
   },
   "events": [
-    {
-      "id": "b0d38bcd1a4c8c54",
-      "station": "shanghai",
-      "kind": "time_change",
-      "at": "2026-11-26T11:01:10+00:00",
-      "local_date": "2026-11-27",
-      "round": "heats",
-      "group": null,
-      "repechage": false,
-      "gender": "men",
-      "distance_m": 1500,
-      "format": "individual",
-      "previous": "2026-11-27 11:40",
-      "current": "2026-11-27 03:40"
-    },
-    {
-      "id": "b647f71c04adeba3",
-      "station": "shanghai",
-      "kind": "time_change",
-      "at": "2026-11-26T11:01:10+00:00",
-      "local_date": "2026-11-28",
-      "round": "final",
-      "group": null,
-      "repechage": false,
-      "gender": "men",
-      "distance_m": 1500,
-      "format": "individual",
-      "previous": "2026-11-28 16:49",
-      "current": "2026-11-28 08:49"
-    },
     {
       "id": "be775b085d633b23",
       "station": "shanghai",
@@ -3457,6 +3429,46 @@
       "kind": "groups",
       "heats": 2,
       "china": []
+    },
+    {
+      "id": "6f35d1b36f711098",
+      "station": "shanghai",
+      "at": "2026-11-29T03:41:14+00:00",
+      "local_date": "2026-11-29",
+      "round": "quarterfinal",
+      "group": null,
+      "repechage": true,
+      "gender": "men",
+      "distance_m": 1000,
+      "format": "individual",
+      "kind": "results",
+      "china": [
+        "Bohao ZHANG"
+      ],
+      "china_results": [
+        {
+          "name": "Bohao ZHANG",
+          "rank": 1,
+          "status": "advanced"
+        }
+      ]
+    },
+    {
+      "id": "f56090e4eaa2aa36",
+      "station": "shanghai",
+      "at": "2026-11-29T03:41:14+00:00",
+      "local_date": "2026-11-29",
+      "round": "semifinal",
+      "group": null,
+      "repechage": true,
+      "gender": "men",
+      "distance_m": 1000,
+      "format": "individual",
+      "kind": "groups",
+      "heats": 2,
+      "china": [
+        "Bohao ZHANG"
+      ]
     }
   ]
 }
