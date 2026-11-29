@@ -2,6 +2,70 @@
   "schema_version": 1,
   "events": [
     {
+      "id": "ca226cb8857f550b",
+      "station": "shanghai",
+      "at": "2026-11-29T07:01:11+00:00",
+      "local_date": "2026-11-29",
+      "round": "semifinal",
+      "group": null,
+      "repechage": false,
+      "gender": "women",
+      "distance_m": 500,
+      "format": "individual",
+      "kind": "groups",
+      "heats": 2,
+      "china": [
+        "张珈宁",
+        "宋佳蕊",
+        "王欣然"
+      ]
+    },
+    {
+      "id": "2d33d6a77bf39e06",
+      "station": "shanghai",
+      "at": "2026-11-29T07:01:11+00:00",
+      "local_date": "2026-11-29",
+      "round": "quarterfinal",
+      "group": null,
+      "repechage": false,
+      "gender": "women",
+      "distance_m": 500,
+      "format": "individual",
+      "kind": "results",
+      "china": [
+        "张珈宁",
+        "宋佳蕊",
+        "公俐",
+        "王欣然"
+      ],
+      "china_results": [
+        {
+          "name": "张珈宁",
+          "rank": 3,
+          "status": "advanced",
+          "name_latin": "Jianing ZHANG"
+        },
+        {
+          "name": "宋佳蕊",
+          "rank": 2,
+          "status": "advanced",
+          "name_latin": "Jiarui SONG"
+        },
+        {
+          "name": "公俐",
+          "rank": 5,
+          "status": "out",
+          "name_latin": "Li GONG"
+        },
+        {
+          "name": "王欣然",
+          "rank": 2,
+          "status": "advanced",
+          "name_latin": "Xinran WANG"
+        }
+      ]
+    },
+    {
       "id": "271ca21ecbdb5b48",
       "station": "shanghai",
       "at": "2026-11-29T06:21:11+00:00",
@@ -2878,36 +2942,6 @@
       "format": "relay",
       "previous": "2026-11-29 17:19",
       "current": "2026-11-29 09:19"
-    },
-    {
-      "id": "e080a199a03e091d",
-      "station": "shanghai",
-      "kind": "time_change",
-      "at": "2026-11-26T11:01:10+00:00",
-      "local_date": "2026-11-28",
-      "round": "heats",
-      "group": null,
-      "repechage": true,
-      "gender": "men",
-      "distance_m": 1500,
-      "format": "individual",
-      "previous": "2026-11-28 09:52",
-      "current": "2026-11-28 01:52"
-    },
-    {
-      "id": "e05a817239cac152",
-      "station": "shanghai",
-      "kind": "time_change",
-      "at": "2026-11-26T11:01:10+00:00",
-      "local_date": "2026-11-28",
-      "round": "final",
-      "group": null,
-      "repechage": false,
-      "gender": "women",
-      "distance_m": 3000,
-      "format": "relay",
-      "previous": "2026-11-28 17:10",
-      "current": "2026-11-28 09:10"
     }
   ]
 }
