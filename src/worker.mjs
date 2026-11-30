@@ -1,4 +1,5 @@
 import {privateAnalysis} from './private-analysis.mjs';
+import {forecastHost, serveForecastPage} from './forecast-page.mjs';
 
 /** Read-only API over the last validated official snapshot. No upstream scraping per visit. */
 const resources = new Set(['entries', 'rounds', 'results', 'rankings', 'penalties']);
@@ -176,6 +177,10 @@ async function scheduled(controller, env, ctx) {
 
 async function handleRequest(request, env, preparedRounds) {
   const url = new URL(request.url);
+  if (url.hostname === forecastHost) return serveForecastPage(request, env, preparedRounds);
+  if (/^\/forecast(?:\/|$)/.test(url.pathname)) {
+    return new Response(null, {status: 404});
+  }
   if (url.pathname === '/internal/analysis') return privateAnalysis(request, env, preparedRounds);
   if (url.pathname === '/internal/heartbeat') return acceptHeartbeat(request, env);
   if (url.pathname === '/data/quota_roster/chn_roster_forecast.json') {

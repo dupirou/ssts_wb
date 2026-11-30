@@ -1,0 +1,138 @@
+:root {
+  color-scheme: light;
+  font-family: Inter, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  color: #162e41;
+  background: #eef3f7;
+  font-variant-numeric: tabular-nums;
+}
+* {
+  box-sizing: border-box;
+}
+main {
+  width: min(52rem, 100% - 2rem);
+  margin: 2rem auto 4rem;
+}
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+h1,
+h2,
+p {
+  margin: 0;
+}
+h1 {
+  font-size: clamp(1.5rem, 5vw, 2.4rem);
+  letter-spacing: -0.04em;
+}
+h2 {
+  font-size: 1rem;
+}
+header p,
+.status {
+  color: #415b70;
+  font-size: 0.875rem;
+}
+.controls,
+section {
+  padding: 1rem;
+  border: 1px solid #d5e1eb;
+  border-radius: 0.9rem;
+  background: #fff;
+}
+.switch,
+.fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.55rem;
+}
+.switch {
+  padding: 0.25rem;
+  background: #eef3f7;
+  border-radius: 0.6rem;
+}
+button,
+select {
+  font: inherit;
+  color: inherit;
+  min-height: 2.55rem;
+}
+button {
+  border: 0;
+  border-radius: 0.45rem;
+  background: transparent;
+  cursor: pointer;
+}
+button[aria-pressed='true'] {
+  color: #fff;
+  background: #15547d;
+}
+.fields {
+  margin-top: 0.8rem;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+}
+label {
+  display: grid;
+  gap: 0.3rem;
+  font-size: 0.81rem;
+  color: #415b70;
+}
+select {
+  width: 100%;
+  border: 1px solid #bccddc;
+  border-radius: 0.45rem;
+  background: #fff;
+  padding: 0 0.4rem;
+}
+.status {
+  margin: 0.9rem 0;
+}
+#heats {
+  display: grid;
+  gap: 0.75rem;
+}
+table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  margin-top: 0.5rem;
+  font-size: 0.875rem;
+}
+th,
+td {
+  padding: 0.48rem 0.25rem;
+  text-align: right;
+  border-top: 1px solid #e8eef3;
+  overflow-wrap: anywhere;
+}
+th:first-child,
+td:first-child {
+  text-align: left;
+  width: 44%;
+}
+thead th {
+  font-size: 0.75rem;
+  color: #415b70;
+}
+.country {
+  display: block;
+  font-size: 0.7rem;
+  color: #415b70;
+}
+@media (max-width: 420px) {
+  main {
+    width: calc(100% - 1rem);
+    margin-top: 1rem;
+  }
+  .controls,
+  section {
+    padding: 0.7rem;
+  }
+  th,
+  td {
+    font-size: 0.8rem;
+  }
+}
