@@ -1761,8 +1761,9 @@
       clearUI();
       for (const heat of groups) {
         const head = heatHeads.get(heat.id);
-        if (head && (heat.heatPace || heat.qualificationRule?.code)) {
+        if (head && (heat.replay || heat.heatPace || heat.qualificationRule?.code)) {
           const metaParts = [];
+          if (heat.replay) metaParts.push('赛前回算');
           if (PACE_LABELS[heat.heatPace?.pace_label]) {
             metaParts.push(PACE_LABELS[heat.heatPace.pace_label]);
           }

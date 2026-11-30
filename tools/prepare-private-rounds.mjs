@@ -1,5 +1,5 @@
 // Run before Wrangler bundles the Worker. Forecasts stay outside the public assets directory.
-import { mkdir, readFile, rename, writeFile } from 'node:fs/promises';
+import { mkdir, readdir, readFile, rename, writeFile } from 'node:fs/promises';
 import { report } from '../src/private-analysis.mjs';
 
 const dist = new URL('../dist/', import.meta.url);
@@ -28,8 +28,13 @@ for (const station of stations.filter(s => s.date_end >= day)) {
     if (groups.length) rounds[key] = groups;
   }
 }
+const archiveDir = new URL('../data/forecast-archive/', import.meta.url);
+const archive = {};
+for (const file of (await readdir(archiveDir)).filter(name => /^\d{4}-\d{2}-\d{2}\.json$/.test(name)).sort()) {
+  Object.assign(archive, JSON.parse(await readFile(new URL(file, archiveDir), 'utf8')));
+}
 const source = "import { createWorker } from '../src/worker.mjs';\n" +
-  'export default createWorker(' + JSON.stringify({ day, rounds }) + ');\n';
+  'export default createWorker(' + JSON.stringify({ day, rounds, archive }) + ');\n';
 await mkdir(new URL('.', output), { recursive: true });
 const temp = new URL(output.href + '.tmp');
 await writeFile(temp, source);
