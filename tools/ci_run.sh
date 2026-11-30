@@ -27,7 +27,10 @@ case "${1:-}" in
     python tools/quota_engine.py
     node tools/build_quota_roster.mjs --skip-backtest
     ;;
-  build) python tools/build.py ;;
+  build)
+    python tools/build.py
+    node tools/archive-forecasts.mjs
+    ;;
   test) npm ci --ignore-scripts; run_tests ;;
   test-installed) run_tests ;;
   all)
@@ -44,6 +47,7 @@ case "${1:-}" in
     python tools/quota_engine.py
     node tools/build_quota_roster.mjs --skip-backtest
     python tools/build.py
+    node tools/archive-forecasts.mjs
     npm ci --ignore-scripts
     run_tests
     ;;

@@ -588,12 +588,11 @@ async function reportV2({ env, calendar, stations, sets, gender, distance, round
   });
 }
 
-export async function report(env, gender, distance, roundKey) {
+export async function report(env, gender, distance, roundKey, today = new Date().toISOString().slice(0, 10)) {
   const [calendar, state] = await Promise.all([
     asset(env, '/data/calendar.json'),
     optionalAsset(env, '/data/prediction_state.json'),
   ]);
-  const today = new Date().toISOString().slice(0, 10);
   const next = calendar.stations.find((s) => s.date_end >= today);
   const stations = calendar.stations.filter((s) => s.date_start <= today || s.id === next?.id);
   const sets = await Promise.all(

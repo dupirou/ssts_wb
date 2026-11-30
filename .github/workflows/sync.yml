@@ -120,7 +120,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           stage_updates() {
             git add dist web tools tests
-            git add data/competitions data/distance_entries data/updates.json
+            git add data/competitions data/distance_entries data/forecast-archive data/updates.json
             if [ -f data/world_tour_rankings.json ]; then git add data/world_tour_rankings.json; fi
             if [ -d data/penalties ]; then git add data/penalties; fi
             if [ -d data/quota_roster ]; then git add data/quota_roster; fi
