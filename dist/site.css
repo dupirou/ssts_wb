@@ -5803,6 +5803,12 @@ td.time {
 .penalty-details li > span {
   flex: 1 1 13rem;
 }
+.show-forecast .result-value {
+  display: none;
+}
+.show-forecast .result-person {
+  grid-template-columns: 2.4rem minmax(0, 1fr);
+}
 .analysis-controls {
   margin-bottom: 12px;
 }

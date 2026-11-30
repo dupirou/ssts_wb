@@ -1,5 +1,5 @@
 import {privateAnalysis} from './private-analysis.mjs';
-import {forecastHost, serveForecastPage} from './forecast-page.mjs';
+import {forecastHost, serveRoundForecast} from './forecast-page.mjs';
 
 /** Read-only API over the last validated official snapshot. No upstream scraping per visit. */
 const resources = new Set(['entries', 'rounds', 'results', 'rankings', 'penalties']);
@@ -177,9 +177,11 @@ async function scheduled(controller, env, ctx) {
 
 async function handleRequest(request, env, preparedRounds) {
   const url = new URL(request.url);
-  if (url.hostname === forecastHost) return serveForecastPage(request, env, preparedRounds);
-  if (/^\/forecast(?:\/|$)/.test(url.pathname)) {
-    return new Response(null, {status: 404});
+  if (url.hostname === forecastHost) {
+    if (url.pathname === '/api/forecast') return serveRoundForecast(request, env, preparedRounds);
+    if (/^\/(?:roster(?:\/|$)|roster-page\.js$|data\/quota_roster(?:\/|$)|internal(?:\/|$))/.test(url.pathname)) {
+      return new Response(null, {status: 404});
+    }
   }
   if (url.pathname === '/internal/analysis') return privateAnalysis(request, env, preparedRounds);
   if (url.pathname === '/internal/heartbeat') return acceptHeartbeat(request, env);
@@ -260,7 +262,16 @@ async function handleRequest(request, env, preparedRounds) {
 }
 
 export function createWorker(preparedRounds) {
-  return { scheduled, fetch: (request, env) => handleRequest(request, env, preparedRounds) };
+  return {
+    scheduled,
+    async fetch(request, env) {
+      const response = await handleRequest(request, env, preparedRounds);
+      if (new URL(request.url).hostname !== forecastHost) return response;
+      const headers = new Headers(response.headers);
+      headers.set('X-Robots-Tag', 'noindex, nofollow');
+      return new Response(response.body, {status: response.status, statusText: response.statusText, headers});
+    },
+  };
 }
 
 export default createWorker();
