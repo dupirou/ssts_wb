@@ -2,13 +2,14 @@
 (function () {
   'use strict';
   const site = (window.SSTS = window.SSTS || {});
+  const publicForecast = location.hostname === 'forecast.fusu.uk';
   const sections = [
     { id: 'home', label: '首页', href: '/', icon: 'home' },
     { id: 'events', label: '赛事', href: '/events/', icon: 'calendar' },
     { id: 'results', label: '成绩', href: '/results/', icon: 'history' },
     { id: 'athletes', label: '运动员', href: '/athletes/', icon: 'people' },
     { id: 'roster', label: '阵容', href: '/roster/', icon: 'roster' }
-  ];
+  ].filter((section) => !publicForecast || section.id !== 'roster');
   function resolve(input) {
     const url = new URL(input.href || input, location.origin);
     const path = url.pathname.replace(/\/+$/, '') || '/';
@@ -69,5 +70,5 @@
       )
     );
   }
-  site.navigation = { sections, resolve, eventHref, render };
+  site.navigation = { sections, resolve, eventHref, render, publicForecast };
 })();

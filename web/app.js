@@ -11,6 +11,7 @@
   const now = () => Date.now() + skew;
   const BJ = 'Asia/Shanghai';
   const DAY = 86400000;
+  const publicForecast = window.SSTS.navigation.publicForecast;
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* ---------- DOM helpers ---------- */
@@ -956,6 +957,7 @@
         body: JSON.stringify(data)
       });
     body.prepend(controls);
+    let predicting = false;
     function clearUI() {
       for (const cell of cells.values()) {
         cell.metrics.hidden = true;
@@ -1197,6 +1199,7 @@
               chip('预计最终第', person.expectedFinalPlace.toFixed(1), 'is-primary');
             else chip('预计 B 组第', person.expectedPlace.toFixed(1), 'is-primary');
           } else {
+            if (publicForecast && person.first != null) chip('小组第一', percent(person.first));
             if (person.totalAdvance != null)
               chip('晋级', percent(person.totalAdvance), advTier(person.totalAdvance));
             else if (person.direct != null)
@@ -1230,21 +1233,23 @@
       const cacheKey = round.round_key + '|' + round.gender + '|' + round.distance_m;
       const cached = analysisCache.get(cacheKey);
       if (cached && Date.now() - cached.at < ANALYSIS_CACHE_TTL) {
-        renderRoundGroups(cached.groups);
+        showForecast(cached.groups);
         return;
       }
       message.textContent = '正在加载预测…';
       if (!controls.querySelector('form, .analysis-lock-bar')) {
         controls.replaceChildren(message);
       }
-      const response = await call({
-        action: 'round',
-        roundKey: round.round_key,
-        gender: round.gender,
-        distance: round.distance_m
-      });
-      if (!dialog.open) return;
-      if ([401, 404].includes(response.status)) {
+      const response = publicForecast
+        ? await fetch('/api/forecast?' + new URLSearchParams({ round: round.round_key }))
+        : await call({
+            action: 'round',
+            roundKey: round.round_key,
+            gender: round.gender,
+            distance: round.distance_m
+          });
+      if (!dialog.open || (publicForecast && !predicting)) return;
+      if (!publicForecast && [401, 404].includes(response.status)) {
         rememberAnalysis(false);
         clearUI();
         controls.replaceChildren();
@@ -1252,8 +1257,57 @@
       }
       if (!response.ok) throw new Error();
       const groups = await response.json();
+      if (!dialog.open || (publicForecast && !predicting)) return;
       analysisCache.set(cacheKey, { groups, at: Date.now() });
+      showForecast(groups);
+    }
+    function showForecast(groups) {
       renderRoundGroups(groups);
+      if (
+        publicForecast &&
+        !groups.some((group) => group.people.some((person) => person.first != null))
+      ) {
+        message.textContent = '本轮暂无预测。';
+        controls.append(message);
+      }
+    }
+    if (publicForecast) {
+      const results = h('button', { type: 'button', class: 'analysis-btn', text: '正式成绩' });
+      const forecast = h('button', { type: 'button', class: 'analysis-btn', text: '预测' });
+      const toggle = h(
+        'div',
+        { class: 'analysis-controls', role: 'group', 'aria-label': '比赛详情视图' },
+        results,
+        ' ',
+        forecast
+      );
+      controls.before(toggle);
+      function setView(showPrediction) {
+        predicting = showPrediction;
+        results.setAttribute('aria-pressed', String(!predicting));
+        forecast.setAttribute('aria-pressed', String(predicting));
+        results.classList.toggle('is-primary', !predicting);
+        forecast.classList.toggle('is-primary', predicting);
+        body.classList.toggle('show-forecast', predicting);
+        for (const rank of body.querySelectorAll('.result-rank[data-lane]')) {
+          rank.textContent = predicting ? rank.dataset.lane : rank.dataset.rank;
+          rank.title = predicting ? '出发位' : '名次';
+        }
+        if (predicting) {
+          loadRound().catch(() => {
+            if (!predicting) return;
+            message.textContent = '预测暂时无法加载';
+            controls.replaceChildren(message);
+          });
+        } else {
+          clearUI();
+          controls.replaceChildren();
+        }
+      }
+      results.addEventListener('click', () => setView(false));
+      forecast.addEventListener('click', () => setView(true));
+      setView(!body.querySelector('.result-value'));
+      return;
     }
     function toggleLockBar() {
       if (controls.querySelector('.analysis-lock-bar')) {
@@ -1347,8 +1401,9 @@
     const cells = new Map();
     const heatHeads = new Map();
     const label = eventName(r) + ' · ' + roundName(r);
+    const individual = r.format === 'individual';
     const trigger =
-      r.format === 'individual'
+      individual && !publicForecast
         ? h('button', {
             type: 'button',
             text: label,
@@ -1394,8 +1449,8 @@
             (p.penalty.infringement_code ? ' · ' + p.penalty.infringement_code : '') +
             ' 判罚'
           : p.result || '—';
-        const metrics = trigger ? h('div', { class: 'analysis-metrics', hidden: true }) : null;
-        const analysis = trigger
+        const metrics = individual ? h('div', { class: 'analysis-metrics', hidden: true }) : null;
+        const analysis = individual
           ? h('div', { class: 'analysis-cell tiny faint', hidden: true })
           : null;
         if (analysis)
@@ -1411,7 +1466,9 @@
             h('span', {
               class: 'result-rank num',
               text: results ? (p.rank ?? '—') : (p.starting_position ?? '—'),
-              title: results ? '名次' : '出发位'
+              title: results ? '名次' : '出发位',
+              'data-lane': publicForecast && results ? String(p.starting_position ?? '—') : null,
+              'data-rank': publicForecast && results ? String(p.rank ?? '—') : null
             }),
             h(
               'div',
@@ -1478,7 +1535,7 @@
     });
     document.body.append(dialog);
     dialog.showModal();
-    if (trigger) attachAnalysis(dialog, body, trigger, r, cells, heatHeads);
+    if (individual) attachAnalysis(dialog, body, trigger, r, cells, heatHeads);
   }
 
   /* ---------- season page ---------- */
