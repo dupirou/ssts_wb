@@ -56,8 +56,14 @@ class CompetitionTests(unittest.TestCase):
         reskate = dict(copy_final, source_start='2026-11-21T18:00:00Z')
         revision = dict(copy_final, participants=[dict(country='CHN', rank=1, result='4:12.680')])
         expected = [final, other_group, reskate, revision]
-        self.assertEqual(sync.unique_final_heats([final, copy_final, *expected[1:]]), expected)
+        self.assertEqual(sync.data.unique_final_heats([final, copy_final, *expected[1:]]), expected)
         self.assertEqual(final['participants'][0]['penalty']['infringement_code'], 'R1')
+
+    def test_seoul_final_aliases_share_a_published_race(self):
+        raw = data.load_snapshot('seoul')['rounds']['items']
+        published = data.unique_final_heats(raw)
+        ids = {'isu-heat-21348', 'isu-heat-21360'}
+        self.assertEqual(len([h for h in published if h['id'] in ids]), 1)
 
     def test_relay_event_classification_is_distinct_from_world_tour(self):
         page = """Vancouver 2026

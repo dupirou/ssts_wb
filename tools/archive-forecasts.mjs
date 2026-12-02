@@ -1,27 +1,14 @@
 import { execFileSync } from 'node:child_process';
-import { mkdir, readFile, rename, writeFile } from 'node:fs/promises';
-import { report } from '../src/private-analysis.mjs';
+import { mkdir, rename, writeFile } from 'node:fs/promises';
+import { forecastRound, loadForecastData } from '../src/private-analysis.mjs';
+import { archivedRound } from '../src/forecast-archive.mjs';
 import { publicPrediction } from '../src/forecast-page.mjs';
 
-const dist = new URL('../dist/', import.meta.url);
+import { readOptional, readAsset, requiredAsset } from './forecast-data.mjs';
 const archive = new URL('../data/forecast-archive/', import.meta.url);
 const historical = process.argv.includes('--backfill');
 const now = Date.now();
-const assets = new Map();
-
-async function readOptional(url) {
-  try {
-    return JSON.parse(await readFile(url, 'utf8'));
-  } catch (error) {
-    if (error.code === 'ENOENT') return null;
-    throw error;
-  }
-}
-
-function readAsset(path) {
-  if (!assets.has(path)) assets.set(path, readOptional(new URL('.' + path, dist)));
-  return assets.get(path);
-}
+const contexts = new Map();
 
 const roundsPath = station => '/data/competitions/' + station.id + '/rounds.json';
 const schedulePath = station => '/data/' + station.id + '.json';
@@ -93,19 +80,20 @@ for (const station of calendar.stations) {
     const saved = dates.get(day);
     const entry = times.get(round);
     const complete = heats.every(official);
+    const existing = archivedRound(saved[round]);
+    if (complete && existing?.mode === 'pre_race') continue;
     const lineup = heats.every(startList);
-    const cutoff = complete
-      ? Math.min(...heats.map(heat => heatTime(heat, entry)))
-      : Date.parse(entry?.utc_start);
+    const cutoff = Math.min(...heats.map(heat => heatTime(heat, entry)));
     if (!Number.isFinite(cutoff)) continue;
-    if (complete && saved[round]?.length === heats.length && heats.every(heat =>
-      saved[round].some(group => group.id === heat.id &&
+    if (complete && existing && heats.every(heat =>
+      existing.groups.some(group => group.id === heat.id &&
         heat.participants.every(p => p.result === 'DNS' || group.people.some(q => p.athlete_id === q.id)),
       ))) continue;
     if (!complete && (!lineup || now >= cutoff)) continue;
     if (!state?.through_timestamp_utc || Date.parse(state.through_timestamp_utc) >= cutoff) continue;
 
     let input = snapshot;
+    let lineupSource = 'official_start_list';
     if (complete) {
       let previous;
       for (const candidate of snapshots) {
@@ -121,6 +109,7 @@ for (const station of calendar.stations) {
         }
       }
       if (previous) snapshotCount++;
+      lineupSource = previous ? 'archived_start_list' : 'result_lineup';
       const before = [];
       for (const heat of snapshot.items) {
         if (heat.round_key === round || heat.format !== 'individual') continue;
@@ -138,17 +127,20 @@ for (const station of calendar.stations) {
       input = { ...snapshot, items: [...before, ...pending] };
     }
 
-    const env = { ASSETS: { async fetch(url) {
-      const value = url.pathname === path ? input : await readAsset(url.pathname);
-      return value == null ? new Response(null, { status: 404 }) : Response.json(value);
-    } } };
+    if (!contexts.has(day)) contexts.set(day, await loadForecastData(requiredAsset, readAsset, day));
+    const context = contexts.get(day);
+    const sets = context.stations.map((s, i) => s.id === station.id ? input : context.sets[i]);
     const [{ gender, distance_m }] = heats;
-    const groups = publicPrediction(await report(env, gender, distance_m, round, day), complete);
+    const groups = publicPrediction(await forecastRound({ ...context, sets }, gender, distance_m, round), complete);
     if (groups.length !== heats.length || groups.some(group => !group.people.some(p => p.first != null))) {
       throw new Error('Incomplete forecast for ' + station.id + ' ' + round);
     }
-    if (JSON.stringify(saved[round]) === JSON.stringify(groups)) continue;
-    saved[round] = groups;
+    const mode = complete ? 'replay' : 'pre_race';
+    const generatedAt = Date.now();
+    if (!complete && generatedAt >= cutoff) continue;
+    if (existing?.mode === mode && existing.lineupSource === lineupSource &&
+        JSON.stringify(existing.groups) === JSON.stringify(groups)) continue;
+    saved[round] = { mode, generatedAt: new Date(generatedAt).toISOString(), lineupSource, groups };
     changed.add(day);
     if (complete) replayCount++;
     else savedCount++;

@@ -5,7 +5,7 @@ import {JSDOM} from 'jsdom';
 
 const file = async name => readFile(new URL('../' + name, import.meta.url), 'utf8');
 const [html, script, snapshot, schedule, calendar] = await Promise.all([
-  file('web/index.html'), Promise.all(['ui', 'navigation', 'results-model', 'results-store', 'results-compare', 'results', 'portal', 'app'].map(name => file('web/' + name + '.js'))).then(parts => parts.join('\n')), file('data/competitions/vancouver.json').then(JSON.parse),
+  file('web/index.html'), Promise.all(['ui', 'navigation', 'results-model', 'results-store', 'results-compare', 'results', 'portal', 'round-detail', 'app'].map(name => file('web/' + name + '.js'))).then(parts => parts.join('\n')), file('data/competitions/vancouver.json').then(JSON.parse),
   file('dist/data/vancouver.json').then(JSON.parse),
   file('dist/data/calendar.json').then(JSON.parse),
 ]);
@@ -94,6 +94,7 @@ test('CHN rows list each heat once with an approximate time and open the officia
   assert.equal(row.querySelectorAll('.notes-cell a').length, 0);
   await settle(dom, () => row.querySelector('.competition-open'));
   row.querySelector('.competition-open').click();
+  await settle(dom, () => d.querySelector('dialog[open]'));
   const dialog = d.querySelector('dialog[open]');
   assert.doesNotMatch(dialog.textContent, /出发位 \d|已列入分组/);
   // Groups carry no '分组' tag; once racing starts a heat may show its result status, and only that.
@@ -116,6 +117,7 @@ test('a round shows its published qualification rule, in the row and in the grou
   assert.equal(d.querySelectorAll('.qual').length, 1, 'rounds without a published rule show none');
   await settle(dom, () => row.querySelector('.competition-open'));
   row.querySelector('.competition-open').click();
+  await settle(dom, () => d.querySelector('dialog[open]'));
   assert.match(d.querySelector('dialog[open] .qual-rule').textContent, /^2Q\+6q每组前 2 名/);
 });
 
@@ -166,6 +168,7 @@ test('a relay team in the group dialog lists the skaters ISU names', async t => 
   const row = d.getElementById('r-' + relay.id);
   await settle(dom, () => row.querySelector('.competition-open'));
   row.querySelector('.competition-open').click();
+  await settle(dom, () => d.querySelector('dialog[open]'));
   const teams = [...d.querySelectorAll('dialog[open] .result-person')];
   assert.equal(teams[0].querySelector('.result-members').textContent, 'Ann TEST\u00a0· Bea TEST');
   assert.equal(teams[1].querySelector('.result-members'), null, 'no line until ISU names the skaters');
@@ -212,6 +215,7 @@ test('official heat opens participant results and penalties without HTML injecti
   const d=dom.window.document;
   assert.equal(d.querySelectorAll('.competition-open').length,1);
   d.querySelector('.competition-open').click();
+  await settle(dom, () => d.querySelector('dialog[open]'));
   const dialog=d.querySelector('dialog[open]');
   assert.ok(dialog);
   assert.equal(dialog.querySelectorAll('.result-person').length,2);

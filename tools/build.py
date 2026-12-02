@@ -32,6 +32,7 @@ BUNDLE = 'site.js'
 BUNDLES = {
     BUNDLE: ('ui.js', 'navigation.js', 'portal.js', 'app.js'),
     'results-page.js': ('results-model.js', 'results-store.js', 'results-compare.js', 'results.js'),
+    'round-detail.js': ('round-detail.js',),
     'roster-page.js': ('roster.js',),
 }
 SCRIPTS = tuple(name for scripts in BUNDLES.values() for name in scripts)

@@ -338,46 +338,6 @@ def collect_event_classifications(body, config, api_fetcher, heats, problems):
     return results
 
 
-def unique_final_heats(items):
-    """ISU sometimes publishes the same final under both Final and Finals, with distinct IDs."""
-    finals = {}
-    unique = []
-    for heat in items:
-        if heat['id'].startswith('isu-heat-') and heat.get('round') == 'final' and heat.get('source_start'):
-            key = (heat['gender'], heat['distance_m'], heat['format'], heat['group'], heat['source_start'])
-            # Preserve re-skates and revisions with different lineups, times, ranks or publication status.
-            details = {k: v for k, v in heat.items() if k not in ('id', 'source_url', 'round_label')}
-            participants = []
-            for participant in heat['participants']:
-                row = dict(participant)
-                if row.get('members'):
-                    row['members'] = [dict(m, name=m['name'].casefold()) for m in row['members']]
-                if row.get('penalty'):
-                    row['penalty'] = dict(row['penalty'], infringement_code=None)
-                participants.append(row)
-            details['participants'] = participants
-            copies = finals.setdefault(key, [])
-            for previous, kept in copies:
-                if previous != details:
-                    continue
-                for old, new in zip(kept['participants'], heat['participants']):
-                    if not new.get('penalty'):
-                        continue
-                    code = new['penalty'].get('infringement_code')
-                    saved = old['penalty'].get('infringement_code')
-                    if code and saved and saved != code:
-                        raise ValueError(f'Conflicting referee codes for duplicate final {key}')
-                    if code and not saved:
-                        old['penalty'] = dict(new['penalty'])
-                break
-            else:
-                copies.append((details, heat))
-                unique.append(heat)
-            continue
-        unique.append(heat)
-    return unique
-
-
 def update_dataset(dataset, items, urls, now, published_at=None):
     if not items:
         return
@@ -472,8 +432,6 @@ def sync_event(event_id, config, fetcher=fetch, now=None, directory=data.DATA, a
             merged = {p['id']: p for p in snapshot[kind]['items'] if p['source_url'] not in replaced_sources}
             merged.update({p['id']: p for p in proposed})
             items = sorted(merged.values(), key=lambda i: i['id'])
-            if kind == 'rounds':
-                items = unique_final_heats(items)
             update_dataset(snapshot[kind], items, [p['source_url'] for p in items], now)
         elif snapshot[kind]['items']:
             snapshot[kind].update(

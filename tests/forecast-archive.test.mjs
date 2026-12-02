@@ -20,3 +20,14 @@ test('finished races retain their forecast on the independent site', async () =>
   assert.ok(groups.some(group => group.people.some(person => person.medals?.length === 3)));
   assert.equal((await worker.fetch(new Request('https://stss.fusu.uk' + query), env)).status, 404);
 });
+
+test('new pre-race records serve the same public group array as legacy records', async () => {
+  const round = '2026-12-04/main/men/500/heats/-';
+  const groups = [{ id: 'heat', people: [{ id: 'skater', first: 0.75 }] }];
+  const archive = { [round]: { mode: 'pre_race', lineupSource: 'official_start_list',
+    generatedAt: '2026-12-04T00:10:00Z', groups } };
+  const worker = createWorker({ archive });
+  const response = await worker.fetch(new Request('https://forecast.fusu.uk/api/forecast?' +
+    new URLSearchParams({ round })), {});
+  assert.deepEqual(await response.json(), groups);
+});

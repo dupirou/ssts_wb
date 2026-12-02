@@ -1,5 +1,7 @@
 import {roundForecast} from './private-analysis.mjs';
 
+import { archivedRound } from './forecast-archive.mjs';
+
 export const forecastHost = 'forecast.fusu.uk';
 
 const roundPattern = /^\d{4}-\d{2}-\d{2}\/(?:qualifying|repechage|main)\/(men|women)\/(500|1000|1500)\/(?:preliminaries|heats|quarterfinal|semifinal|final)\/[AB-]$/;
@@ -25,8 +27,8 @@ export async function serveRoundForecast(request, env, preparedRounds) {
   const match = roundPattern.exec(roundKey || '');
   if (!match || url.searchParams.getAll('round').length !== 1) return Response.json({error: 'invalid_round'}, {status: 400, headers});
   try {
-    const saved = preparedRounds?.archive?.[roundKey];
-    const predictions = saved ?? publicPrediction(
+    const saved = archivedRound(preparedRounds?.archive?.[roundKey]);
+    const predictions = saved?.groups ?? publicPrediction(
       await roundForecast(env, preparedRounds, match[1], Number(match[2]), roundKey),
     );
     const responseHeaders = {...headers, 'Cache-Control': 'public, max-age=60'};
