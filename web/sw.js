@@ -6,6 +6,7 @@ const CACHE = 'ssts-' + VERSION;
 const SHELL = [
   './',
   './site.js',
+  './round-detail.js',
   './site.css',
   './manifest.webmanifest',
   './icons/icon-192.png',

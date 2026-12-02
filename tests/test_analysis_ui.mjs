@@ -7,7 +7,7 @@ const file = async (name) => readFile(new URL('../' + name, import.meta.url), 'u
 const [html, script, css, snapshot, schedule, calendar] = await Promise.all([
   file('web/index.html'),
   Promise.all(
-    ['ui', 'navigation', 'results-model', 'results-store', 'results-compare', 'results', 'portal', 'app'].map((name) =>
+    ['ui', 'navigation', 'results-model', 'results-store', 'results-compare', 'results', 'portal', 'round-detail', 'app'].map((name) =>
       file('web/' + name + '.js')
     )
   ).then((parts) => parts.join('\n')),

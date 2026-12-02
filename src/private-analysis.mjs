@@ -269,7 +269,7 @@ function finalAFieldSize(sets, roundKey) {
   return null;
 }
 
-async function reportV2({ env, calendar, stations, sets, gender, distance, roundKey, selected, hasForecast, stats, china, state }) {
+async function reportV2({ optional, calendar, stations, sets, gender, distance, roundKey, selected, hasForecast, stats, china, state }) {
   const season = calendar.season || '2026/27';
   const pendingItems = selected.filter(hasForecast);
   const completedInRound = selected.filter(
@@ -302,7 +302,6 @@ async function reportV2({ env, calendar, stations, sets, gender, distance, round
   for (const [i, set] of sets.entries()) {
     const station = stations[i];
     for (const heat of set.items || []) {
-      if (heat.format !== 'individual' || heat.gender !== gender) continue;
       if (heat.evidence !== 'official_results' || heat.result_status?.toLowerCase() !== 'official') continue;
       if (heat.round_key === roundKey) continue;
       const ts = heat.source_start || (heat.local_date ? `${heat.local_date}T00:00:00Z` : '');
@@ -317,7 +316,7 @@ async function reportV2({ env, calendar, stations, sets, gender, distance, round
   const priorStations = new Set(incrementalHeats.map(item => item.station));
   if (firstStation) priorStations.add(firstStation);
   const debutRatings = new Map(await Promise.all([...priorStations].map(async station => {
-    const snapshot = await optionalAsset(env, '/data/quota_roster/debut/' + station.id + '.json');
+    const snapshot = await optional('/data/quota_roster/debut/' + station.id + '.json');
     return [station.id, snapshot?.as_of_date < station.date_start ? snapshot.ratings : null];
   })));
   const useForm = /\/main\/.*\/(?:quarterfinal|semifinal)\//.test(roundKey) && [500, 1000, 1500].includes(distance);
@@ -355,7 +354,7 @@ async function reportV2({ env, calendar, stations, sets, gender, distance, round
   if (form.size) scaledTheta.push(advanceFormWeight[distance]);
   let qRule = { code: null, big_q: 0, small_q_planned: 0, small_q_from_place: 0 };
   if (firstStation) {
-    const schedule = await optionalAsset(env, '/data/' + firstStation.id + '.json');
+    const schedule = await optional('/data/' + firstStation.id + '.json');
     const ruleCode = schedule?.entries?.find((e) => e.round_key === roundKey)?.qualification?.code;
     if (ruleCode) qRule = parseQualificationRule(ruleCode);
   }
@@ -398,7 +397,7 @@ async function reportV2({ env, calendar, stations, sets, gender, distance, round
   for (const [i, set] of sets.entries()) {
     if (stations[i].id !== firstStation?.id) continue;
     for (const h of set.items || []) {
-      if (h.gender !== gender || h.distance_m !== distance || h.format !== 'individual') continue;
+      if (h.distance_m !== distance) continue;
       if (/^rep\.\s*semi/i.test(String(h.round_label || ''))) {
         for (const p of h.participants || []) {
           if (p.qualification === 'Q' || p.qualification === 'q' || String(p.qualification || '').startsWith('ADV')) {
@@ -588,16 +587,38 @@ async function reportV2({ env, calendar, stations, sets, gender, distance, round
   });
 }
 
-export async function report(env, gender, distance, roundKey, today = new Date().toISOString().slice(0, 10)) {
-  const [calendar, state] = await Promise.all([
-    asset(env, '/data/calendar.json'),
-    optionalAsset(env, '/data/prediction_state.json'),
-  ]);
-  const next = calendar.stations.find((s) => s.date_end >= today);
-  const stations = calendar.stations.filter((s) => s.date_start <= today || s.id === next?.id);
-  const sets = await Promise.all(
-    stations.map((s) => asset(env, '/data/competitions/' + s.id + '/rounds.json'))
-  );
+// Build tools reuse immutable station snapshots across rounds. A replay supplies a
+// different snapshot object for its cutoff and therefore gets its own index.
+const genderIndexes = new WeakMap();
+function individualHeats(set, gender) {
+  let index = genderIndexes.get(set);
+  if (!index) {
+    index = new Map();
+    for (const heat of set.items) {
+      if (heat.format !== 'individual') continue;
+      if (!index.has(heat.gender)) index.set(heat.gender, []);
+      index.get(heat.gender).push(heat);
+    }
+    genderIndexes.set(set, index);
+  }
+  return { items: index.get(gender) ?? [] };
+}
+
+export async function loadForecastData(read, optional, today) {
+  const [calendar, state] = await Promise.all([read('/data/calendar.json'), optional('/data/prediction_state.json')]);
+  const next = calendar.stations.find(s => s.date_end >= today);
+  const stations = calendar.stations.filter(s => s.date_start <= today || s.id === next?.id);
+  const sets = await Promise.all(stations.map(s => read('/data/competitions/' + s.id + '/rounds.json')));
+  return { calendar, state, stations, sets, read, optional, today };
+}
+
+export function report(env, gender, distance, roundKey, today = new Date().toISOString().slice(0, 10)) {
+  return loadForecastData(path => asset(env, path), path => optionalAsset(env, path), today)
+    .then(data => forecastRound(data, gender, distance, roundKey));
+}
+
+export async function forecastRound({ calendar, state, stations, sets: snapshots, read, optional, today }, gender, distance, roundKey) {
+  const sets = snapshots.map(set => individualHeats(set, gender));
   const { china, standings } = chinaResults(gender, distance);
   const stats = new Map(),
     selected = [],
@@ -605,8 +626,7 @@ export async function report(env, gender, distance, roundKey, today = new Date()
   for (const [i, set] of sets.entries()) {
     const station = stations[i];
     for (const heat of set.items) {
-      if (heat.gender !== gender || heat.distance_m !== distance || heat.format !== 'individual')
-        continue;
+      if (heat.distance_m !== distance) continue;
       if (heat.round_key === roundKey) selected.push({ station, heat });
       if (heat.evidence !== 'official_results' || heat.result_status?.toLowerCase() !== 'official')
         continue;
@@ -627,7 +647,7 @@ export async function report(env, gender, distance, roundKey, today = new Date()
 
   if (state) {
     return reportV2({
-      env,
+      optional,
       calendar,
       stations,
       sets,
@@ -661,7 +681,7 @@ export async function report(env, gender, distance, roundKey, today = new Date()
   const sprint = distance === 500 && pending.length ? sprintModel(finished, score, athlete) : null;
   let slots = 0;
   if (pending.length && pending[0].station.detail_status === 'verified') {
-    const schedule = await asset(env, '/data/' + pending[0].station.id + '.json');
+    const schedule = await read('/data/' + pending[0].station.id + '.json');
     const rule = schedule.entries.find((e) => e.round_key === roundKey)?.qualification?.code;
     slots = Number(/^(\d+)Q/.exec(rule || '')?.[1] || 0);
   }

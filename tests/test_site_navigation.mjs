@@ -50,6 +50,29 @@ async function page(path, fail = '', resultsIndex = null, options = {}) {
   throw new Error('Page did not finish loading');
 }
 
+test('both hosts load round details on first open and reuse the module', async t => {
+  for (const host of ['stss.fusu.uk', 'forecast.fusu.uk']) {
+    const dom = await page('https://' + host + '/events/2026-27/seoul/');
+    t.after(() => dom.window.close());
+    const w = dom.window;
+    const d = w.document;
+    const button = d.querySelector('.competition-open');
+    assert.ok(button);
+    assert.equal(d.querySelector('script[src="/round-detail.js"]'), null);
+    button.click();
+    const script = d.querySelector('script[src="/round-detail.js"]');
+    assert.ok(script);
+    w.eval(await file('web/round-detail.js'));
+    script.dispatchEvent(new w.Event('load'));
+    await settled(dom, () => !!d.querySelector('.competition-dialog[open]'));
+    assert.equal(!!d.querySelector('.competition-dialog .analysis-btn'), host === 'forecast.fusu.uk');
+    d.querySelector('.competition-dialog').remove();
+    button.click();
+    await settled(dom, () => !!d.querySelector('.competition-dialog[open]'));
+    assert.equal(d.querySelectorAll('script[src="/round-detail.js"]').length, 1);
+  }
+});
+
 test('home shows the next event without results or explanatory copy', async t => {
   const dom = await page('/?now=2026-10-27T04:00:00Z');
   t.after(() => dom.window.close());

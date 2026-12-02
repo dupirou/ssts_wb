@@ -1,11 +1,12 @@
 /* Offline support for stadium Wi-Fi and the subway: the schedule keeps opening without a network.
    Network first for everything, so nothing goes stale while online; the cache answers only when the
    network fails or takes longer than 4 s. The build stamps VERSION, which retires the old cache. */
-const VERSION = 'bc41483c5fd5';
+const VERSION = 'b63c75978189';
 const CACHE = 'ssts-' + VERSION;
 const SHELL = [
   './',
   './site.js',
+  './round-detail.js',
   './site.css',
   './manifest.webmanifest',
   './icons/icon-192.png',
