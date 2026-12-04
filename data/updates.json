@@ -19,6 +19,7 @@
     "beijing/round/2026-12-04/qualifying/women/1500/quarterfinal/-/groups": "published",
     "beijing/round/2026-12-04/qualifying/women/3000/quarterfinal/-/groups": "published",
     "beijing/round/2026-12-04/qualifying/women/500/heats/-/groups": "published",
+    "beijing/round/2026-12-04/qualifying/women/500/heats/-/results": "official",
     "beijing/round/2026-12-04/qualifying/women/500/preliminaries/-/groups": "published",
     "beijing/round/2026-12-04/qualifying/women/500/preliminaries/-/results": "official",
     "beijing/round/2026-12-05/repechage/men/500/heats/-/groups": "published",
@@ -780,21 +781,6 @@
     "vancouver/time/2026-10-25/repechage/women/500/semifinal/-": "2026-10-26 04:11"
   },
   "events": [
-    {
-      "id": "7f1b4a7268025cdb",
-      "station": "shanghai",
-      "kind": "time_change",
-      "at": "2026-11-26T13:58:24+00:00",
-      "local_date": "2026-11-27",
-      "round": "preliminaries",
-      "group": null,
-      "repechage": false,
-      "gender": "women",
-      "distance_m": 1000,
-      "format": "individual",
-      "previous": "2026-11-27 02:09",
-      "current": "2026-11-27 10:09"
-    },
     {
       "id": "84c1451010a74617",
       "station": "shanghai",
@@ -3878,6 +3864,48 @@
         {
           "name": "Tianyou WANG",
           "rank": 1,
+          "status": "advanced"
+        }
+      ]
+    },
+    {
+      "id": "78d42ab500944ae3",
+      "station": "beijing",
+      "at": "2026-12-04T06:01:18+00:00",
+      "local_date": "2026-12-04",
+      "round": "heats",
+      "group": null,
+      "repechage": false,
+      "gender": "women",
+      "distance_m": 500,
+      "format": "individual",
+      "kind": "results",
+      "china": [
+        "Chutong ZHANG",
+        "Jiarui SONG",
+        "Li GONG",
+        "Xinran WANG"
+      ],
+      "china_results": [
+        {
+          "name": "Chutong ZHANG",
+          "rank": 1,
+          "status": "advanced"
+        },
+        {
+          "name": "Jiarui SONG",
+          "rank": 2,
+          "status": "advanced"
+        },
+        {
+          "name": "Li GONG",
+          "rank": null,
+          "penalty": "PEN",
+          "status": "out"
+        },
+        {
+          "name": "Xinran WANG",
+          "rank": 2,
           "status": "advanced"
         }
       ]

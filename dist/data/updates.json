@@ -2,6 +2,52 @@
   "schema_version": 1,
   "events": [
     {
+      "id": "78d42ab500944ae3",
+      "station": "beijing",
+      "at": "2026-12-04T06:01:18+00:00",
+      "local_date": "2026-12-04",
+      "round": "heats",
+      "group": null,
+      "repechage": false,
+      "gender": "women",
+      "distance_m": 500,
+      "format": "individual",
+      "kind": "results",
+      "china": [
+        "张楚桐",
+        "宋佳蕊",
+        "公俐",
+        "王欣然"
+      ],
+      "china_results": [
+        {
+          "name": "张楚桐",
+          "rank": 1,
+          "status": "advanced",
+          "name_latin": "Chutong ZHANG"
+        },
+        {
+          "name": "宋佳蕊",
+          "rank": 2,
+          "status": "advanced",
+          "name_latin": "Jiarui SONG"
+        },
+        {
+          "name": "公俐",
+          "rank": null,
+          "penalty": "PEN",
+          "status": "out",
+          "name_latin": "Li GONG"
+        },
+        {
+          "name": "王欣然",
+          "rank": 2,
+          "status": "advanced",
+          "name_latin": "Xinran WANG"
+        }
+      ]
+    },
+    {
       "id": "add171af6f63c15f",
       "station": "beijing",
       "at": "2026-12-04T04:21:23+00:00",
@@ -3178,21 +3224,6 @@
       "format": "individual",
       "previous": "2026-11-28 07:59",
       "current": "2026-11-28 15:59"
-    },
-    {
-      "id": "7f1b4a7268025cdb",
-      "station": "shanghai",
-      "kind": "time_change",
-      "at": "2026-11-26T13:58:24+00:00",
-      "local_date": "2026-11-27",
-      "round": "preliminaries",
-      "group": null,
-      "repechage": false,
-      "gender": "women",
-      "distance_m": 1000,
-      "format": "individual",
-      "previous": "2026-11-27 02:09",
-      "current": "2026-11-27 10:09"
     }
   ]
 }
