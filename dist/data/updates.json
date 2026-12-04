@@ -2,6 +2,66 @@
   "schema_version": 1,
   "events": [
     {
+      "id": "e5c2cdaa27c0bd60",
+      "station": "beijing",
+      "at": "2026-12-04T09:21:15+00:00",
+      "local_date": "2026-12-05",
+      "round": "heats",
+      "group": null,
+      "repechage": true,
+      "gender": "men",
+      "distance_m": 1500,
+      "format": "individual",
+      "kind": "groups",
+      "heats": 4,
+      "china": []
+    },
+    {
+      "id": "ba637f222ca39b91",
+      "station": "beijing",
+      "at": "2026-12-04T09:21:15+00:00",
+      "local_date": "2026-12-04",
+      "round": "quarterfinal",
+      "group": null,
+      "repechage": false,
+      "gender": "men",
+      "distance_m": 1500,
+      "format": "individual",
+      "kind": "results",
+      "china": [
+        "张柏浩",
+        "孙龙",
+        "王天佑",
+        "李禹衡"
+      ],
+      "china_results": [
+        {
+          "name": "张柏浩",
+          "rank": 2,
+          "status": "advanced",
+          "name_latin": "Bohao ZHANG"
+        },
+        {
+          "name": "孙龙",
+          "rank": 3,
+          "status": "out",
+          "name_latin": "Long SUN"
+        },
+        {
+          "name": "王天佑",
+          "rank": 4,
+          "status": "out",
+          "name_latin": "Tianyou WANG"
+        },
+        {
+          "name": "李禹衡",
+          "rank": 2,
+          "status": "advanced",
+          "name_latin": "Yuheng LI"
+        }
+      ]
+    },
+    {
       "id": "fb07266c4f859653",
       "station": "beijing",
       "at": "2026-12-04T08:51:18+00:00",
@@ -3289,36 +3349,6 @@
       "format": "individual",
       "previous": "2026-11-29 06:56",
       "current": "2026-11-29 14:56"
-    },
-    {
-      "id": "a3da0d1a0006bdb8",
-      "station": "shanghai",
-      "kind": "time_change",
-      "at": "2026-11-26T13:58:24+00:00",
-      "local_date": "2026-11-27",
-      "round": "quarterfinal",
-      "group": null,
-      "repechage": false,
-      "gender": "women",
-      "distance_m": 3000,
-      "format": "relay",
-      "previous": "2026-11-27 10:00",
-      "current": "2026-11-27 18:00"
-    },
-    {
-      "id": "9f38f712f71b9e35",
-      "station": "shanghai",
-      "kind": "time_change",
-      "at": "2026-11-26T13:58:24+00:00",
-      "local_date": "2026-11-27",
-      "round": "preliminaries",
-      "group": null,
-      "repechage": false,
-      "gender": "men",
-      "distance_m": 500,
-      "format": "individual",
-      "previous": "2026-11-27 01:21",
-      "current": "2026-11-27 09:21"
     }
   ]
 }
