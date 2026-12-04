@@ -4,7 +4,9 @@
     "beijing/entries": "676462dfe59fade1",
     "beijing/round/2026-12-04/qualifying/men/1000/preliminaries/-/groups": "published",
     "beijing/round/2026-12-04/qualifying/men/1500/heats/-/groups": "published",
+    "beijing/round/2026-12-04/qualifying/men/500/heats/-/groups": "published",
     "beijing/round/2026-12-04/qualifying/men/500/preliminaries/-/groups": "published",
+    "beijing/round/2026-12-04/qualifying/men/500/preliminaries/-/results": "official",
     "beijing/round/2026-12-04/qualifying/men/5000/quarterfinal/-/groups": "published",
     "beijing/round/2026-12-04/qualifying/mixed/2000/quarterfinal/-/groups": "published",
     "beijing/round/2026-12-04/qualifying/women/1000/preliminaries/-/groups": "published",
@@ -13,6 +15,8 @@
     "beijing/round/2026-12-04/qualifying/women/500/heats/-/groups": "published",
     "beijing/round/2026-12-04/qualifying/women/500/preliminaries/-/groups": "published",
     "beijing/round/2026-12-04/qualifying/women/500/preliminaries/-/results": "official",
+    "beijing/round/2026-12-05/repechage/men/500/heats/-/groups": "published",
+    "beijing/round/2026-12-06/repechage/women/500/heats/-/groups": "published",
     "beijing/schedule": "published",
     "beijing/time/2026-12-04/qualifying/men/1000/heats/-": "2026-12-04 15:05",
     "beijing/time/2026-12-04/qualifying/men/1000/preliminaries/-": "2026-12-04 10:37",
@@ -769,66 +773,6 @@
     "vancouver/time/2026-10-25/repechage/women/500/semifinal/-": "2026-10-26 04:11"
   },
   "events": [
-    {
-      "id": "55ad8c5744949f5b",
-      "station": "shanghai",
-      "kind": "time_change",
-      "at": "2026-11-26T13:58:24+00:00",
-      "local_date": "2026-11-29",
-      "round": "semifinal",
-      "group": null,
-      "repechage": false,
-      "gender": "women",
-      "distance_m": 1500,
-      "format": "individual",
-      "previous": "2026-11-29 08:21",
-      "current": "2026-11-29 16:21"
-    },
-    {
-      "id": "56b61f3ac98ae214",
-      "station": "shanghai",
-      "kind": "time_change",
-      "at": "2026-11-26T13:58:24+00:00",
-      "local_date": "2026-11-29",
-      "round": "quarterfinal",
-      "group": null,
-      "repechage": true,
-      "gender": "men",
-      "distance_m": 1000,
-      "format": "individual",
-      "previous": "2026-11-29 03:17",
-      "current": "2026-11-29 11:17"
-    },
-    {
-      "id": "58167db1274209c7",
-      "station": "shanghai",
-      "kind": "time_change",
-      "at": "2026-11-26T13:58:24+00:00",
-      "local_date": "2026-11-28",
-      "round": "heats",
-      "group": null,
-      "repechage": true,
-      "gender": "men",
-      "distance_m": 500,
-      "format": "individual",
-      "previous": "2026-11-28 01:30",
-      "current": "2026-11-28 09:30"
-    },
-    {
-      "id": "5a7a86cfa72538c9",
-      "station": "shanghai",
-      "kind": "time_change",
-      "at": "2026-11-26T13:58:24+00:00",
-      "local_date": "2026-11-28",
-      "round": "final",
-      "group": null,
-      "repechage": false,
-      "gender": "men",
-      "distance_m": 500,
-      "format": "individual",
-      "previous": "2026-11-28 07:08",
-      "current": "2026-11-28 15:08"
-    },
     {
       "id": "5ba65d3bd15895e3",
       "station": "shanghai",
@@ -3806,6 +3750,85 @@
         "Li GONG",
         "Xinran WANG"
       ]
+    },
+    {
+      "id": "14471599dea4f1ec",
+      "station": "beijing",
+      "at": "2026-12-04T02:01:25+00:00",
+      "local_date": "2026-12-06",
+      "round": "heats",
+      "group": null,
+      "repechage": true,
+      "gender": "women",
+      "distance_m": 500,
+      "format": "individual",
+      "kind": "groups",
+      "heats": 3,
+      "china": []
+    },
+    {
+      "id": "52d45478e4b78199",
+      "station": "beijing",
+      "at": "2026-12-04T02:01:25+00:00",
+      "local_date": "2026-12-04",
+      "round": "heats",
+      "group": null,
+      "repechage": false,
+      "gender": "men",
+      "distance_m": 500,
+      "format": "individual",
+      "kind": "groups",
+      "heats": 8,
+      "china": [
+        "Long SUN",
+        "Yuchen ZHONG",
+        "Yuheng LI",
+        "Zixia ZHANG"
+      ]
+    },
+    {
+      "id": "98e03f3a415f14cd",
+      "station": "beijing",
+      "at": "2026-12-04T02:01:25+00:00",
+      "local_date": "2026-12-04",
+      "round": "preliminaries",
+      "group": null,
+      "repechage": false,
+      "gender": "men",
+      "distance_m": 500,
+      "format": "individual",
+      "kind": "results",
+      "china": [
+        "Yuchen ZHONG",
+        "Yuheng LI"
+      ],
+      "china_results": [
+        {
+          "name": "Yuchen ZHONG",
+          "rank": 1,
+          "status": "advanced"
+        },
+        {
+          "name": "Yuheng LI",
+          "rank": 2,
+          "status": "advanced"
+        }
+      ]
+    },
+    {
+      "id": "f1ed9ba15fd026e5",
+      "station": "beijing",
+      "at": "2026-12-04T02:01:25+00:00",
+      "local_date": "2026-12-05",
+      "round": "heats",
+      "group": null,
+      "repechage": true,
+      "gender": "men",
+      "distance_m": 500,
+      "format": "individual",
+      "kind": "groups",
+      "heats": 5,
+      "china": []
     }
   ]
 }
