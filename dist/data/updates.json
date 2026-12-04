@@ -2,6 +2,57 @@
   "schema_version": 1,
   "events": [
     {
+      "id": "587b95e9b35f78fb",
+      "station": "beijing",
+      "at": "2026-12-04T03:21:24+00:00",
+      "local_date": "2026-12-04",
+      "round": "heats",
+      "group": null,
+      "repechage": false,
+      "gender": "men",
+      "distance_m": 1000,
+      "format": "individual",
+      "kind": "groups",
+      "heats": 8,
+      "china": [
+        "张柏浩",
+        "孙龙",
+        "李禹衡",
+        "张子夏"
+      ]
+    },
+    {
+      "id": "3eecb1bac1d42e3c",
+      "station": "beijing",
+      "at": "2026-12-04T03:21:24+00:00",
+      "local_date": "2026-12-04",
+      "round": "preliminaries",
+      "group": null,
+      "repechage": false,
+      "gender": "men",
+      "distance_m": 1000,
+      "format": "individual",
+      "kind": "results",
+      "china": [
+        "张柏浩",
+        "李禹衡"
+      ],
+      "china_results": [
+        {
+          "name": "张柏浩",
+          "rank": 1,
+          "status": "advanced",
+          "name_latin": "Bohao ZHANG"
+        },
+        {
+          "name": "李禹衡",
+          "rank": 1,
+          "status": "advanced",
+          "name_latin": "Yuheng LI"
+        }
+      ]
+    },
+    {
       "id": "f381b91c15ff2944",
       "station": "beijing",
       "at": "2026-12-04T02:41:18+00:00",
@@ -3128,36 +3179,6 @@
       "format": "individual",
       "previous": "2026-11-28 08:49",
       "current": "2026-11-28 16:49"
-    },
-    {
-      "id": "715ef2179816a033",
-      "station": "shanghai",
-      "kind": "time_change",
-      "at": "2026-11-26T13:58:24+00:00",
-      "local_date": "2026-11-27",
-      "round": "heats",
-      "group": null,
-      "repechage": false,
-      "gender": "men",
-      "distance_m": 1500,
-      "format": "individual",
-      "previous": "2026-11-27 03:40",
-      "current": "2026-11-27 11:40"
-    },
-    {
-      "id": "695e52ebc3e56b45",
-      "station": "shanghai",
-      "kind": "time_change",
-      "at": "2026-11-26T13:58:24+00:00",
-      "local_date": "2026-11-28",
-      "round": "semifinal",
-      "group": null,
-      "repechage": false,
-      "gender": "men",
-      "distance_m": 5000,
-      "format": "relay",
-      "previous": "2026-11-28 09:36",
-      "current": "2026-11-28 17:36"
     }
   ]
 }

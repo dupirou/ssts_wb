@@ -2,7 +2,9 @@
   "schema_version": 1,
   "facts": {
     "beijing/entries": "676462dfe59fade1",
+    "beijing/round/2026-12-04/qualifying/men/1000/heats/-/groups": "published",
     "beijing/round/2026-12-04/qualifying/men/1000/preliminaries/-/groups": "published",
+    "beijing/round/2026-12-04/qualifying/men/1000/preliminaries/-/results": "official",
     "beijing/round/2026-12-04/qualifying/men/1500/heats/-/groups": "published",
     "beijing/round/2026-12-04/qualifying/men/500/heats/-/groups": "published",
     "beijing/round/2026-12-04/qualifying/men/500/preliminaries/-/groups": "published",
@@ -775,36 +777,6 @@
     "vancouver/time/2026-10-25/repechage/women/500/semifinal/-": "2026-10-26 04:11"
   },
   "events": [
-    {
-      "id": "695e52ebc3e56b45",
-      "station": "shanghai",
-      "kind": "time_change",
-      "at": "2026-11-26T13:58:24+00:00",
-      "local_date": "2026-11-28",
-      "round": "semifinal",
-      "group": null,
-      "repechage": false,
-      "gender": "men",
-      "distance_m": 5000,
-      "format": "relay",
-      "previous": "2026-11-28 09:36",
-      "current": "2026-11-28 17:36"
-    },
-    {
-      "id": "715ef2179816a033",
-      "station": "shanghai",
-      "kind": "time_change",
-      "at": "2026-11-26T13:58:24+00:00",
-      "local_date": "2026-11-27",
-      "round": "heats",
-      "group": null,
-      "repechage": false,
-      "gender": "men",
-      "distance_m": 1500,
-      "format": "individual",
-      "previous": "2026-11-27 03:40",
-      "current": "2026-11-27 11:40"
-    },
     {
       "id": "722358cc3322e1c3",
       "station": "shanghai",
@@ -3843,6 +3815,55 @@
           "rank": 1,
           "status": "advanced"
         }
+      ]
+    },
+    {
+      "id": "3eecb1bac1d42e3c",
+      "station": "beijing",
+      "at": "2026-12-04T03:21:24+00:00",
+      "local_date": "2026-12-04",
+      "round": "preliminaries",
+      "group": null,
+      "repechage": false,
+      "gender": "men",
+      "distance_m": 1000,
+      "format": "individual",
+      "kind": "results",
+      "china": [
+        "Bohao ZHANG",
+        "Yuheng LI"
+      ],
+      "china_results": [
+        {
+          "name": "Bohao ZHANG",
+          "rank": 1,
+          "status": "advanced"
+        },
+        {
+          "name": "Yuheng LI",
+          "rank": 1,
+          "status": "advanced"
+        }
+      ]
+    },
+    {
+      "id": "587b95e9b35f78fb",
+      "station": "beijing",
+      "at": "2026-12-04T03:21:24+00:00",
+      "local_date": "2026-12-04",
+      "round": "heats",
+      "group": null,
+      "repechage": false,
+      "gender": "men",
+      "distance_m": 1000,
+      "format": "individual",
+      "kind": "groups",
+      "heats": 8,
+      "china": [
+        "Bohao ZHANG",
+        "Long SUN",
+        "Yuheng LI",
+        "Zixia ZHANG"
       ]
     }
   ]
