@@ -15,6 +15,7 @@
     "beijing/round/2026-12-04/qualifying/men/5000/quarterfinal/-/groups": "published",
     "beijing/round/2026-12-04/qualifying/mixed/2000/quarterfinal/-/groups": "published",
     "beijing/round/2026-12-04/qualifying/women/1000/heats/-/groups": "published",
+    "beijing/round/2026-12-04/qualifying/women/1000/heats/-/results": "official",
     "beijing/round/2026-12-04/qualifying/women/1000/preliminaries/-/groups": "published",
     "beijing/round/2026-12-04/qualifying/women/1000/preliminaries/-/results": "official",
     "beijing/round/2026-12-04/qualifying/women/1500/quarterfinal/-/groups": "published",
@@ -25,6 +26,7 @@
     "beijing/round/2026-12-04/qualifying/women/500/preliminaries/-/results": "official",
     "beijing/round/2026-12-05/repechage/men/500/heats/-/groups": "published",
     "beijing/round/2026-12-05/repechage/men/500/quarterfinal/-/groups": "published",
+    "beijing/round/2026-12-05/repechage/women/1000/quarterfinal/-/groups": "published",
     "beijing/round/2026-12-06/repechage/men/1000/heats/-/groups": "published",
     "beijing/round/2026-12-06/repechage/women/500/heats/-/groups": "published",
     "beijing/round/2026-12-06/repechage/women/500/quarterfinal/-/groups": "published",
@@ -784,36 +786,6 @@
     "vancouver/time/2026-10-25/repechage/women/500/semifinal/-": "2026-10-26 04:11"
   },
   "events": [
-    {
-      "id": "99277e6a68ef9ff2",
-      "station": "shanghai",
-      "kind": "time_change",
-      "at": "2026-11-26T13:58:24+00:00",
-      "local_date": "2026-11-27",
-      "round": "quarterfinal",
-      "group": null,
-      "repechage": false,
-      "gender": "men",
-      "distance_m": 1500,
-      "format": "individual",
-      "previous": "2026-11-27 08:32",
-      "current": "2026-11-27 16:32"
-    },
-    {
-      "id": "9a9f4878a99f6e04",
-      "station": "shanghai",
-      "kind": "time_change",
-      "at": "2026-11-26T13:58:24+00:00",
-      "local_date": "2026-11-29",
-      "round": "semifinal",
-      "group": null,
-      "repechage": true,
-      "gender": "men",
-      "distance_m": 1000,
-      "format": "individual",
-      "previous": "2026-11-29 04:27",
-      "current": "2026-11-29 12:27"
-    },
     {
       "id": "9b14c2d3cbd5af67",
       "station": "shanghai",
@@ -3938,6 +3910,63 @@
       "repechage": true,
       "gender": "women",
       "distance_m": 500,
+      "format": "individual",
+      "kind": "groups",
+      "heats": 6,
+      "china": []
+    },
+    {
+      "id": "0647a2c59301a874",
+      "station": "beijing",
+      "at": "2026-12-04T07:21:20+00:00",
+      "local_date": "2026-12-04",
+      "round": "heats",
+      "group": null,
+      "repechage": false,
+      "gender": "women",
+      "distance_m": 1000,
+      "format": "individual",
+      "kind": "results",
+      "china": [
+        "Chutong ZHANG",
+        "Jianing ZHANG",
+        "Jiarui SONG",
+        "Yan ZHANG"
+      ],
+      "china_results": [
+        {
+          "name": "Chutong ZHANG",
+          "rank": 1,
+          "status": "advanced"
+        },
+        {
+          "name": "Jianing ZHANG",
+          "rank": null,
+          "penalty": "PEN",
+          "status": "out"
+        },
+        {
+          "name": "Jiarui SONG",
+          "rank": 1,
+          "status": "advanced"
+        },
+        {
+          "name": "Yan ZHANG",
+          "rank": 2,
+          "status": "advanced"
+        }
+      ]
+    },
+    {
+      "id": "699d16df2ddf8b98",
+      "station": "beijing",
+      "at": "2026-12-04T07:21:20+00:00",
+      "local_date": "2026-12-05",
+      "round": "quarterfinal",
+      "group": null,
+      "repechage": true,
+      "gender": "women",
+      "distance_m": 1000,
       "format": "individual",
       "kind": "groups",
       "heats": 6,
