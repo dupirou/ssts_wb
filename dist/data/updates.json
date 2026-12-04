@@ -2,6 +2,65 @@
   "schema_version": 1,
   "events": [
     {
+      "id": "add171af6f63c15f",
+      "station": "beijing",
+      "at": "2026-12-04T04:21:23+00:00",
+      "local_date": "2026-12-04",
+      "round": "heats",
+      "group": null,
+      "repechage": false,
+      "gender": "men",
+      "distance_m": 1500,
+      "format": "individual",
+      "kind": "results",
+      "china": [
+        "王天佑"
+      ],
+      "china_results": [
+        {
+          "name": "王天佑",
+          "rank": 1,
+          "status": "advanced",
+          "name_latin": "Tianyou WANG"
+        }
+      ]
+    },
+    {
+      "id": "9b72778225dc1ddf",
+      "station": "beijing",
+      "at": "2026-12-04T04:21:23+00:00",
+      "local_date": "2026-12-06",
+      "round": "heats",
+      "group": null,
+      "repechage": true,
+      "gender": "men",
+      "distance_m": 1000,
+      "format": "individual",
+      "kind": "groups",
+      "heats": 5,
+      "china": []
+    },
+    {
+      "id": "34e119a468163e28",
+      "station": "beijing",
+      "at": "2026-12-04T04:21:23+00:00",
+      "local_date": "2026-12-04",
+      "round": "quarterfinal",
+      "group": null,
+      "repechage": false,
+      "gender": "men",
+      "distance_m": 1500,
+      "format": "individual",
+      "kind": "groups",
+      "heats": 7,
+      "china": [
+        "张柏浩",
+        "孙龙",
+        "王天佑",
+        "李禹衡"
+      ]
+    },
+    {
       "id": "587b95e9b35f78fb",
       "station": "beijing",
       "at": "2026-12-04T03:21:24+00:00",
@@ -3134,51 +3193,6 @@
       "format": "individual",
       "previous": "2026-11-27 02:09",
       "current": "2026-11-27 10:09"
-    },
-    {
-      "id": "780bfa05969174f5",
-      "station": "shanghai",
-      "kind": "time_change",
-      "at": "2026-11-26T13:58:24+00:00",
-      "local_date": "2026-11-29",
-      "round": "quarterfinal",
-      "group": null,
-      "repechage": false,
-      "gender": "women",
-      "distance_m": 500,
-      "format": "individual",
-      "previous": "2026-11-29 06:43",
-      "current": "2026-11-29 14:43"
-    },
-    {
-      "id": "770bfcfb5ce2bee4",
-      "station": "shanghai",
-      "kind": "time_change",
-      "at": "2026-11-26T13:58:24+00:00",
-      "local_date": "2026-11-29",
-      "round": "semifinal",
-      "group": null,
-      "repechage": true,
-      "gender": "women",
-      "distance_m": 1500,
-      "format": "individual",
-      "previous": "2026-11-29 04:42",
-      "current": "2026-11-29 12:42"
-    },
-    {
-      "id": "722358cc3322e1c3",
-      "station": "shanghai",
-      "kind": "time_change",
-      "at": "2026-11-26T13:58:24+00:00",
-      "local_date": "2026-11-28",
-      "round": "final",
-      "group": null,
-      "repechage": false,
-      "gender": "men",
-      "distance_m": 1500,
-      "format": "individual",
-      "previous": "2026-11-28 08:49",
-      "current": "2026-11-28 16:49"
     }
   ]
 }

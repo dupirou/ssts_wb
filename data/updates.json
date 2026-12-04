@@ -6,6 +6,8 @@
     "beijing/round/2026-12-04/qualifying/men/1000/preliminaries/-/groups": "published",
     "beijing/round/2026-12-04/qualifying/men/1000/preliminaries/-/results": "official",
     "beijing/round/2026-12-04/qualifying/men/1500/heats/-/groups": "published",
+    "beijing/round/2026-12-04/qualifying/men/1500/heats/-/results": "official",
+    "beijing/round/2026-12-04/qualifying/men/1500/quarterfinal/-/groups": "published",
     "beijing/round/2026-12-04/qualifying/men/500/heats/-/groups": "published",
     "beijing/round/2026-12-04/qualifying/men/500/preliminaries/-/groups": "published",
     "beijing/round/2026-12-04/qualifying/men/500/preliminaries/-/results": "official",
@@ -20,6 +22,7 @@
     "beijing/round/2026-12-04/qualifying/women/500/preliminaries/-/groups": "published",
     "beijing/round/2026-12-04/qualifying/women/500/preliminaries/-/results": "official",
     "beijing/round/2026-12-05/repechage/men/500/heats/-/groups": "published",
+    "beijing/round/2026-12-06/repechage/men/1000/heats/-/groups": "published",
     "beijing/round/2026-12-06/repechage/women/500/heats/-/groups": "published",
     "beijing/schedule": "published",
     "beijing/time/2026-12-04/qualifying/men/1000/heats/-": "2026-12-04 15:05",
@@ -777,51 +780,6 @@
     "vancouver/time/2026-10-25/repechage/women/500/semifinal/-": "2026-10-26 04:11"
   },
   "events": [
-    {
-      "id": "722358cc3322e1c3",
-      "station": "shanghai",
-      "kind": "time_change",
-      "at": "2026-11-26T13:58:24+00:00",
-      "local_date": "2026-11-28",
-      "round": "final",
-      "group": null,
-      "repechage": false,
-      "gender": "men",
-      "distance_m": 1500,
-      "format": "individual",
-      "previous": "2026-11-28 08:49",
-      "current": "2026-11-28 16:49"
-    },
-    {
-      "id": "770bfcfb5ce2bee4",
-      "station": "shanghai",
-      "kind": "time_change",
-      "at": "2026-11-26T13:58:24+00:00",
-      "local_date": "2026-11-29",
-      "round": "semifinal",
-      "group": null,
-      "repechage": true,
-      "gender": "women",
-      "distance_m": 1500,
-      "format": "individual",
-      "previous": "2026-11-29 04:42",
-      "current": "2026-11-29 12:42"
-    },
-    {
-      "id": "780bfa05969174f5",
-      "station": "shanghai",
-      "kind": "time_change",
-      "at": "2026-11-26T13:58:24+00:00",
-      "local_date": "2026-11-29",
-      "round": "quarterfinal",
-      "group": null,
-      "repechage": false,
-      "gender": "women",
-      "distance_m": 500,
-      "format": "individual",
-      "previous": "2026-11-29 06:43",
-      "current": "2026-11-29 14:43"
-    },
     {
       "id": "7f1b4a7268025cdb",
       "station": "shanghai",
@@ -3864,6 +3822,64 @@
         "Long SUN",
         "Yuheng LI",
         "Zixia ZHANG"
+      ]
+    },
+    {
+      "id": "34e119a468163e28",
+      "station": "beijing",
+      "at": "2026-12-04T04:21:23+00:00",
+      "local_date": "2026-12-04",
+      "round": "quarterfinal",
+      "group": null,
+      "repechage": false,
+      "gender": "men",
+      "distance_m": 1500,
+      "format": "individual",
+      "kind": "groups",
+      "heats": 7,
+      "china": [
+        "Bohao ZHANG",
+        "Long SUN",
+        "Tianyou WANG",
+        "Yuheng LI"
+      ]
+    },
+    {
+      "id": "9b72778225dc1ddf",
+      "station": "beijing",
+      "at": "2026-12-04T04:21:23+00:00",
+      "local_date": "2026-12-06",
+      "round": "heats",
+      "group": null,
+      "repechage": true,
+      "gender": "men",
+      "distance_m": 1000,
+      "format": "individual",
+      "kind": "groups",
+      "heats": 5,
+      "china": []
+    },
+    {
+      "id": "add171af6f63c15f",
+      "station": "beijing",
+      "at": "2026-12-04T04:21:23+00:00",
+      "local_date": "2026-12-04",
+      "round": "heats",
+      "group": null,
+      "repechage": false,
+      "gender": "men",
+      "distance_m": 1500,
+      "format": "individual",
+      "kind": "results",
+      "china": [
+        "Tianyou WANG"
+      ],
+      "china_results": [
+        {
+          "name": "Tianyou WANG",
+          "rank": 1,
+          "status": "advanced"
+        }
       ]
     }
   ]
