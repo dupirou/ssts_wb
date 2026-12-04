@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-04T03:42:43Z",
+  "generated_at": "2026-12-04T03:52:38Z",
   "as_of_date": "2026-12-04",
   "config_version": "2026.27.1",
   "next_wt_stop": {
@@ -13,7 +13,7 @@
   },
   "calibration_diagnostics": {
     "senior": {
-      "incrementalHeatsReplayed": 769
+      "incrementalHeatsReplayed": 771
     },
     "junior": {
       "eventsLoaded": 9,
@@ -72,9 +72,9 @@
         "men:1500": {
           "crossTierPairs": 46,
           "usedFallback": false,
-          "alpha": 0.7461,
-          "beta": -0.2616,
-          "correlationR": 0.5873,
+          "alpha": 0.744,
+          "beta": -0.252,
+          "correlationR": 0.5901,
           "paceWeight": 0.2,
           "juniorSkatersCalibrated": 170,
           "juniorMedianTimeS": 144.079
@@ -129,7 +129,7 @@
           "usedFallback": true,
           "alpha": null,
           "beta": null,
-          "correlationR": -0.0581,
+          "correlationR": -0.0597,
           "domesticSkatersCalibrated": 52
         }
       }
@@ -3414,7 +3414,7 @@
           "k1500": 4,
           "relay": 4
         },
-        "mean_objective": 2.2316,
+        "mean_objective": 2.2318,
         "distinct_lineups": 68,
         "candidates": [
           {
@@ -3849,8 +3849,8 @@
                 "sigma": 0.8591
               },
               "1500": {
-                "mu": 0.6399,
-                "sigma": 0.912
+                "mu": 0.6422,
+                "sigma": 0.9115
               }
             },
             "main_roster_prob": 0.674,
@@ -3863,7 +3863,7 @@
             "value_scores": {
               "500": 0.0265,
               "1000": 0.0556,
-              "1500": 0.0626,
+              "1500": 0.0627,
               "relay": 0.3032,
               "form": 0.107
             },
@@ -4102,8 +4102,8 @@
                 "sigma": 0.8666
               },
               "1500": {
-                "mu": 0.5045,
-                "sigma": 0.8848
+                "mu": 0.5068,
+                "sigma": 0.8844
               }
             },
             "main_roster_prob": 0.133,
@@ -4116,7 +4116,7 @@
             "value_scores": {
               "500": 0.0505,
               "1000": 0.0491,
-              "1500": 0.0555,
+              "1500": 0.0556,
               "relay": 0.2022,
               "form": 0.184
             },
@@ -4521,8 +4521,8 @@
                 "sigma": 1.0804
               },
               "1500": {
-                "mu": 0.1466,
-                "sigma": 1.2034
+                "mu": 0.1506,
+                "sigma": 1.2025
               }
             },
             "main_roster_prob": 0.008,
@@ -4535,7 +4535,7 @@
             "value_scores": {
               "500": 0.0313,
               "1000": 0.0228,
-              "1500": 0.0353,
+              "1500": 0.0354,
               "relay": 0.0031,
               "form": 0.1824
             },
@@ -4859,7 +4859,7 @@
               "skr-8157"
             ],
             "frequency": 0.36,
-            "avg_objective": 2.0392,
+            "avg_objective": 2.0393,
             "modal_entries": {
               "500": [
                 "skr-20586",
@@ -4899,7 +4899,7 @@
               "skr-8157"
             ],
             "frequency": 0.178,
-            "avg_objective": 2.0496,
+            "avg_objective": 2.0498,
             "modal_entries": {
               "500": [
                 "skr-18320",
@@ -4981,7 +4981,7 @@
             "skr-8157"
           ],
           "frequency": 0.36,
-          "objective_at_mean": 1.436,
+          "objective_at_mean": 1.4361,
           "entries": {
             "500": [
               "skr-20586",
@@ -5019,7 +5019,7 @@
             "skr-8078",
             "skr-8157"
           ],
-          "objective": 1.436,
+          "objective": 1.4361,
           "entries": {
             "500": [
               "skr-20586",
@@ -5074,7 +5074,7 @@
             "role_tag": "mid_long",
             "main_roster_prob": 0.41,
             "primary_replacement_for": "skr-20570",
-            "marginal_loss": 0.0387,
+            "marginal_loss": 0.0389,
             "is_dual_eligible": false,
             "data_sources": [
               "Senior",
@@ -6557,7 +6557,7 @@
           "k1500": 4,
           "relay": 4
         },
-        "mean_objective": 2.2316,
+        "mean_objective": 2.2318,
         "distinct_lineups": 68,
         "candidates": [
           {
@@ -6992,8 +6992,8 @@
                 "sigma": 0.8591
               },
               "1500": {
-                "mu": 0.6399,
-                "sigma": 0.912
+                "mu": 0.6422,
+                "sigma": 0.9115
               }
             },
             "main_roster_prob": 0.674,
@@ -7006,7 +7006,7 @@
             "value_scores": {
               "500": 0.0265,
               "1000": 0.0556,
-              "1500": 0.0626,
+              "1500": 0.0627,
               "relay": 0.3032,
               "form": 0.107
             },
@@ -7245,8 +7245,8 @@
                 "sigma": 0.8666
               },
               "1500": {
-                "mu": 0.5045,
-                "sigma": 0.8848
+                "mu": 0.5068,
+                "sigma": 0.8844
               }
             },
             "main_roster_prob": 0.133,
@@ -7259,7 +7259,7 @@
             "value_scores": {
               "500": 0.0505,
               "1000": 0.0491,
-              "1500": 0.0555,
+              "1500": 0.0556,
               "relay": 0.2022,
               "form": 0.184
             },
@@ -7664,8 +7664,8 @@
                 "sigma": 1.0804
               },
               "1500": {
-                "mu": 0.1466,
-                "sigma": 1.2034
+                "mu": 0.1506,
+                "sigma": 1.2025
               }
             },
             "main_roster_prob": 0.008,
@@ -7678,7 +7678,7 @@
             "value_scores": {
               "500": 0.0313,
               "1000": 0.0228,
-              "1500": 0.0353,
+              "1500": 0.0354,
               "relay": 0.0031,
               "form": 0.1824
             },
@@ -8002,7 +8002,7 @@
               "skr-8157"
             ],
             "frequency": 0.36,
-            "avg_objective": 2.0392,
+            "avg_objective": 2.0393,
             "modal_entries": {
               "500": [
                 "skr-20586",
@@ -8042,7 +8042,7 @@
               "skr-8157"
             ],
             "frequency": 0.178,
-            "avg_objective": 2.0496,
+            "avg_objective": 2.0498,
             "modal_entries": {
               "500": [
                 "skr-18320",
@@ -8124,7 +8124,7 @@
             "skr-8157"
           ],
           "frequency": 0.36,
-          "objective_at_mean": 1.436,
+          "objective_at_mean": 1.4361,
           "entries": {
             "500": [
               "skr-20586",
@@ -8162,7 +8162,7 @@
             "skr-8078",
             "skr-8157"
           ],
-          "objective": 1.436,
+          "objective": 1.4361,
           "entries": {
             "500": [
               "skr-20586",
@@ -8217,7 +8217,7 @@
             "role_tag": "mid_long",
             "main_roster_prob": 0.41,
             "primary_replacement_for": "skr-20570",
-            "marginal_loss": 0.0387,
+            "marginal_loss": 0.0389,
             "is_dual_eligible": false,
             "data_sources": [
               "Senior",
@@ -10349,8 +10349,8 @@
                 "sigma": 0.8591
               },
               "1500": {
-                "mu": 0.6399,
-                "sigma": 0.912
+                "mu": 0.6422,
+                "sigma": 0.9115
               }
             },
             "main_roster_prob": 0.309,
@@ -10363,7 +10363,7 @@
             "value_scores": {
               "500": 0.0265,
               "1000": 0.0556,
-              "1500": 0.0626,
+              "1500": 0.0627,
               "relay": 0.3032,
               "form": 0.107
             },
@@ -10516,8 +10516,8 @@
                 "sigma": 0.8666
               },
               "1500": {
-                "mu": 0.5045,
-                "sigma": 0.8848
+                "mu": 0.5068,
+                "sigma": 0.8844
               }
             },
             "main_roster_prob": 0.074,
@@ -10530,7 +10530,7 @@
             "value_scores": {
               "500": 0.0505,
               "1000": 0.0491,
-              "1500": 0.0555,
+              "1500": 0.0556,
               "relay": 0.2022,
               "form": 0.184
             },
@@ -10994,8 +10994,8 @@
                 "sigma": 1.0804
               },
               "1500": {
-                "mu": 0.1466,
-                "sigma": 1.2034
+                "mu": 0.1506,
+                "sigma": 1.2025
               }
             },
             "main_roster_prob": 0.006,
@@ -11008,7 +11008,7 @@
             "value_scores": {
               "500": 0.0313,
               "1000": 0.0228,
-              "1500": 0.0353,
+              "1500": 0.0354,
               "relay": 0.0031,
               "form": 0.1824
             },
@@ -11305,7 +11305,7 @@
               "skr-8157"
             ],
             "frequency": 0.185,
-            "avg_objective": 1.4409,
+            "avg_objective": 1.4411,
             "modal_entries": {
               "500": [
                 "skr-20586",
@@ -11493,8 +11493,8 @@
               "best_rank": null
             },
             "recent_highlight": "2026/27 JWC2 Bormio 1500m #1",
-            "upside_score": 0.1918,
-            "versatility_score": 0.5008,
+            "upside_score": 0.1921,
+            "versatility_score": 0.5011,
             "roster_tier": "cut",
             "specialty_tag": "mid_long",
             "specialty_label": "中长距离",
