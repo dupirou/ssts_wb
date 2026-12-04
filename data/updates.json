@@ -24,6 +24,7 @@
     "beijing/round/2026-12-04/qualifying/women/500/preliminaries/-/groups": "published",
     "beijing/round/2026-12-04/qualifying/women/500/preliminaries/-/results": "official",
     "beijing/round/2026-12-05/repechage/men/500/heats/-/groups": "published",
+    "beijing/round/2026-12-05/repechage/men/500/quarterfinal/-/groups": "published",
     "beijing/round/2026-12-06/repechage/men/1000/heats/-/groups": "published",
     "beijing/round/2026-12-06/repechage/women/500/heats/-/groups": "published",
     "beijing/schedule": "published",
@@ -782,21 +783,6 @@
     "vancouver/time/2026-10-25/repechage/women/500/semifinal/-": "2026-10-26 04:11"
   },
   "events": [
-    {
-      "id": "87d157d84e28d7c0",
-      "station": "shanghai",
-      "kind": "time_change",
-      "at": "2026-11-26T13:58:24+00:00",
-      "local_date": "2026-11-29",
-      "round": "final",
-      "group": null,
-      "repechage": false,
-      "gender": "mixed",
-      "distance_m": 2000,
-      "format": "relay",
-      "previous": "2026-11-29 06:05",
-      "current": "2026-11-29 14:05"
-    },
     {
       "id": "88be36a34823efb5",
       "station": "shanghai",
@@ -3923,18 +3909,37 @@
         {
           "name": "Yuchen ZHONG",
           "rank": 3,
-          "status": "out"
+          "status": "repechage"
         },
         {
           "name": "Yuheng LI",
           "rank": 5,
-          "status": "out"
+          "status": "repechage"
         },
         {
           "name": "Zixia ZHANG",
           "rank": 5,
-          "status": "out"
+          "status": "repechage"
         }
+      ]
+    },
+    {
+      "id": "aa32aad3354a1049",
+      "station": "beijing",
+      "at": "2026-12-04T06:41:23+00:00",
+      "local_date": "2026-12-05",
+      "round": "quarterfinal",
+      "group": null,
+      "repechage": true,
+      "gender": "men",
+      "distance_m": 500,
+      "format": "individual",
+      "kind": "groups",
+      "heats": 5,
+      "china": [
+        "Yuchen ZHONG",
+        "Yuheng LI",
+        "Zixia ZHANG"
       ]
     }
   ]
