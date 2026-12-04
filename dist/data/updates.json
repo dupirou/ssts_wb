@@ -2,6 +2,51 @@
   "schema_version": 1,
   "events": [
     {
+      "id": "ce9d73446165e3bb",
+      "station": "beijing",
+      "at": "2026-12-04T06:31:24+00:00",
+      "local_date": "2026-12-04",
+      "round": "heats",
+      "group": null,
+      "repechage": false,
+      "gender": "men",
+      "distance_m": 500,
+      "format": "individual",
+      "kind": "results",
+      "china": [
+        "孙龙",
+        "钟宇晨",
+        "李禹衡",
+        "张子夏"
+      ],
+      "china_results": [
+        {
+          "name": "孙龙",
+          "rank": 5,
+          "status": "advanced",
+          "name_latin": "Long SUN"
+        },
+        {
+          "name": "钟宇晨",
+          "rank": 3,
+          "status": "out",
+          "name_latin": "Yuchen ZHONG"
+        },
+        {
+          "name": "李禹衡",
+          "rank": 5,
+          "status": "out",
+          "name_latin": "Yuheng LI"
+        },
+        {
+          "name": "张子夏",
+          "rank": 5,
+          "status": "out",
+          "name_latin": "Zixia ZHANG"
+        }
+      ]
+    },
+    {
       "id": "78d42ab500944ae3",
       "station": "beijing",
       "at": "2026-12-04T06:01:18+00:00",
@@ -3209,21 +3254,6 @@
       "format": "relay",
       "previous": "2026-11-29 06:05",
       "current": "2026-11-29 14:05"
-    },
-    {
-      "id": "84c1451010a74617",
-      "station": "shanghai",
-      "kind": "time_change",
-      "at": "2026-11-26T13:58:24+00:00",
-      "local_date": "2026-11-28",
-      "round": "semifinal",
-      "group": null,
-      "repechage": false,
-      "gender": "men",
-      "distance_m": 1500,
-      "format": "individual",
-      "previous": "2026-11-28 07:59",
-      "current": "2026-11-28 15:59"
     }
   ]
 }
