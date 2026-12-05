@@ -31,6 +31,8 @@
     "beijing/round/2026-12-04/qualifying/women/500/preliminaries/-/results": "official",
     "beijing/round/2026-12-05/main/men/1500/semifinal/-/groups": "published",
     "beijing/round/2026-12-05/main/men/500/quarterfinal/-/groups": "published",
+    "beijing/round/2026-12-05/main/men/500/quarterfinal/-/results": "official",
+    "beijing/round/2026-12-05/main/men/500/semifinal/-/groups": "published",
     "beijing/round/2026-12-05/main/men/5000/semifinal/-/groups": "published",
     "beijing/round/2026-12-05/main/mixed/2000/semifinal/-/groups": "published",
     "beijing/round/2026-12-05/main/mixed/2000/semifinal/-/results": "official",
@@ -813,46 +815,6 @@
     "vancouver/time/2026-10-25/repechage/women/500/semifinal/-": "2026-10-26 04:11"
   },
   "events": [
-    {
-      "id": "b0c5ea327da66b35",
-      "station": "shanghai",
-      "at": "2026-11-27T10:21:13+00:00",
-      "local_date": "2026-11-28",
-      "round": "semifinal",
-      "group": null,
-      "repechage": false,
-      "gender": "mixed",
-      "distance_m": 2000,
-      "format": "relay",
-      "kind": "groups",
-      "heats": 2,
-      "china": [
-        "People's Republic of China"
-      ]
-    },
-    {
-      "id": "5b8f07e855d77908",
-      "station": "shanghai",
-      "at": "2026-11-27T10:31:13+00:00",
-      "local_date": "2026-11-27",
-      "round": "quarterfinal",
-      "group": null,
-      "repechage": false,
-      "gender": "women",
-      "distance_m": 3000,
-      "format": "relay",
-      "kind": "results",
-      "china": [
-        "People's Republic of China"
-      ],
-      "china_results": [
-        {
-          "name": "People's Republic of China",
-          "rank": 1,
-          "status": "advanced"
-        }
-      ]
-    },
     {
       "id": "6d5fedd08d46d3e1",
       "station": "shanghai",
@@ -3927,6 +3889,50 @@
       "heats": 2,
       "china": [
         "People's Republic of China"
+      ]
+    },
+    {
+      "id": "23fc989c67e67135",
+      "station": "beijing",
+      "at": "2026-12-05T06:21:17+00:00",
+      "local_date": "2026-12-05",
+      "round": "semifinal",
+      "group": null,
+      "repechage": false,
+      "gender": "men",
+      "distance_m": 500,
+      "format": "individual",
+      "kind": "groups",
+      "heats": 2,
+      "china": []
+    },
+    {
+      "id": "f319a049391d91dd",
+      "station": "beijing",
+      "at": "2026-12-05T06:21:17+00:00",
+      "local_date": "2026-12-05",
+      "round": "quarterfinal",
+      "group": null,
+      "repechage": false,
+      "gender": "men",
+      "distance_m": 500,
+      "format": "individual",
+      "kind": "results",
+      "china": [
+        "Long SUN",
+        "Yuheng LI"
+      ],
+      "china_results": [
+        {
+          "name": "Long SUN",
+          "rank": 5,
+          "status": "out"
+        },
+        {
+          "name": "Yuheng LI",
+          "rank": 5,
+          "status": "repechage"
+        }
       ]
     }
   ]
