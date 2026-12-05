@@ -41,6 +41,7 @@
     "beijing/round/2026-12-05/main/women/1000/quarterfinal/-/groups": "published",
     "beijing/round/2026-12-05/main/women/1000/quarterfinal/-/results": "official",
     "beijing/round/2026-12-05/main/women/1000/semifinal/-/groups": "published",
+    "beijing/round/2026-12-05/main/women/1000/semifinal/-/results": "official",
     "beijing/round/2026-12-05/main/women/3000/semifinal/-/groups": "published",
     "beijing/round/2026-12-05/repechage/men/1500/heats/-/groups": "published",
     "beijing/round/2026-12-05/repechage/men/1500/heats/-/results": "official",
@@ -819,24 +820,6 @@
     "vancouver/time/2026-10-25/repechage/women/500/semifinal/-": "2026-10-26 04:11"
   },
   "events": [
-    {
-      "id": "2658b2adecf8da10",
-      "station": "shanghai",
-      "at": "2026-11-28T01:51:13+00:00",
-      "local_date": "2026-11-28",
-      "round": "quarterfinal",
-      "group": null,
-      "repechage": true,
-      "gender": "men",
-      "distance_m": 500,
-      "format": "individual",
-      "kind": "groups",
-      "heats": 6,
-      "china": [
-        "Kun LI",
-        "Yuheng LI"
-      ]
-    },
     {
       "id": "565810df154b99b2",
       "station": "shanghai",
@@ -3948,6 +3931,29 @@
       "kind": "groups",
       "heats": 2,
       "china": []
+    },
+    {
+      "id": "22c31ecb327a40b5",
+      "station": "beijing",
+      "at": "2026-12-05T07:11:22+00:00",
+      "local_date": "2026-12-05",
+      "round": "semifinal",
+      "group": null,
+      "repechage": false,
+      "gender": "women",
+      "distance_m": 1000,
+      "format": "individual",
+      "kind": "results",
+      "china": [
+        "Chutong ZHANG"
+      ],
+      "china_results": [
+        {
+          "name": "Chutong ZHANG",
+          "rank": 4,
+          "status": "final_b"
+        }
+      ]
     }
   ]
 }
