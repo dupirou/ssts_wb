@@ -2,7 +2,7 @@
   "schema_version": 1,
   "facts": {
     "beijing/entries": "676462dfe59fade1",
-    "beijing/rankings": "aabcb0a9e9400f4f",
+    "beijing/rankings": "fd11576dc1fc4eaf",
     "beijing/round/2026-12-04/qualifying/men/1000/heats/-/groups": "published",
     "beijing/round/2026-12-04/qualifying/men/1000/heats/-/results": "official",
     "beijing/round/2026-12-04/qualifying/men/1000/preliminaries/-/groups": "published",
@@ -31,6 +31,7 @@
     "beijing/round/2026-12-04/qualifying/women/500/preliminaries/-/groups": "published",
     "beijing/round/2026-12-04/qualifying/women/500/preliminaries/-/results": "official",
     "beijing/round/2026-12-05/main/men/1500/final/-/groups": "published",
+    "beijing/round/2026-12-05/main/men/1500/final/-/results": "official",
     "beijing/round/2026-12-05/main/men/1500/semifinal/-/groups": "published",
     "beijing/round/2026-12-05/main/men/1500/semifinal/-/results": "official",
     "beijing/round/2026-12-05/main/men/500/final/-/groups": "published",
@@ -828,41 +829,6 @@
     "vancouver/time/2026-10-25/repechage/women/500/semifinal/-": "2026-10-26 04:11"
   },
   "events": [
-    {
-      "id": "8992a5535b2b6568",
-      "station": "shanghai",
-      "at": "2026-11-28T04:21:11+00:00",
-      "local_date": "2026-11-28",
-      "round": "semifinal",
-      "group": null,
-      "repechage": true,
-      "gender": "men",
-      "distance_m": 1500,
-      "format": "individual",
-      "kind": "groups",
-      "heats": 2,
-      "china": [
-        "Tianyou WANG",
-        "Zixia ZHANG"
-      ]
-    },
-    {
-      "id": "0dcba83254cf1bfc",
-      "station": "shanghai",
-      "at": "2026-11-28T04:31:20+00:00",
-      "local_date": "2026-11-28",
-      "round": "quarterfinal",
-      "group": null,
-      "repechage": false,
-      "gender": "women",
-      "distance_m": 1000,
-      "format": "individual",
-      "kind": "groups",
-      "heats": 4,
-      "china": [
-        "Yan ZHANG"
-      ]
-    },
     {
       "id": "da1f6a5c7dc50dff",
       "station": "shanghai",
@@ -3962,6 +3928,65 @@
           "status": "final_b"
         }
       ]
+    },
+    {
+      "id": "308a4dee1e6b8244",
+      "station": "beijing",
+      "at": "2026-12-05T09:11:25+00:00",
+      "local_date": "2026-12-05",
+      "round": "final",
+      "group": null,
+      "repechage": false,
+      "gender": "men",
+      "distance_m": 1500,
+      "format": "individual",
+      "kind": "results",
+      "china": [
+        "Bohao ZHANG",
+        "Tianyou WANG",
+        "Yuheng LI"
+      ],
+      "china_results": [
+        {
+          "name": "Bohao ZHANG",
+          "rank": 6,
+          "final_group": "A"
+        },
+        {
+          "name": "Tianyou WANG",
+          "rank": 7,
+          "final_group": "A"
+        },
+        {
+          "name": "Yuheng LI",
+          "rank": 3,
+          "final_group": "B"
+        }
+      ],
+      "podium": [
+        {
+          "rank": 1,
+          "name": "William DANDJINOU",
+          "country": "CAN"
+        },
+        {
+          "rank": 2,
+          "name": "Jens VAN 'T WOUT",
+          "country": "NED"
+        },
+        {
+          "rank": 3,
+          "name": "Semen ELISTRATOV",
+          "country": "AIN2"
+        }
+      ]
+    },
+    {
+      "id": "3d20985c6d1f545e",
+      "station": "beijing",
+      "kind": "rankings",
+      "at": "2026-12-05T09:11:25+00:00",
+      "changed": true
     }
   ]
 }
