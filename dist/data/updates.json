@@ -2,6 +2,53 @@
   "schema_version": 1,
   "events": [
     {
+      "id": "89dc32e74ddab6d4",
+      "station": "beijing",
+      "kind": "rankings",
+      "at": "2026-12-05T07:41:16+00:00",
+      "changed": true
+    },
+    {
+      "id": "3136a9879bc0026e",
+      "station": "beijing",
+      "at": "2026-12-05T07:41:16+00:00",
+      "local_date": "2026-12-05",
+      "round": "final",
+      "group": "A",
+      "repechage": false,
+      "gender": "women",
+      "distance_m": 1000,
+      "format": "individual",
+      "kind": "results",
+      "china": [
+        "张楚桐"
+      ],
+      "china_results": [
+        {
+          "name": "张楚桐",
+          "rank": 2,
+          "name_latin": "Chutong ZHANG"
+        }
+      ],
+      "podium": [
+        {
+          "rank": 1,
+          "name": "Courtney SARAULT",
+          "country": "CAN"
+        },
+        {
+          "rank": 2,
+          "name": "Xandra VELZEBOER",
+          "country": "NED"
+        },
+        {
+          "rank": 3,
+          "name": "Elisa CONFORTOLA",
+          "country": "ITA"
+        }
+      ]
+    },
+    {
       "id": "bd932fc85d8ba209",
       "station": "beijing",
       "at": "2026-12-05T07:21:16+00:00",
@@ -3163,68 +3210,6 @@
       "china": [
         "南佳延",
         "王欣然"
-      ]
-    },
-    {
-      "id": "3ef1f6534e8296a7",
-      "station": "shanghai",
-      "at": "2026-11-28T03:31:13+00:00",
-      "local_date": "2026-11-28",
-      "round": "quarterfinal",
-      "group": null,
-      "repechage": true,
-      "gender": "women",
-      "distance_m": 1000,
-      "format": "individual",
-      "kind": "results",
-      "china": [
-        "南佳延",
-        "王欣然"
-      ],
-      "china_results": [
-        {
-          "name": "南佳延",
-          "rank": 2,
-          "status": "advanced",
-          "name_latin": "Jiayan NAN"
-        },
-        {
-          "name": "王欣然",
-          "rank": 1,
-          "status": "advanced",
-          "name_latin": "Xinran WANG"
-        }
-      ]
-    },
-    {
-      "id": "4d111cfb0c873fe2",
-      "station": "shanghai",
-      "at": "2026-11-28T03:01:15+00:00",
-      "local_date": "2026-11-28",
-      "round": "quarterfinal",
-      "group": null,
-      "repechage": true,
-      "gender": "men",
-      "distance_m": 500,
-      "format": "individual",
-      "kind": "results",
-      "china": [
-        "李坤",
-        "李禹衡"
-      ],
-      "china_results": [
-        {
-          "name": "李坤",
-          "rank": 1,
-          "status": "advanced",
-          "name_latin": "Kun LI"
-        },
-        {
-          "name": "李禹衡",
-          "rank": 2,
-          "status": "out",
-          "name_latin": "Yuheng LI"
-        }
       ]
     }
   ]

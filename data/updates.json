@@ -2,7 +2,7 @@
   "schema_version": 1,
   "facts": {
     "beijing/entries": "676462dfe59fade1",
-    "beijing/rankings": "35becbf84d668340",
+    "beijing/rankings": "aabcb0a9e9400f4f",
     "beijing/round/2026-12-04/qualifying/men/1000/heats/-/groups": "published",
     "beijing/round/2026-12-04/qualifying/men/1000/heats/-/results": "official",
     "beijing/round/2026-12-04/qualifying/men/1000/preliminaries/-/groups": "published",
@@ -41,6 +41,7 @@
     "beijing/round/2026-12-05/main/mixed/2000/semifinal/-/groups": "published",
     "beijing/round/2026-12-05/main/mixed/2000/semifinal/-/results": "official",
     "beijing/round/2026-12-05/main/women/1000/final/-/groups": "published",
+    "beijing/round/2026-12-05/main/women/1000/final/-/results": "official",
     "beijing/round/2026-12-05/main/women/1000/quarterfinal/-/groups": "published",
     "beijing/round/2026-12-05/main/women/1000/quarterfinal/-/results": "official",
     "beijing/round/2026-12-05/main/women/1000/semifinal/-/groups": "published",
@@ -823,64 +824,6 @@
     "vancouver/time/2026-10-25/repechage/women/500/semifinal/-": "2026-10-26 04:11"
   },
   "events": [
-    {
-      "id": "4d111cfb0c873fe2",
-      "station": "shanghai",
-      "at": "2026-11-28T03:01:15+00:00",
-      "local_date": "2026-11-28",
-      "round": "quarterfinal",
-      "group": null,
-      "repechage": true,
-      "gender": "men",
-      "distance_m": 500,
-      "format": "individual",
-      "kind": "results",
-      "china": [
-        "Kun LI",
-        "Yuheng LI"
-      ],
-      "china_results": [
-        {
-          "name": "Kun LI",
-          "rank": 1,
-          "status": "advanced"
-        },
-        {
-          "name": "Yuheng LI",
-          "rank": 2,
-          "status": "out"
-        }
-      ]
-    },
-    {
-      "id": "3ef1f6534e8296a7",
-      "station": "shanghai",
-      "at": "2026-11-28T03:31:13+00:00",
-      "local_date": "2026-11-28",
-      "round": "quarterfinal",
-      "group": null,
-      "repechage": true,
-      "gender": "women",
-      "distance_m": 1000,
-      "format": "individual",
-      "kind": "results",
-      "china": [
-        "Jiayan NAN",
-        "Xinran WANG"
-      ],
-      "china_results": [
-        {
-          "name": "Jiayan NAN",
-          "rank": 2,
-          "status": "advanced"
-        },
-        {
-          "name": "Xinran WANG",
-          "rank": 1,
-          "status": "advanced"
-        }
-      ]
-    },
     {
       "id": "cf8fbbbe35a1e754",
       "station": "shanghai",
@@ -3954,6 +3897,52 @@
       "china": [
         "Chutong ZHANG"
       ]
+    },
+    {
+      "id": "3136a9879bc0026e",
+      "station": "beijing",
+      "at": "2026-12-05T07:41:16+00:00",
+      "local_date": "2026-12-05",
+      "round": "final",
+      "group": "A",
+      "repechage": false,
+      "gender": "women",
+      "distance_m": 1000,
+      "format": "individual",
+      "kind": "results",
+      "china": [
+        "Chutong ZHANG"
+      ],
+      "china_results": [
+        {
+          "name": "Chutong ZHANG",
+          "rank": 2
+        }
+      ],
+      "podium": [
+        {
+          "rank": 1,
+          "name": "Courtney SARAULT",
+          "country": "CAN"
+        },
+        {
+          "rank": 2,
+          "name": "Xandra VELZEBOER",
+          "country": "NED"
+        },
+        {
+          "rank": 3,
+          "name": "Elisa CONFORTOLA",
+          "country": "ITA"
+        }
+      ]
+    },
+    {
+      "id": "89dc32e74ddab6d4",
+      "station": "beijing",
+      "kind": "rankings",
+      "at": "2026-12-05T07:41:16+00:00",
+      "changed": true
     }
   ]
 }
