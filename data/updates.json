@@ -36,6 +36,8 @@
     "beijing/round/2026-12-05/repechage/men/1500/heats/-/groups": "published",
     "beijing/round/2026-12-05/repechage/men/1500/heats/-/results": "official",
     "beijing/round/2026-12-05/repechage/men/1500/quarterfinal/-/groups": "published",
+    "beijing/round/2026-12-05/repechage/men/1500/quarterfinal/-/results": "official",
+    "beijing/round/2026-12-05/repechage/men/1500/semifinal/-/groups": "published",
     "beijing/round/2026-12-05/repechage/men/500/heats/-/groups": "published",
     "beijing/round/2026-12-05/repechage/men/500/heats/-/results": "official",
     "beijing/round/2026-12-05/repechage/men/500/quarterfinal/-/groups": "published",
@@ -805,39 +807,6 @@
     "vancouver/time/2026-10-25/repechage/women/500/semifinal/-": "2026-10-26 04:11"
   },
   "events": [
-    {
-      "id": "d8a06be118eac51b",
-      "station": "shanghai",
-      "at": "2026-11-27T06:31:11+00:00",
-      "local_date": "2026-11-29",
-      "round": "heats",
-      "group": null,
-      "repechage": true,
-      "gender": "men",
-      "distance_m": 1000,
-      "format": "individual",
-      "kind": "groups",
-      "heats": 5,
-      "china": []
-    },
-    {
-      "id": "82ecef8cbe76a24a",
-      "station": "shanghai",
-      "at": "2026-11-27T07:21:11+00:00",
-      "local_date": "2026-11-28",
-      "round": "quarterfinal",
-      "group": null,
-      "repechage": true,
-      "gender": "women",
-      "distance_m": 1000,
-      "format": "individual",
-      "kind": "groups",
-      "heats": 6,
-      "china": [
-        "Jiayan NAN",
-        "Xinran WANG"
-      ]
-    },
     {
       "id": "c31851cd0a68d589",
       "station": "shanghai",
@@ -3975,6 +3944,53 @@
           "rank": 1,
           "status": "advanced"
         }
+      ]
+    },
+    {
+      "id": "1761d45471010ed0",
+      "station": "beijing",
+      "at": "2026-12-05T04:11:18+00:00",
+      "local_date": "2026-12-05",
+      "round": "quarterfinal",
+      "group": null,
+      "repechage": true,
+      "gender": "men",
+      "distance_m": 1500,
+      "format": "individual",
+      "kind": "results",
+      "china": [
+        "Long SUN",
+        "Tianyou WANG"
+      ],
+      "china_results": [
+        {
+          "name": "Long SUN",
+          "rank": 1,
+          "status": "advanced"
+        },
+        {
+          "name": "Tianyou WANG",
+          "rank": 1,
+          "status": "advanced"
+        }
+      ]
+    },
+    {
+      "id": "578f0c250bc01857",
+      "station": "beijing",
+      "at": "2026-12-05T04:11:18+00:00",
+      "local_date": "2026-12-05",
+      "round": "semifinal",
+      "group": null,
+      "repechage": true,
+      "gender": "men",
+      "distance_m": 1500,
+      "format": "individual",
+      "kind": "groups",
+      "heats": 2,
+      "china": [
+        "Long SUN",
+        "Tianyou WANG"
       ]
     }
   ]
