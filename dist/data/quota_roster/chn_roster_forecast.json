@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-05T04:22:43Z",
+  "generated_at": "2026-12-05T04:32:39Z",
   "as_of_date": "2026-12-05",
   "config_version": "2026.27.1",
   "next_wt_stop": {
@@ -13,7 +13,7 @@
   },
   "calibration_diagnostics": {
     "senior": {
-      "incrementalHeatsReplayed": 853
+      "incrementalHeatsReplayed": 855
     },
     "junior": {
       "eventsLoaded": 9,
@@ -72,9 +72,9 @@
         "men:1500": {
           "crossTierPairs": 46,
           "usedFallback": false,
-          "alpha": 0.816,
-          "beta": -0.271,
-          "correlationR": 0.6052,
+          "alpha": 0.8251,
+          "beta": -0.2664,
+          "correlationR": 0.6083,
           "paceWeight": 0.2,
           "juniorSkatersCalibrated": 170,
           "juniorMedianTimeS": 144.079
@@ -129,7 +129,7 @@
           "usedFallback": true,
           "alpha": 0.65,
           "beta": -0.25,
-          "correlationR": -0.0787,
+          "correlationR": -0.0886,
           "domesticSkatersCalibrated": 52
         }
       }
@@ -1460,7 +1460,7 @@
     "women": {
       "500": {
         "distance_m": 500,
-        "as_of": "2026-12-05T03:32:21+00:00",
+        "as_of": "2026-12-05T04:32:37+00:00",
         "slots": 4,
         "required_top40_for_4_slots": 3,
         "cutoff_rank": 40,
@@ -1552,7 +1552,7 @@
       },
       "1000": {
         "distance_m": 1000,
-        "as_of": "2026-12-05T03:32:21+00:00",
+        "as_of": "2026-12-05T04:32:37+00:00",
         "slots": 4,
         "required_top40_for_4_slots": 3,
         "cutoff_rank": 40,
@@ -1644,7 +1644,7 @@
       },
       "1500": {
         "distance_m": 1500,
-        "as_of": "2026-12-05T03:32:21+00:00",
+        "as_of": "2026-12-05T04:32:37+00:00",
         "slots": 4,
         "required_top40_for_4_slots": 3,
         "cutoff_rank": 40,
@@ -3418,7 +3418,7 @@
           "k1500": 4,
           "relay": 4
         },
-        "mean_objective": 2.2241,
+        "mean_objective": 2.1976,
         "distinct_lineups": 68,
         "candidates": [
           {
@@ -3496,9 +3496,9 @@
             },
             "main_roster_prob": 1,
             "entry_prob_matrix": {
-              "500": 0.811,
-              "1000": 0.772,
-              "1500": 0.412,
+              "500": 0.801,
+              "1000": 0.76,
+              "1500": 0.435,
               "relay": 0.815
             },
             "value_scores": {
@@ -3575,7 +3575,7 @@
               "final_a_count": 0,
               "best_rank": null
             },
-            "form_momentum": 0.0825,
+            "form_momentum": -0.0626,
             "recent_highlight": "国内甲组 衡水 500m #1",
             "skills": {
               "500": {
@@ -3587,23 +3587,23 @@
                 "sigma": 0.8666
               },
               "1500": {
-                "mu": 1.371,
-                "sigma": 0.9071
+                "mu": 1.0972,
+                "sigma": 0.8916
               }
             },
             "main_roster_prob": 1,
             "entry_prob_matrix": {
-              "500": 0.668,
-              "1000": 0.678,
-              "1500": 0.657,
-              "relay": 0.954
+              "500": 0.719,
+              "1000": 0.724,
+              "1500": 0.56,
+              "relay": 0.955
             },
             "value_scores": {
               "500": 0.0952,
               "1000": 0.0967,
-              "1500": 0.1237,
+              "1500": 0.0968,
               "relay": 0.6501,
-              "form": 0.0825
+              "form": -0.0626
             },
             "roster_tier": "core",
             "specialty_tag": "all_round",
@@ -3691,9 +3691,9 @@
             },
             "main_roster_prob": 1,
             "entry_prob_matrix": {
-              "500": 0.739,
-              "1000": 0.495,
-              "1500": 0.765,
+              "500": 0.737,
+              "1000": 0.481,
+              "1500": 0.781,
               "relay": 0.832
             },
             "value_scores": {
@@ -3774,11 +3774,11 @@
                 "sigma": 1.0183
               }
             },
-            "main_roster_prob": 0.918,
+            "main_roster_prob": 0.917,
             "entry_prob_matrix": {
-              "500": 0.457,
-              "1000": 0.5,
-              "1500": 0.816,
+              "500": 0.446,
+              "1000": 0.492,
+              "1500": 0.824,
               "relay": 0.346
             },
             "value_scores": {
@@ -3855,21 +3855,21 @@
                 "sigma": 0.8599
               },
               "1500": {
-                "mu": 0.7516,
-                "sigma": 0.9211
+                "mu": 0.7552,
+                "sigma": 0.9227
               }
             },
-            "main_roster_prob": 0.647,
+            "main_roster_prob": 0.644,
             "entry_prob_matrix": {
-              "500": 0.186,
-              "1000": 0.529,
-              "1500": 0.563,
-              "relay": 0.308
+              "500": 0.175,
+              "1000": 0.53,
+              "1500": 0.568,
+              "relay": 0.307
             },
             "value_scores": {
               "500": 0.0246,
               "1000": 0.0632,
-              "1500": 0.0694,
+              "1500": 0.0696,
               "relay": 0.3148,
               "form": 0.1564
             },
@@ -3944,12 +3944,12 @@
                 "sigma": 1.75
               }
             },
-            "main_roster_prob": 0.601,
+            "main_roster_prob": 0.598,
             "entry_prob_matrix": {
-              "500": 0.578,
-              "1000": 0.412,
-              "1500": 0.189,
-              "relay": 0.403
+              "500": 0.572,
+              "1000": 0.408,
+              "1500": 0.197,
+              "relay": 0.402
             },
             "value_scores": {
               "500": 0.0665,
@@ -4029,11 +4029,11 @@
                 "sigma": 1.0422
               }
             },
-            "main_roster_prob": 0.359,
+            "main_roster_prob": 0.356,
             "entry_prob_matrix": {
-              "500": 0.236,
-              "1000": 0.303,
-              "1500": 0.174,
+              "500": 0.229,
+              "1000": 0.297,
+              "1500": 0.181,
               "relay": 0.206
             },
             "value_scores": {
@@ -4097,7 +4097,7 @@
               "final_a_count": 0,
               "best_rank": null
             },
-            "form_momentum": 0.1565,
+            "form_momentum": 0.1642,
             "recent_highlight": "2026/27 JWC2 Bormio 500m #1",
             "skills": {
               "500": {
@@ -4109,23 +4109,23 @@
                 "sigma": 0.8695
               },
               "1500": {
-                "mu": 0.6325,
-                "sigma": 0.876
+                "mu": 0.6772,
+                "sigma": 0.8756
               }
             },
-            "main_roster_prob": 0.308,
+            "main_roster_prob": 0.318,
             "entry_prob_matrix": {
-              "500": 0.206,
-              "1000": 0.174,
-              "1500": 0.236,
+              "500": 0.205,
+              "1000": 0.176,
+              "1500": 0.253,
               "relay": 0.093
             },
             "value_scores": {
               "500": 0.0489,
               "1000": 0.0501,
-              "1500": 0.0629,
+              "1500": 0.0656,
               "relay": 0.2035,
-              "form": 0.1565
+              "form": 0.1642
             },
             "roster_tier": "cut",
             "specialty_tag": "mid_long",
@@ -4177,7 +4177,7 @@
               "500": 0.012,
               "1000": 0.031,
               "1500": 0.03,
-              "relay": 0.005
+              "relay": 0.006
             },
             "value_scores": {
               "500": 0.0167,
@@ -4355,9 +4355,9 @@
             },
             "main_roster_prob": 0.026,
             "entry_prob_matrix": {
-              "500": 0.01,
+              "500": 0.009,
               "1000": 0.019,
-              "1500": 0.021,
+              "1500": 0.022,
               "relay": 0.004
             },
             "value_scores": {
@@ -4767,8 +4767,8 @@
                 "sigma": 1.086
               },
               "1500": {
-                "mu": 0.1567,
-                "sigma": 1.2338
+                "mu": 0.1602,
+                "sigma": 1.2377
               }
             },
             "main_roster_prob": 0.002,
@@ -4865,8 +4865,8 @@
               "skr-8078",
               "skr-8157"
             ],
-            "frequency": 0.284,
-            "avg_objective": 2.0898,
+            "frequency": 0.281,
+            "avg_objective": 2.063,
             "modal_entries": {
               "500": [
                 "skr-20586",
@@ -4904,8 +4904,8 @@
               "skr-8078",
               "skr-8157"
             ],
-            "frequency": 0.133,
-            "avg_objective": 2.0573,
+            "frequency": 0.13,
+            "avg_objective": 2.0334,
             "modal_entries": {
               "500": [
                 "skr-18320",
@@ -4921,6 +4921,7 @@
                 "skr-6784"
               ],
               "1500": [
+                "skr-18320",
                 "skr-20570",
                 "skr-6784",
                 "skr-8078",
@@ -4944,8 +4945,8 @@
               "skr-8078",
               "skr-8157"
             ],
-            "frequency": 0.115,
-            "avg_objective": 2.004,
+            "frequency": 0.118,
+            "avg_objective": 1.9824,
             "modal_entries": {
               "500": [
                 "skr-20551",
@@ -4965,7 +4966,6 @@
               "1500": [
                 "skr-20551",
                 "skr-20570",
-                "skr-6784",
                 "skr-8078",
                 "skr-8157"
               ],
@@ -4987,8 +4987,8 @@
             "skr-8078",
             "skr-8157"
           ],
-          "frequency": 0.284,
-          "objective_at_mean": 1.4288,
+          "frequency": 0.281,
+          "objective_at_mean": 1.3992,
           "entries": {
             "500": [
               "skr-20586",
@@ -5026,7 +5026,7 @@
             "skr-8078",
             "skr-8157"
           ],
-          "objective": 1.4288,
+          "objective": 1.3992,
           "entries": {
             "500": [
               "skr-20586",
@@ -5079,9 +5079,9 @@
             "name_en": "Tianyou WANG",
             "name_zh": "王天佑",
             "role_tag": "mid_long",
-            "main_roster_prob": 0.308,
+            "main_roster_prob": 0.318,
             "primary_replacement_for": "skr-20570",
-            "marginal_loss": 0.0196,
+            "marginal_loss": 0.0169,
             "is_dual_eligible": true,
             "data_sources": [
               "Senior",
@@ -5123,8 +5123,8 @@
               "best_rank": null
             },
             "recent_highlight": "2026/27 JWC2 Bormio 500m #1",
-            "upside_score": 0.1859,
-            "versatility_score": 0.4939,
+            "upside_score": 0.1919,
+            "versatility_score": 0.5099,
             "roster_tier": "cut",
             "specialty_tag": "mid_long",
             "specialty_label": "中长距离",
@@ -6568,7 +6568,7 @@
           "k1500": 4,
           "relay": 4
         },
-        "mean_objective": 2.2241,
+        "mean_objective": 2.1976,
         "distinct_lineups": 68,
         "candidates": [
           {
@@ -6646,9 +6646,9 @@
             },
             "main_roster_prob": 1,
             "entry_prob_matrix": {
-              "500": 0.811,
-              "1000": 0.772,
-              "1500": 0.412,
+              "500": 0.801,
+              "1000": 0.76,
+              "1500": 0.435,
               "relay": 0.815
             },
             "value_scores": {
@@ -6725,7 +6725,7 @@
               "final_a_count": 0,
               "best_rank": null
             },
-            "form_momentum": 0.0825,
+            "form_momentum": -0.0626,
             "recent_highlight": "国内甲组 衡水 500m #1",
             "skills": {
               "500": {
@@ -6737,23 +6737,23 @@
                 "sigma": 0.8666
               },
               "1500": {
-                "mu": 1.371,
-                "sigma": 0.9071
+                "mu": 1.0972,
+                "sigma": 0.8916
               }
             },
             "main_roster_prob": 1,
             "entry_prob_matrix": {
-              "500": 0.668,
-              "1000": 0.678,
-              "1500": 0.657,
-              "relay": 0.954
+              "500": 0.719,
+              "1000": 0.724,
+              "1500": 0.56,
+              "relay": 0.955
             },
             "value_scores": {
               "500": 0.0952,
               "1000": 0.0967,
-              "1500": 0.1237,
+              "1500": 0.0968,
               "relay": 0.6501,
-              "form": 0.0825
+              "form": -0.0626
             },
             "roster_tier": "core",
             "specialty_tag": "all_round",
@@ -6841,9 +6841,9 @@
             },
             "main_roster_prob": 1,
             "entry_prob_matrix": {
-              "500": 0.739,
-              "1000": 0.495,
-              "1500": 0.765,
+              "500": 0.737,
+              "1000": 0.481,
+              "1500": 0.781,
               "relay": 0.832
             },
             "value_scores": {
@@ -6924,11 +6924,11 @@
                 "sigma": 1.0183
               }
             },
-            "main_roster_prob": 0.918,
+            "main_roster_prob": 0.917,
             "entry_prob_matrix": {
-              "500": 0.457,
-              "1000": 0.5,
-              "1500": 0.816,
+              "500": 0.446,
+              "1000": 0.492,
+              "1500": 0.824,
               "relay": 0.346
             },
             "value_scores": {
@@ -7005,21 +7005,21 @@
                 "sigma": 0.8599
               },
               "1500": {
-                "mu": 0.7516,
-                "sigma": 0.9211
+                "mu": 0.7552,
+                "sigma": 0.9227
               }
             },
-            "main_roster_prob": 0.647,
+            "main_roster_prob": 0.644,
             "entry_prob_matrix": {
-              "500": 0.186,
-              "1000": 0.529,
-              "1500": 0.563,
-              "relay": 0.308
+              "500": 0.175,
+              "1000": 0.53,
+              "1500": 0.568,
+              "relay": 0.307
             },
             "value_scores": {
               "500": 0.0246,
               "1000": 0.0632,
-              "1500": 0.0694,
+              "1500": 0.0696,
               "relay": 0.3148,
               "form": 0.1564
             },
@@ -7094,12 +7094,12 @@
                 "sigma": 1.75
               }
             },
-            "main_roster_prob": 0.601,
+            "main_roster_prob": 0.598,
             "entry_prob_matrix": {
-              "500": 0.578,
-              "1000": 0.412,
-              "1500": 0.189,
-              "relay": 0.403
+              "500": 0.572,
+              "1000": 0.408,
+              "1500": 0.197,
+              "relay": 0.402
             },
             "value_scores": {
               "500": 0.0665,
@@ -7179,11 +7179,11 @@
                 "sigma": 1.0422
               }
             },
-            "main_roster_prob": 0.359,
+            "main_roster_prob": 0.356,
             "entry_prob_matrix": {
-              "500": 0.236,
-              "1000": 0.303,
-              "1500": 0.174,
+              "500": 0.229,
+              "1000": 0.297,
+              "1500": 0.181,
               "relay": 0.206
             },
             "value_scores": {
@@ -7247,7 +7247,7 @@
               "final_a_count": 0,
               "best_rank": null
             },
-            "form_momentum": 0.1565,
+            "form_momentum": 0.1642,
             "recent_highlight": "2026/27 JWC2 Bormio 500m #1",
             "skills": {
               "500": {
@@ -7259,23 +7259,23 @@
                 "sigma": 0.8695
               },
               "1500": {
-                "mu": 0.6325,
-                "sigma": 0.876
+                "mu": 0.6772,
+                "sigma": 0.8756
               }
             },
-            "main_roster_prob": 0.308,
+            "main_roster_prob": 0.318,
             "entry_prob_matrix": {
-              "500": 0.206,
-              "1000": 0.174,
-              "1500": 0.236,
+              "500": 0.205,
+              "1000": 0.176,
+              "1500": 0.253,
               "relay": 0.093
             },
             "value_scores": {
               "500": 0.0489,
               "1000": 0.0501,
-              "1500": 0.0629,
+              "1500": 0.0656,
               "relay": 0.2035,
-              "form": 0.1565
+              "form": 0.1642
             },
             "roster_tier": "cut",
             "specialty_tag": "mid_long",
@@ -7327,7 +7327,7 @@
               "500": 0.012,
               "1000": 0.031,
               "1500": 0.03,
-              "relay": 0.005
+              "relay": 0.006
             },
             "value_scores": {
               "500": 0.0167,
@@ -7505,9 +7505,9 @@
             },
             "main_roster_prob": 0.026,
             "entry_prob_matrix": {
-              "500": 0.01,
+              "500": 0.009,
               "1000": 0.019,
-              "1500": 0.021,
+              "1500": 0.022,
               "relay": 0.004
             },
             "value_scores": {
@@ -7917,8 +7917,8 @@
                 "sigma": 1.086
               },
               "1500": {
-                "mu": 0.1567,
-                "sigma": 1.2338
+                "mu": 0.1602,
+                "sigma": 1.2377
               }
             },
             "main_roster_prob": 0.002,
@@ -8015,8 +8015,8 @@
               "skr-8078",
               "skr-8157"
             ],
-            "frequency": 0.284,
-            "avg_objective": 2.0898,
+            "frequency": 0.281,
+            "avg_objective": 2.063,
             "modal_entries": {
               "500": [
                 "skr-20586",
@@ -8054,8 +8054,8 @@
               "skr-8078",
               "skr-8157"
             ],
-            "frequency": 0.133,
-            "avg_objective": 2.0573,
+            "frequency": 0.13,
+            "avg_objective": 2.0334,
             "modal_entries": {
               "500": [
                 "skr-18320",
@@ -8071,6 +8071,7 @@
                 "skr-6784"
               ],
               "1500": [
+                "skr-18320",
                 "skr-20570",
                 "skr-6784",
                 "skr-8078",
@@ -8094,8 +8095,8 @@
               "skr-8078",
               "skr-8157"
             ],
-            "frequency": 0.115,
-            "avg_objective": 2.004,
+            "frequency": 0.118,
+            "avg_objective": 1.9824,
             "modal_entries": {
               "500": [
                 "skr-20551",
@@ -8115,7 +8116,6 @@
               "1500": [
                 "skr-20551",
                 "skr-20570",
-                "skr-6784",
                 "skr-8078",
                 "skr-8157"
               ],
@@ -8137,8 +8137,8 @@
             "skr-8078",
             "skr-8157"
           ],
-          "frequency": 0.284,
-          "objective_at_mean": 1.4288,
+          "frequency": 0.281,
+          "objective_at_mean": 1.3992,
           "entries": {
             "500": [
               "skr-20586",
@@ -8176,7 +8176,7 @@
             "skr-8078",
             "skr-8157"
           ],
-          "objective": 1.4288,
+          "objective": 1.3992,
           "entries": {
             "500": [
               "skr-20586",
@@ -8229,9 +8229,9 @@
             "name_en": "Tianyou WANG",
             "name_zh": "王天佑",
             "role_tag": "mid_long",
-            "main_roster_prob": 0.308,
+            "main_roster_prob": 0.318,
             "primary_replacement_for": "skr-20570",
-            "marginal_loss": 0.0196,
+            "marginal_loss": 0.0169,
             "is_dual_eligible": true,
             "data_sources": [
               "Senior",
@@ -8273,8 +8273,8 @@
               "best_rank": null
             },
             "recent_highlight": "2026/27 JWC2 Bormio 500m #1",
-            "upside_score": 0.1859,
-            "versatility_score": 0.4939,
+            "upside_score": 0.1919,
+            "versatility_score": 0.5099,
             "roster_tier": "cut",
             "specialty_tag": "mid_long",
             "specialty_label": "中长距离",
@@ -9855,7 +9855,7 @@
           "k1500": 2,
           "relay": 4
         },
-        "mean_objective": 1.6113,
+        "mean_objective": 1.5855,
         "distinct_lineups": 50,
         "candidates": [
           {
@@ -9915,7 +9915,7 @@
               "final_a_count": 0,
               "best_rank": null
             },
-            "form_momentum": 0.0825,
+            "form_momentum": -0.0626,
             "recent_highlight": "国内甲组 衡水 500m #1",
             "skills": {
               "500": {
@@ -9927,30 +9927,30 @@
                 "sigma": 0.8666
               },
               "1500": {
-                "mu": 1.371,
-                "sigma": 0.9071
+                "mu": 1.0972,
+                "sigma": 0.8916
               }
             },
             "main_roster_prob": 1,
             "entry_prob_matrix": {
-              "500": 0.711,
-              "1000": 0.518,
-              "1500": 0.537,
+              "500": 0.726,
+              "1000": 0.532,
+              "1500": 0.454,
               "relay": 0.972
             },
             "value_scores": {
               "500": 0.0952,
               "1000": 0.0967,
-              "1500": 0.1237,
+              "1500": 0.0968,
               "relay": 0.6501,
-              "form": 0.0825
+              "form": -0.0626
             },
             "roster_tier": "core",
             "specialty_tag": "all_round",
             "specialty_label": "全能主力",
             "recommended_entries": [
+              "500",
               "1000",
-              "1500",
               "relay"
             ],
             "status_note": "本季WT 5站 · 1000m #13"
@@ -10031,10 +10031,10 @@
             },
             "main_roster_prob": 1,
             "entry_prob_matrix": {
-              "500": 0.666,
-              "1000": 0.304,
-              "1500": 0.572,
-              "relay": 0.89
+              "500": 0.663,
+              "1000": 0.297,
+              "1500": 0.601,
+              "relay": 0.891
             },
             "value_scores": {
               "500": 0.0826,
@@ -10128,10 +10128,10 @@
             },
             "main_roster_prob": 0.999,
             "entry_prob_matrix": {
-              "500": 0.551,
+              "500": 0.548,
               "1000": 0.326,
-              "1500": 0.22,
-              "relay": 0.869
+              "1500": 0.23,
+              "relay": 0.87
             },
             "value_scores": {
               "500": 0.0589,
@@ -10144,7 +10144,6 @@
             "specialty_tag": "sprint_relay",
             "specialty_label": "短距离 / 接力",
             "recommended_entries": [
-              "500",
               "1000",
               "relay"
             ],
@@ -10211,12 +10210,12 @@
                 "sigma": 1.0183
               }
             },
-            "main_roster_prob": 0.725,
+            "main_roster_prob": 0.722,
             "entry_prob_matrix": {
-              "500": 0.275,
-              "1000": 0.207,
-              "1500": 0.262,
-              "relay": 0.381
+              "500": 0.271,
+              "1000": 0.204,
+              "1500": 0.282,
+              "relay": 0.379
             },
             "value_scores": {
               "500": 0.0245,
@@ -10228,7 +10227,9 @@
             "roster_tier": "core",
             "specialty_tag": "mid_long",
             "specialty_label": "中长距离",
-            "recommended_entries": [],
+            "recommended_entries": [
+              "1500"
+            ],
             "status_note": "本季WT 3站 · 1500m #14"
           },
           {
@@ -10295,9 +10296,9 @@
             },
             "main_roster_prob": 0.459,
             "entry_prob_matrix": {
-              "500": 0.369,
-              "1000": 0.176,
-              "1500": 0.051,
+              "500": 0.367,
+              "1000": 0.174,
+              "1500": 0.054,
               "relay": 0.367
             },
             "value_scores": {
@@ -10374,21 +10375,21 @@
                 "sigma": 0.8599
               },
               "1500": {
-                "mu": 0.7516,
-                "sigma": 0.9211
+                "mu": 0.7552,
+                "sigma": 0.9227
               }
             },
-            "main_roster_prob": 0.302,
+            "main_roster_prob": 0.301,
             "entry_prob_matrix": {
-              "500": 0.088,
-              "1000": 0.199,
-              "1500": 0.151,
+              "500": 0.087,
+              "1000": 0.198,
+              "1500": 0.153,
               "relay": 0.226
             },
             "value_scores": {
               "500": 0.0246,
               "1000": 0.0632,
-              "1500": 0.0694,
+              "1500": 0.0696,
               "relay": 0.3148,
               "form": 0.1564
             },
@@ -10464,9 +10465,9 @@
             },
             "main_roster_prob": 0.202,
             "entry_prob_matrix": {
-              "500": 0.139,
+              "500": 0.138,
               "1000": 0.091,
-              "1500": 0.038,
+              "1500": 0.041,
               "relay": 0.16
             },
             "value_scores": {
@@ -10530,7 +10531,7 @@
               "final_a_count": 0,
               "best_rank": null
             },
-            "form_momentum": 0.1565,
+            "form_momentum": 0.1642,
             "recent_highlight": "2026/27 JWC2 Bormio 500m #1",
             "skills": {
               "500": {
@@ -10542,23 +10543,23 @@
                 "sigma": 0.8695
               },
               "1500": {
-                "mu": 0.6325,
-                "sigma": 0.876
+                "mu": 0.6772,
+                "sigma": 0.8756
               }
             },
-            "main_roster_prob": 0.178,
+            "main_roster_prob": 0.183,
             "entry_prob_matrix": {
               "500": 0.13,
               "1000": 0.092,
-              "1500": 0.083,
-              "relay": 0.084
+              "1500": 0.098,
+              "relay": 0.085
             },
             "value_scores": {
               "500": 0.0489,
               "1000": 0.0501,
-              "1500": 0.0629,
+              "1500": 0.0656,
               "relay": 0.2035,
-              "form": 0.1565
+              "form": 0.1642
             },
             "roster_tier": "cut",
             "specialty_tag": "mid_long",
@@ -10668,7 +10669,7 @@
             "entry_prob_matrix": {
               "500": 0.017,
               "1000": 0.014,
-              "1500": 0.012,
+              "1500": 0.013,
               "relay": 0.01
             },
             "value_scores": {
@@ -11108,66 +11109,6 @@
             "status_note": "国内甲组 总积分 #1"
           },
           {
-            "athlete_id": "skr-18305",
-            "name_en": "XIAO SUN",
-            "name_zh": "孙枭",
-            "age_group": "SENIOR_ONLY",
-            "is_dual_eligible": false,
-            "data_sources": [
-              "JWC",
-              "Domestic"
-            ],
-            "qualification_path": "DOMESTIC_GOLD",
-            "world_ranking_top40_distances": [],
-            "world_ranks": {},
-            "wt_2026_27": {
-              "stops_count": 0,
-              "stops": [],
-              "distances_entered": [],
-              "relay_starts": 0,
-              "final_a_count": 0,
-              "best_rank": null
-            },
-            "form_momentum": 0.1819,
-            "recent_highlight": "国内甲组 1500m #1",
-            "skills": {
-              "500": {
-                "mu": 0.6444,
-                "sigma": 1.4434
-              },
-              "1000": {
-                "mu": 0.0762,
-                "sigma": 1.086
-              },
-              "1500": {
-                "mu": 0.1567,
-                "sigma": 1.2338
-              }
-            },
-            "main_roster_prob": 0.002,
-            "entry_prob_matrix": {
-              "500": 0.002,
-              "1000": 0.001,
-              "1500": 0.001,
-              "relay": 0.001
-            },
-            "value_scores": {
-              "500": 0.0299,
-              "1000": 0.0228,
-              "1500": 0.0353,
-              "relay": 0.0064,
-              "form": 0.1819
-            },
-            "roster_tier": "pool",
-            "specialty_tag": "sprint_relay",
-            "specialty_label": "短距离 / 接力",
-            "recommended_entries": [
-              "500",
-              "1500"
-            ],
-            "status_note": "国内甲组 1500m #1"
-          },
-          {
             "athlete_id": "skr-8107",
             "name_en": "Tianyi ZHANG",
             "name_zh": "张添翼",
@@ -11226,6 +11167,66 @@
               "1500"
             ],
             "status_note": "国内甲组 七台河 1500m #1"
+          },
+          {
+            "athlete_id": "skr-18305",
+            "name_en": "XIAO SUN",
+            "name_zh": "孙枭",
+            "age_group": "SENIOR_ONLY",
+            "is_dual_eligible": false,
+            "data_sources": [
+              "JWC",
+              "Domestic"
+            ],
+            "qualification_path": "DOMESTIC_GOLD",
+            "world_ranking_top40_distances": [],
+            "world_ranks": {},
+            "wt_2026_27": {
+              "stops_count": 0,
+              "stops": [],
+              "distances_entered": [],
+              "relay_starts": 0,
+              "final_a_count": 0,
+              "best_rank": null
+            },
+            "form_momentum": 0.1819,
+            "recent_highlight": "国内甲组 1500m #1",
+            "skills": {
+              "500": {
+                "mu": 0.6444,
+                "sigma": 1.4434
+              },
+              "1000": {
+                "mu": 0.0762,
+                "sigma": 1.086
+              },
+              "1500": {
+                "mu": 0.1602,
+                "sigma": 1.2377
+              }
+            },
+            "main_roster_prob": 0.001,
+            "entry_prob_matrix": {
+              "500": 0.001,
+              "1000": 0,
+              "1500": 0.001,
+              "relay": 0
+            },
+            "value_scores": {
+              "500": 0.0299,
+              "1000": 0.0228,
+              "1500": 0.0353,
+              "relay": 0.0064,
+              "form": 0.1819
+            },
+            "roster_tier": "pool",
+            "specialty_tag": "sprint_relay",
+            "specialty_label": "短距离 / 接力",
+            "recommended_entries": [
+              "500",
+              "1500"
+            ],
+            "status_note": "国内甲组 1500m #1"
           },
           {
             "athlete_id": "skr-22883",
@@ -11297,8 +11298,8 @@
               "skr-8078",
               "skr-8157"
             ],
-            "frequency": 0.295,
-            "avg_objective": 1.4872,
+            "frequency": 0.293,
+            "avg_objective": 1.4591,
             "modal_entries": {
               "500": [
                 "skr-20586",
@@ -11329,8 +11330,8 @@
               "skr-8078",
               "skr-8157"
             ],
-            "frequency": 0.174,
-            "avg_objective": 1.4582,
+            "frequency": 0.173,
+            "avg_objective": 1.4384,
             "modal_entries": {
               "500": [
                 "skr-20586",
@@ -11354,28 +11355,30 @@
           },
           {
             "athlete_ids": [
-              "skr-18320",
+              "skr-20551",
               "skr-20586",
               "skr-6784",
               "skr-8078",
               "skr-8157"
             ],
             "frequency": 0.096,
-            "avg_objective": 1.5708,
+            "avg_objective": 1.4406,
             "modal_entries": {
               "500": [
-                "skr-18320",
-                "skr-20586",
+                "skr-20551",
                 "skr-6784",
                 "skr-8078"
               ],
-              "1000": [],
+              "1000": [
+                "skr-20551",
+                "skr-6784"
+              ],
               "1500": [
-                "skr-6784",
+                "skr-20551",
                 "skr-8078"
               ],
               "relay": [
-                "skr-18320",
+                "skr-20551",
                 "skr-20586",
                 "skr-6784",
                 "skr-8078",
@@ -11392,12 +11395,12 @@
             "skr-8078",
             "skr-8157"
           ],
-          "frequency": 0.295,
-          "objective_at_mean": 0.8976,
+          "frequency": 0.293,
+          "objective_at_mean": 0.8679,
           "entries": {
             "500": [
-              "skr-20586",
               "skr-4167",
+              "skr-6784",
               "skr-8078"
             ],
             "1000": [
@@ -11405,8 +11408,8 @@
               "skr-6784"
             ],
             "1500": [
-              "skr-6784",
-              "skr-8078"
+              "skr-8078",
+              "skr-8157"
             ],
             "relay": [
               "skr-20586",
@@ -11425,11 +11428,11 @@
             "skr-8078",
             "skr-8157"
           ],
-          "objective": 0.8976,
+          "objective": 0.8679,
           "entries": {
             "500": [
-              "skr-20586",
               "skr-4167",
+              "skr-6784",
               "skr-8078"
             ],
             "1000": [
@@ -11437,8 +11440,8 @@
               "skr-6784"
             ],
             "1500": [
-              "skr-6784",
-              "skr-8078"
+              "skr-8078",
+              "skr-8157"
             ],
             "relay": [
               "skr-20586",
@@ -11473,9 +11476,9 @@
             "name_en": "Yuheng LI",
             "name_zh": "李禹衡",
             "role_tag": "sprint_relay",
-            "main_roster_prob": 0.302,
+            "main_roster_prob": 0.301,
             "primary_replacement_for": "skr-4167",
-            "marginal_loss": 0.007,
+            "marginal_loss": -0.0099,
             "is_dual_eligible": true,
             "data_sources": [
               "Senior",
@@ -11518,8 +11521,8 @@
               "best_rank": null
             },
             "recent_highlight": "2026/27 JWC2 Bormio 1500m #1",
-            "upside_score": 0.2124,
-            "versatility_score": 0.5144,
+            "upside_score": 0.2133,
+            "versatility_score": 0.5143,
             "roster_tier": "cut",
             "specialty_tag": "mid_long",
             "specialty_label": "中长距离",
@@ -11531,13 +11534,74 @@
           },
           {
             "reserve_rank": 2,
+            "athlete_id": "skr-20551",
+            "name_en": "Tianyou WANG",
+            "name_zh": "王天佑",
+            "role_tag": "mid_long",
+            "main_roster_prob": 0.183,
+            "primary_replacement_for": "skr-8157",
+            "marginal_loss": -0.008,
+            "is_dual_eligible": true,
+            "data_sources": [
+              "Senior",
+              "JWC",
+              "Domestic"
+            ],
+            "qualification_path": "WT_2026_27",
+            "world_ranking_top40_distances": [
+              1500
+            ],
+            "world_ranks": {
+              "1000": {
+                "rank": 46,
+                "points": 456,
+                "cutoff_points": 614,
+                "margin_vs_top40": -158,
+                "in_top40": false
+              },
+              "1500": {
+                "rank": 33,
+                "points": 1673,
+                "cutoff_points": 874,
+                "margin_vs_top40": 799,
+                "in_top40": true
+              }
+            },
+            "wt_2026_27": {
+              "stops_count": 2,
+              "stops": [
+                "Beijing",
+                "Shanghai"
+              ],
+              "distances_entered": [
+                1000,
+                1500
+              ],
+              "relay_starts": 0,
+              "final_a_count": 0,
+              "best_rank": null
+            },
+            "recent_highlight": "2026/27 JWC2 Bormio 500m #1",
+            "upside_score": 0.1919,
+            "versatility_score": 0.3749,
+            "roster_tier": "cut",
+            "specialty_tag": "mid_long",
+            "specialty_label": "中长距离",
+            "recommended_entries": [
+              "1000",
+              "1500"
+            ],
+            "status_note": "1500m #33 保席临界"
+          },
+          {
+            "reserve_rank": 3,
             "athlete_id": "skr-18320",
             "name_en": "Kerui SONG",
             "name_zh": "宋柯睿",
             "role_tag": "mid_long",
             "main_roster_prob": 0.202,
             "primary_replacement_for": "skr-8157",
-            "marginal_loss": 0.0006,
+            "marginal_loss": 0.0008,
             "is_dual_eligible": false,
             "data_sources": [
               "Senior",
@@ -11591,67 +11655,6 @@
             "status_note": "1000m #34 保席临界"
           },
           {
-            "reserve_rank": 3,
-            "athlete_id": "skr-20551",
-            "name_en": "Tianyou WANG",
-            "name_zh": "王天佑",
-            "role_tag": "mid_long",
-            "main_roster_prob": 0.178,
-            "primary_replacement_for": "skr-8157",
-            "marginal_loss": -0.0029,
-            "is_dual_eligible": true,
-            "data_sources": [
-              "Senior",
-              "JWC",
-              "Domestic"
-            ],
-            "qualification_path": "WT_2026_27",
-            "world_ranking_top40_distances": [
-              1500
-            ],
-            "world_ranks": {
-              "1000": {
-                "rank": 46,
-                "points": 456,
-                "cutoff_points": 614,
-                "margin_vs_top40": -158,
-                "in_top40": false
-              },
-              "1500": {
-                "rank": 33,
-                "points": 1673,
-                "cutoff_points": 874,
-                "margin_vs_top40": 799,
-                "in_top40": true
-              }
-            },
-            "wt_2026_27": {
-              "stops_count": 2,
-              "stops": [
-                "Beijing",
-                "Shanghai"
-              ],
-              "distances_entered": [
-                1000,
-                1500
-              ],
-              "relay_starts": 0,
-              "final_a_count": 0,
-              "best_rank": null
-            },
-            "recent_highlight": "2026/27 JWC2 Bormio 500m #1",
-            "upside_score": 0.1859,
-            "versatility_score": 0.3639,
-            "roster_tier": "cut",
-            "specialty_tag": "mid_long",
-            "specialty_label": "中长距离",
-            "recommended_entries": [
-              "1000",
-              "1500"
-            ],
-            "status_note": "1500m #33 保席临界"
-          },
-          {
             "reserve_rank": 4,
             "athlete_id": "skr-8145",
             "name_en": "Yuchen ZHONG",
@@ -11659,7 +11662,7 @@
             "role_tag": "sprint_relay",
             "main_roster_prob": 0.023,
             "primary_replacement_for": "skr-4167",
-            "marginal_loss": 0.0247,
+            "marginal_loss": 0.0173,
             "is_dual_eligible": false,
             "data_sources": [
               "Senior",
@@ -11699,7 +11702,7 @@
             "role_tag": "versatile_upside",
             "main_roster_prob": 0.031,
             "primary_replacement_for": "skr-4167",
-            "marginal_loss": 0.0271,
+            "marginal_loss": 0.0184,
             "is_dual_eligible": false,
             "data_sources": [
               "Domestic"
@@ -11735,7 +11738,7 @@
             "role_tag": "versatile_upside",
             "main_roster_prob": 0.02,
             "primary_replacement_for": "skr-4167",
-            "marginal_loss": 0.0269,
+            "marginal_loss": 0.0182,
             "is_dual_eligible": false,
             "data_sources": [
               "Domestic"
