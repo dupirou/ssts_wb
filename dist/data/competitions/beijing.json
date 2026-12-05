@@ -3,7 +3,7 @@
   "event_id": "beijing",
   "entries": {
     "status": "available",
-    "update_status": "ok",
+    "update_status": "error",
     "checked_at": "2026-12-05T00:01:20+00:00",
     "updated_at": "2026-11-25T15:01:40+00:00",
     "source_urls": [
@@ -1748,11 +1748,12 @@
         "participation": "active"
       }
     ],
-    "published_at": "2026-11-25"
+    "published_at": "2026-11-25",
+    "error": "unexpected: documents: The read operation timed out"
   },
   "rounds": {
     "status": "available",
-    "update_status": "ok",
+    "update_status": "error",
     "checked_at": "2026-12-05T01:51:18+00:00",
     "updated_at": "2026-12-05T01:51:18+00:00",
     "source_urls": [
@@ -15600,14 +15601,16 @@
       "2026-12-06/repechage/women/500/heats/-": "The first and second placed skaters from each race and up to a maximum of two fastest third place skaters qualify for Rep Quarterfinals.",
       "2026-12-06/repechage/women/500/quarterfinal/-": "The first placed skater from each race and up to a maximum of four fastest second place skaters qualify for Rep Semifinals.",
       "2026-12-06/repechage/women/500/semifinal/-": "The first placed skater from each race qualify for Quarterfinals."
-    }
+    },
+    "error": "unexpected: documents: The read operation timed out"
   },
   "rankings": {
     "status": "not_published",
-    "update_status": "ok",
+    "update_status": "error",
     "checked_at": "2026-12-05T00:01:20+00:00",
     "updated_at": null,
     "source_urls": [],
-    "items": []
+    "items": [],
+    "error": "unexpected: documents: The read operation timed out"
   }
 }

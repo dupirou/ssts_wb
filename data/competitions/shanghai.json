@@ -3,7 +3,7 @@
   "event_id": "shanghai",
   "entries": {
     "status": "available",
-    "update_status": "ok",
+    "update_status": "error",
     "checked_at": "2026-12-05T00:01:10+00:00",
     "updated_at": "2026-11-28T09:31:27+00:00",
     "source_urls": [
@@ -1787,11 +1787,12 @@
         "participation": "active"
       }
     ],
-    "published_at": "2026-11-17"
+    "published_at": "2026-11-17",
+    "error": "unexpected: documents: The read operation timed out; unexpected: results: The read operation timed out"
   },
   "rounds": {
     "status": "available",
-    "update_status": "ok",
+    "update_status": "error",
     "checked_at": "2026-12-05T00:01:10+00:00",
     "updated_at": "2026-11-29T09:51:15+00:00",
     "source_urls": [
@@ -22531,11 +22532,12 @@
       "2026-11-29/repechage/women/500/heats/-": "The first, second and third placed skaters from each race and up to a maximum of two fastest fourth place skaters qualify for Rep Quarterfinals.",
       "2026-11-29/repechage/women/500/quarterfinal/-": "The first placed skater from each race and up to a maximum of four fastest second place skaters qualify for Rep Semifinals.",
       "2026-11-29/repechage/women/500/semifinal/-": "The first placed skater from each race qualify for Quarterfinals."
-    }
+    },
+    "error": "unexpected: documents: The read operation timed out; unexpected: results: The read operation timed out"
   },
   "rankings": {
     "status": "available",
-    "update_status": "ok",
+    "update_status": "error",
     "checked_at": "2026-12-05T00:01:10+00:00",
     "updated_at": "2026-12-02T10:01:19+00:00",
     "source_urls": [
@@ -32247,6 +32249,7 @@
         "official_details": "70       5      32                                        107   0:42.697",
         "source_url": "https://isu-d8g8b4b7ece7aphs.a03.azurefd.net/isudamcontainer/uploads/isunewrevamp/document/original/7b9e8bc99102cb15718491e12e912b3c12753e29fc93872c34bd425c3f134cfb.pdf"
       }
-    ]
+    ],
+    "error": "unexpected: documents: The read operation timed out; unexpected: results: The read operation timed out"
   }
 }
