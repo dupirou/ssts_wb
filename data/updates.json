@@ -34,6 +34,7 @@
     "beijing/round/2026-12-05/main/women/3000/semifinal/-/groups": "published",
     "beijing/round/2026-12-05/repechage/men/1500/heats/-/groups": "published",
     "beijing/round/2026-12-05/repechage/men/1500/heats/-/results": "official",
+    "beijing/round/2026-12-05/repechage/men/1500/quarterfinal/-/groups": "published",
     "beijing/round/2026-12-05/repechage/men/500/heats/-/groups": "published",
     "beijing/round/2026-12-05/repechage/men/500/heats/-/results": "official",
     "beijing/round/2026-12-05/repechage/men/500/quarterfinal/-/groups": "published",
@@ -798,26 +799,6 @@
     "vancouver/time/2026-10-25/repechage/women/500/semifinal/-": "2026-10-26 04:11"
   },
   "events": [
-    {
-      "id": "1b12a40aa130e395",
-      "station": "shanghai",
-      "at": "2026-11-27T03:31:15+00:00",
-      "local_date": "2026-11-27",
-      "round": "heats",
-      "group": null,
-      "repechage": false,
-      "gender": "men",
-      "distance_m": 1000,
-      "format": "individual",
-      "kind": "groups",
-      "heats": 8,
-      "china": [
-        "Bohao ZHANG",
-        "Long SUN",
-        "Tianyou WANG",
-        "Zixia ZHANG"
-      ]
-    },
     {
       "id": "49bf6fe7e07e3b5e",
       "station": "shanghai",
@@ -3621,12 +3602,12 @@
         {
           "name": "Long SUN",
           "rank": 3,
-          "status": "out"
+          "status": "repechage"
         },
         {
           "name": "Tianyou WANG",
           "rank": 4,
-          "status": "out"
+          "status": "repechage"
         },
         {
           "name": "Yuheng LI",
@@ -4009,6 +3990,24 @@
       "kind": "results",
       "china": [],
       "china_results": []
+    },
+    {
+      "id": "af2c1bc8bc76cf82",
+      "station": "beijing",
+      "at": "2026-12-05T02:31:20+00:00",
+      "local_date": "2026-12-05",
+      "round": "quarterfinal",
+      "group": null,
+      "repechage": true,
+      "gender": "men",
+      "distance_m": 1500,
+      "format": "individual",
+      "kind": "groups",
+      "heats": 5,
+      "china": [
+        "Long SUN",
+        "Tianyou WANG"
+      ]
     }
   ]
 }
