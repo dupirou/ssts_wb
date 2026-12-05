@@ -32,6 +32,7 @@
     "beijing/round/2026-12-05/main/men/500/quarterfinal/-/groups": "published",
     "beijing/round/2026-12-05/main/men/5000/semifinal/-/groups": "published",
     "beijing/round/2026-12-05/main/mixed/2000/semifinal/-/groups": "published",
+    "beijing/round/2026-12-05/main/women/1000/quarterfinal/-/groups": "published",
     "beijing/round/2026-12-05/main/women/3000/semifinal/-/groups": "published",
     "beijing/round/2026-12-05/repechage/men/1500/heats/-/groups": "published",
     "beijing/round/2026-12-05/repechage/men/1500/heats/-/results": "official",
@@ -47,6 +48,7 @@
     "beijing/round/2026-12-05/repechage/women/1000/quarterfinal/-/groups": "published",
     "beijing/round/2026-12-05/repechage/women/1000/quarterfinal/-/results": "official",
     "beijing/round/2026-12-05/repechage/women/1000/semifinal/-/groups": "published",
+    "beijing/round/2026-12-05/repechage/women/1000/semifinal/-/results": "official",
     "beijing/round/2026-12-06/repechage/men/1000/heats/-/groups": "published",
     "beijing/round/2026-12-06/repechage/women/1500/quarterfinal/-/groups": "published",
     "beijing/round/2026-12-06/repechage/women/500/heats/-/groups": "published",
@@ -807,82 +809,6 @@
     "vancouver/time/2026-10-25/repechage/women/500/semifinal/-": "2026-10-26 04:11"
   },
   "events": [
-    {
-      "id": "c31851cd0a68d589",
-      "station": "shanghai",
-      "at": "2026-11-27T07:21:11+00:00",
-      "local_date": "2026-11-27",
-      "round": "heats",
-      "group": null,
-      "repechage": false,
-      "gender": "women",
-      "distance_m": 1000,
-      "format": "individual",
-      "kind": "results",
-      "china": [
-        "Li GONG",
-        "Xinran WANG",
-        "Yan ZHANG"
-      ],
-      "china_results": [
-        {
-          "name": "Li GONG",
-          "rank": null,
-          "status": "out"
-        },
-        {
-          "name": "Xinran WANG",
-          "rank": 3,
-          "status": "repechage"
-        },
-        {
-          "name": "Yan ZHANG",
-          "rank": 2,
-          "status": "advanced"
-        }
-      ]
-    },
-    {
-      "id": "cb1858c4e0962333",
-      "station": "shanghai",
-      "at": "2026-11-27T07:51:25+00:00",
-      "local_date": "2026-11-27",
-      "round": "heats",
-      "group": null,
-      "repechage": false,
-      "gender": "men",
-      "distance_m": 1000,
-      "format": "individual",
-      "kind": "results",
-      "china": [
-        "Bohao ZHANG",
-        "Long SUN",
-        "Tianyou WANG",
-        "Zixia ZHANG"
-      ],
-      "china_results": [
-        {
-          "name": "Bohao ZHANG",
-          "rank": 4,
-          "status": "repechage"
-        },
-        {
-          "name": "Long SUN",
-          "rank": 4,
-          "status": "advanced"
-        },
-        {
-          "name": "Tianyou WANG",
-          "rank": 3,
-          "status": "advanced"
-        },
-        {
-          "name": "Zixia ZHANG",
-          "rank": 2,
-          "status": "advanced"
-        }
-      ]
-    },
     {
       "id": "335124e8b96f9c8b",
       "station": "shanghai",
@@ -3992,6 +3918,40 @@
         "Long SUN",
         "Tianyou WANG"
       ]
+    },
+    {
+      "id": "582d08c6bd41ff63",
+      "station": "beijing",
+      "at": "2026-12-05T04:21:24+00:00",
+      "local_date": "2026-12-05",
+      "round": "quarterfinal",
+      "group": null,
+      "repechage": false,
+      "gender": "women",
+      "distance_m": 1000,
+      "format": "individual",
+      "kind": "groups",
+      "heats": 4,
+      "china": [
+        "Chutong ZHANG",
+        "Jiarui SONG",
+        "Yan ZHANG"
+      ]
+    },
+    {
+      "id": "c8e00a676062d616",
+      "station": "beijing",
+      "at": "2026-12-05T04:21:24+00:00",
+      "local_date": "2026-12-05",
+      "round": "semifinal",
+      "group": null,
+      "repechage": true,
+      "gender": "women",
+      "distance_m": 1000,
+      "format": "individual",
+      "kind": "results",
+      "china": [],
+      "china_results": []
     }
   ]
 }
