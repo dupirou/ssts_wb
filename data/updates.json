@@ -50,6 +50,7 @@
     "beijing/round/2026-12-05/main/women/1000/semifinal/-/groups": "published",
     "beijing/round/2026-12-05/main/women/1000/semifinal/-/results": "official",
     "beijing/round/2026-12-05/main/women/3000/final/-/groups": "published",
+    "beijing/round/2026-12-05/main/women/3000/final/-/results": "official",
     "beijing/round/2026-12-05/main/women/3000/semifinal/-/groups": "published",
     "beijing/round/2026-12-05/main/women/3000/semifinal/-/results": "official",
     "beijing/round/2026-12-05/repechage/men/1500/heats/-/groups": "published",
@@ -829,35 +830,6 @@
     "vancouver/time/2026-10-25/repechage/women/500/semifinal/-": "2026-10-26 04:11"
   },
   "events": [
-    {
-      "id": "da1f6a5c7dc50dff",
-      "station": "shanghai",
-      "at": "2026-11-28T04:31:20+00:00",
-      "local_date": "2026-11-28",
-      "round": "semifinal",
-      "group": null,
-      "repechage": true,
-      "gender": "women",
-      "distance_m": 1000,
-      "format": "individual",
-      "kind": "results",
-      "china": [
-        "Jiayan NAN",
-        "Xinran WANG"
-      ],
-      "china_results": [
-        {
-          "name": "Jiayan NAN",
-          "rank": 4,
-          "status": "out"
-        },
-        {
-          "name": "Xinran WANG",
-          "rank": 5,
-          "status": "out"
-        }
-      ]
-    },
     {
       "id": "628dae5d153ceb9f",
       "station": "shanghai",
@@ -3987,6 +3959,46 @@
       "kind": "rankings",
       "at": "2026-12-05T09:11:25+00:00",
       "changed": true
+    },
+    {
+      "id": "2f8851a266720741",
+      "station": "beijing",
+      "at": "2026-12-05T09:31:23+00:00",
+      "local_date": "2026-12-05",
+      "round": "final",
+      "group": null,
+      "repechage": false,
+      "gender": "women",
+      "distance_m": 3000,
+      "format": "relay",
+      "kind": "results",
+      "china": [
+        "People's Republic of China"
+      ],
+      "china_results": [
+        {
+          "name": "People's Republic of China",
+          "rank": 1,
+          "final_group": "B"
+        }
+      ],
+      "podium": [
+        {
+          "rank": 1,
+          "name": "Canada",
+          "country": "CAN"
+        },
+        {
+          "rank": 2,
+          "name": "Republic of Korea",
+          "country": "KOR"
+        },
+        {
+          "rank": 3,
+          "name": "Netherlands",
+          "country": "NED"
+        }
+      ]
     }
   ]
 }
