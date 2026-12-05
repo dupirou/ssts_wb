@@ -38,6 +38,8 @@
     "beijing/round/2026-12-05/repechage/men/500/heats/-/groups": "published",
     "beijing/round/2026-12-05/repechage/men/500/heats/-/results": "official",
     "beijing/round/2026-12-05/repechage/men/500/quarterfinal/-/groups": "published",
+    "beijing/round/2026-12-05/repechage/men/500/quarterfinal/-/results": "official",
+    "beijing/round/2026-12-05/repechage/men/500/semifinal/-/groups": "published",
     "beijing/round/2026-12-05/repechage/women/1000/quarterfinal/-/groups": "published",
     "beijing/round/2026-12-06/repechage/men/1000/heats/-/groups": "published",
     "beijing/round/2026-12-06/repechage/women/1500/quarterfinal/-/groups": "published",
@@ -799,60 +801,6 @@
     "vancouver/time/2026-10-25/repechage/women/500/semifinal/-": "2026-10-26 04:11"
   },
   "events": [
-    {
-      "id": "49bf6fe7e07e3b5e",
-      "station": "shanghai",
-      "at": "2026-11-27T04:31:18+00:00",
-      "local_date": "2026-11-27",
-      "round": "quarterfinal",
-      "group": null,
-      "repechage": false,
-      "gender": "men",
-      "distance_m": 1500,
-      "format": "individual",
-      "kind": "groups",
-      "heats": 7,
-      "china": [
-        "Bohao ZHANG",
-        "Tianyou WANG",
-        "Yuheng LI"
-      ]
-    },
-    {
-      "id": "a30ff64e97f035ce",
-      "station": "shanghai",
-      "at": "2026-11-27T04:31:18+00:00",
-      "local_date": "2026-11-27",
-      "round": "heats",
-      "group": null,
-      "repechage": false,
-      "gender": "men",
-      "distance_m": 1500,
-      "format": "individual",
-      "kind": "results",
-      "china": [
-        "Tianyou WANG",
-        "Yuheng LI",
-        "Zixia ZHANG"
-      ],
-      "china_results": [
-        {
-          "name": "Tianyou WANG",
-          "rank": 2,
-          "status": "advanced"
-        },
-        {
-          "name": "Yuheng LI",
-          "rank": 1,
-          "status": "advanced"
-        },
-        {
-          "name": "Zixia ZHANG",
-          "rank": 7,
-          "status": "repechage"
-        }
-      ]
-    },
     {
       "id": "6db9fa988b24fad2",
       "station": "shanghai",
@@ -4007,6 +3955,59 @@
       "china": [
         "Long SUN",
         "Tianyou WANG"
+      ]
+    },
+    {
+      "id": "219103437127f29e",
+      "station": "beijing",
+      "at": "2026-12-05T03:01:41+00:00",
+      "local_date": "2026-12-05",
+      "round": "semifinal",
+      "group": null,
+      "repechage": true,
+      "gender": "men",
+      "distance_m": 500,
+      "format": "individual",
+      "kind": "groups",
+      "heats": 2,
+      "china": [
+        "Yuchen ZHONG",
+        "Yuheng LI"
+      ]
+    },
+    {
+      "id": "62a74c955f7d1486",
+      "station": "beijing",
+      "at": "2026-12-05T03:01:41+00:00",
+      "local_date": "2026-12-05",
+      "round": "quarterfinal",
+      "group": null,
+      "repechage": true,
+      "gender": "men",
+      "distance_m": 500,
+      "format": "individual",
+      "kind": "results",
+      "china": [
+        "Yuchen ZHONG",
+        "Yuheng LI",
+        "Zixia ZHANG"
+      ],
+      "china_results": [
+        {
+          "name": "Yuchen ZHONG",
+          "rank": 2,
+          "status": "advanced"
+        },
+        {
+          "name": "Yuheng LI",
+          "rank": 1,
+          "status": "advanced"
+        },
+        {
+          "name": "Zixia ZHANG",
+          "rank": 2,
+          "status": "out"
+        }
       ]
     }
   ]
