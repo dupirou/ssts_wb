@@ -1753,8 +1753,8 @@
   "rounds": {
     "status": "available",
     "update_status": "ok",
-    "checked_at": "2026-12-05T09:51:17+00:00",
-    "updated_at": "2026-12-05T09:51:17+00:00",
+    "checked_at": "2026-12-05T10:01:19+00:00",
+    "updated_at": "2026-12-05T10:01:19+00:00",
     "source_urls": [
       "https://www.isu-skating.com/en/short-track/events/eventdetail/isu-short-track-world-tour-5-beijing/?tab=results_16202&type=16439&round=23799",
       "https://www.isu-skating.com/en/short-track/events/eventdetail/isu-short-track-world-tour-5-beijing/?tab=results_16202&type=16439&round=23800",
@@ -13770,9 +13770,9 @@
         "group": null,
         "heat_number": 1,
         "heat_label": "Heat 1",
-        "source_start": "2026-12-05T17:36:00.000Z",
-        "result_status": "Live",
-        "evidence": "official_start_list",
+        "source_start": "2026-12-05T17:41:58.000Z",
+        "result_status": "Official",
+        "evidence": "official_results",
         "has_china": false,
         "source_url": "https://www.isu-skating.com/en/short-track/events/eventdetail/isu-short-track-world-tour-5-beijing/?tab=results_16202&type=16441&round=23811",
         "participants": [
@@ -13784,24 +13784,11 @@
             "helmet_number": null,
             "starting_position": 1,
             "rank": 1,
-            "result": "6:55.160",
-            "qualification": null,
+            "result": "6:55.153",
+            "qualification": "Q",
             "penalty": null,
             "members": [],
             "name_latin": "Italy"
-          },
-          {
-            "athlete_id": "team-AIN2-men",
-            "name": "Ain2",
-            "country": "AIN2",
-            "official_skater_id": 13347,
-            "helmet_number": null,
-            "starting_position": 4,
-            "rank": 2,
-            "result": "7:00.280",
-            "qualification": null,
-            "penalty": null,
-            "members": []
           },
           {
             "athlete_id": "team-KOR-men",
@@ -13810,9 +13797,9 @@
             "official_skater_id": 13358,
             "helmet_number": null,
             "starting_position": 2,
-            "rank": 3,
-            "result": "7:01.500",
-            "qualification": null,
+            "rank": 2,
+            "result": "7:01.484",
+            "qualification": "Q",
             "penalty": null,
             "members": [],
             "name_latin": "Republic of Korea"
@@ -13824,12 +13811,28 @@
             "official_skater_id": 13361,
             "helmet_number": null,
             "starting_position": 3,
-            "rank": 4,
-            "result": "7:04.030",
-            "qualification": null,
+            "rank": 3,
+            "result": "7:04.008",
+            "qualification": "QB",
             "penalty": null,
             "members": [],
             "name_latin": "Turkiye"
+          },
+          {
+            "athlete_id": "team-AIN2-men",
+            "name": "Ain2",
+            "country": "AIN2",
+            "official_skater_id": 13347,
+            "helmet_number": null,
+            "starting_position": 4,
+            "rank": null,
+            "result": "PEN",
+            "qualification": null,
+            "penalty": {
+              "code": "PEN",
+              "infringement_code": null
+            },
+            "members": []
           }
         ]
       },
@@ -13845,8 +13848,8 @@
         "group": null,
         "heat_number": 2,
         "heat_label": "Heat 2",
-        "source_start": "2026-12-05T17:44:00.000Z",
-        "result_status": "Start List",
+        "source_start": "2026-12-05T17:58:58.000Z",
+        "result_status": "Live",
         "evidence": "official_start_list",
         "has_china": true,
         "source_url": "https://www.isu-skating.com/en/short-track/events/eventdetail/isu-short-track-world-tour-5-beijing/?tab=results_16202&type=16441&round=23811",
@@ -13864,6 +13867,20 @@
             "penalty": null,
             "members": [],
             "name_latin": "Canada"
+          },
+          {
+            "athlete_id": "team-JPN-men",
+            "name": "日本队",
+            "country": "JPN",
+            "official_skater_id": 13356,
+            "helmet_number": null,
+            "starting_position": 4,
+            "rank": null,
+            "result": null,
+            "qualification": null,
+            "penalty": null,
+            "members": [],
+            "name_latin": "Japan"
           },
           {
             "athlete_id": "team-CHN-men",
@@ -13892,20 +13909,6 @@
             "penalty": null,
             "members": [],
             "name_latin": "United States of America"
-          },
-          {
-            "athlete_id": "team-JPN-men",
-            "name": "日本队",
-            "country": "JPN",
-            "official_skater_id": 13356,
-            "helmet_number": null,
-            "starting_position": 4,
-            "rank": null,
-            "result": null,
-            "qualification": null,
-            "penalty": null,
-            "members": [],
-            "name_latin": "Japan"
           }
         ]
       },
