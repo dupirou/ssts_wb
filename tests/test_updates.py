@@ -147,7 +147,19 @@ class UpdateFeedTests(unittest.TestCase):
         )
         self.load.rounds('2026-10-25T01:00:00+00:00', final)
         results = next(e for e in self.run_once({})['events'] if e['kind'] == 'results')
-        self.assertEqual(results['china_results'], [dict(name='A', rank=2)])
+        self.assertEqual(results['china_results'], [dict(name='A', rank=2, final_group='B')])
+        self.assertEqual(results['podium'], [])
+
+    def test_combined_final_labels_each_chinese_skater_from_their_actual_heat(self):
+        key = '2026-12-05/main/women/1000/final/-'
+        a = heat('a', key, 'final', 'official_results', [person('Sara', 'CAN', 1)], 'A')
+        b = heat('b', key, 'final', 'official_results', [person('张楚桐', 'CHN', 2)], 'B')
+        for heats in ((a, b), (b, a)):
+            self.load.rounds('2026-12-05T07:40:00+00:00', *heats)
+            result = next(e for e in self.run_once({})['events'] if e['kind'] == 'results')
+            self.assertIsNone(result['group'])
+            self.assertEqual(result['china_results'], [dict(name='张楚桐', rank=2, final_group='B')])
+            self.assertEqual(result['podium'], [dict(name='Sara', rank=1, country='CAN')])
 
     def test_provisional_results_are_not_announced_as_results(self):
         self.load.rounds(

@@ -261,7 +261,7 @@
           const percent = (value) => Math.round(value * 100) + '%';
           const advTier = (p) =>
             p >= 0.7 ? 'is-tier-high' : p >= 0.3 ? 'is-tier-mid' : 'is-tier-low';
-          if (cell.group === 'A' && person.medals) {
+          if (round.round === 'final' && cell.group === 'A' && person.medals) {
             person.medals.forEach((p, i) =>
               chip(['金牌', '银牌', '铜牌'][i], percent(p), i === 0 ? 'is-primary' : '')
             );

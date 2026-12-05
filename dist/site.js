@@ -3181,8 +3181,9 @@
     if (e.round !== 'final')
       return (STEP[s.status] || '') + (s.status === 'out' && pen ? '（' + pen + '）' : '');
     if (s.rank == null) return pen || '无名次';
-    if (e.group === 'A' && s.rank <= 3) return MEDAL[s.rank] + '牌';
-    return (e.group && e.group !== 'A' ? e.group + '组' : '') + '第 ' + s.rank + ' 名';
+    const group = s.final_group ?? (e.group === 'B' ? 'B' : null);
+    if (group === 'A' && !pen && MEDAL[s.rank]) return MEDAL[s.rank] + '牌';
+    return (group === 'B' ? 'B组' : '') + '第 ' + s.rank + ' 名';
   }
   const roundOf = (e) => eventName(e) + ' ' + (e.repechage ? '复活赛' : '') + roundName(e);
   const roundIdent = (e) =>

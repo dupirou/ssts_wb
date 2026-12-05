@@ -54,6 +54,7 @@ def standing(person, first, items):
     if penalty:
         out['penalty'] = penalty
     if first['round'] == 'final':
+        out['final_group'] = first.get('group')
         return out
     later = set()
     for heat in items:
@@ -88,11 +89,12 @@ def round_facts(event_id, rounds):
     facts = {}
     for ident, heats in grouped.items():
         first = heats[0]
+        groups = {h.get('group') for h in heats}
         base = dict(
             at=rounds['updated_at'],
             local_date=first.get('local_date'),
             round=first['round'],
-            group=first.get('group'),
+            group=first.get('group') if len(groups) == 1 else None,
             repechage=is_repechage(first),
             **discipline(first),
         )
@@ -105,12 +107,21 @@ def round_facts(event_id, rounds):
         if all(
             h['evidence'] == 'official_results' and (h.get('result_status') or '').lower() == 'official' for h in heats
         ):
-            standings = [standing(p, first, rounds['items']) for p in people if p['country'] == 'CHN']
+            standings = [
+                standing(p, heat, rounds['items'])
+                for heat in heats
+                for p in heat['participants']
+                if p['country'] == 'CHN'
+            ]
             results = dict(base, kind='results', china=china, china_results=sorted(standings, key=lambda s: s['name']))
-            if first['round'] == 'final' and any(h.get('group') == 'A' for h in heats):
+            if first['round'] == 'final':
                 finalists = (p for h in heats if h.get('group') == 'A' for p in h['participants'])
                 ranked = sorted(
-                    (p for p in finalists if isinstance(p.get('rank'), int) and 1 <= p['rank'] <= 3),
+                    (
+                        p
+                        for p in finalists
+                        if isinstance(p.get('rank'), int) and 1 <= p['rank'] <= 3 and not p.get('penalty')
+                    ),
                     key=lambda p: p['rank'],
                 )
                 results['podium'] = [dict(rank=p['rank'], name=p['name'], country=p['country']) for p in ranked]
