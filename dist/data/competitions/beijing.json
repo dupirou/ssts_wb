@@ -3,7 +3,7 @@
   "event_id": "beijing",
   "entries": {
     "status": "available",
-    "update_status": "error",
+    "update_status": "ok",
     "checked_at": "2026-12-05T00:01:20+00:00",
     "updated_at": "2026-11-25T15:01:40+00:00",
     "source_urls": [
@@ -1748,14 +1748,13 @@
         "participation": "active"
       }
     ],
-    "published_at": "2026-11-25",
-    "error": "unexpected: documents: The read operation timed out"
+    "published_at": "2026-11-25"
   },
   "rounds": {
     "status": "available",
-    "update_status": "error",
-    "checked_at": "2026-12-05T01:51:18+00:00",
-    "updated_at": "2026-12-05T01:51:18+00:00",
+    "update_status": "ok",
+    "checked_at": "2026-12-05T02:07:19+00:00",
+    "updated_at": "2026-12-05T02:07:19+00:00",
     "source_urls": [
       "https://www.isu-skating.com/en/short-track/events/eventdetail/isu-short-track-world-tour-5-beijing/?tab=results_16202&type=16439&round=23799",
       "https://www.isu-skating.com/en/short-track/events/eventdetail/isu-short-track-world-tour-5-beijing/?tab=results_16202&type=16439&round=23800",
@@ -2650,12 +2649,38 @@
         "group": null,
         "heat_number": 1,
         "heat_label": "Heat 1",
-        "source_start": "2026-12-05T09:53:00.000Z",
-        "result_status": "Start List",
-        "evidence": "official_start_list",
+        "source_start": "2026-12-05T09:56:46.000Z",
+        "result_status": "Official",
+        "evidence": "official_results",
         "has_china": false,
         "source_url": "https://www.isu-skating.com/en/short-track/events/eventdetail/isu-short-track-world-tour-5-beijing/?tab=results_16202&type=16447&round=23770",
         "participants": [
+          {
+            "athlete_id": "ath-5412f5778387aad9a803",
+            "name": "Shuta MATSUZU",
+            "country": "JPN",
+            "official_skater_id": 4633,
+            "helmet_number": 89,
+            "starting_position": 3,
+            "rank": 1,
+            "result": "2:25.760",
+            "qualification": "Q",
+            "penalty": null,
+            "last_four_seconds": 37.09
+          },
+          {
+            "athlete_id": "ath-46668ca5ada4dd8805a3",
+            "name": "Tymofii KHOKHELKO",
+            "country": "UKR",
+            "official_skater_id": 3338,
+            "helmet_number": 148,
+            "starting_position": 6,
+            "rank": 2,
+            "result": "2:26.404",
+            "qualification": "Q",
+            "penalty": null,
+            "last_four_seconds": 37.574
+          },
           {
             "athlete_id": "ath-9f7cbe745e1593f62ee3",
             "name": "Warre VAN DAMME",
@@ -2663,11 +2688,37 @@
             "official_skater_id": 7328,
             "helmet_number": 58,
             "starting_position": 1,
-            "rank": null,
-            "result": null,
+            "rank": 3,
+            "result": "2:26.449",
+            "qualification": "p",
+            "penalty": null,
+            "last_four_seconds": 37.849
+          },
+          {
+            "athlete_id": "ath-39e055f87b169ff028d1",
+            "name": "Stefan-Alexander KUMURDJIEV",
+            "country": "BUL",
+            "official_skater_id": 3816,
+            "helmet_number": 62,
+            "starting_position": 7,
+            "rank": 4,
+            "result": "2:26.740",
             "qualification": null,
             "penalty": null,
-            "last_four_seconds": null
+            "last_four_seconds": 38.16
+          },
+          {
+            "athlete_id": "ath-d756eadf9d099abd465c",
+            "name": "Munkh-Erdene ERDENEBILEG",
+            "country": "MGL",
+            "official_skater_id": 1816,
+            "helmet_number": 138,
+            "starting_position": 5,
+            "rank": 5,
+            "result": "2:26.872",
+            "qualification": null,
+            "penalty": null,
+            "last_four_seconds": 38.452
           },
           {
             "athlete_id": "ath-78b1997e73d6897f4a5d",
@@ -2676,24 +2727,11 @@
             "official_skater_id": 3114,
             "helmet_number": 78,
             "starting_position": 2,
-            "rank": null,
-            "result": null,
+            "rank": 6,
+            "result": "3:23.334",
             "qualification": null,
             "penalty": null,
-            "last_four_seconds": null
-          },
-          {
-            "athlete_id": "ath-5412f5778387aad9a803",
-            "name": "Shuta MATSUZU",
-            "country": "JPN",
-            "official_skater_id": 4633,
-            "helmet_number": 89,
-            "starting_position": 3,
-            "rank": null,
-            "result": null,
-            "qualification": null,
-            "penalty": null,
-            "last_four_seconds": null
+            "last_four_seconds": 44.324
           },
           {
             "athlete_id": "ath-320596646740775625d2",
@@ -2703,48 +2741,12 @@
             "helmet_number": 59,
             "starting_position": 4,
             "rank": null,
-            "result": null,
+            "result": "PEN",
             "qualification": null,
-            "penalty": null,
-            "last_four_seconds": null
-          },
-          {
-            "athlete_id": "ath-d756eadf9d099abd465c",
-            "name": "Munkh-Erdene ERDENEBILEG",
-            "country": "MGL",
-            "official_skater_id": 1816,
-            "helmet_number": 138,
-            "starting_position": 5,
-            "rank": null,
-            "result": null,
-            "qualification": null,
-            "penalty": null,
-            "last_four_seconds": null
-          },
-          {
-            "athlete_id": "ath-46668ca5ada4dd8805a3",
-            "name": "Tymofii KHOKHELKO",
-            "country": "UKR",
-            "official_skater_id": 3338,
-            "helmet_number": 148,
-            "starting_position": 6,
-            "rank": null,
-            "result": null,
-            "qualification": null,
-            "penalty": null,
-            "last_four_seconds": null
-          },
-          {
-            "athlete_id": "ath-39e055f87b169ff028d1",
-            "name": "Stefan-Alexander KUMURDJIEV",
-            "country": "BUL",
-            "official_skater_id": 3816,
-            "helmet_number": 62,
-            "starting_position": 7,
-            "rank": null,
-            "result": null,
-            "qualification": null,
-            "penalty": null,
+            "penalty": {
+              "code": "PEN",
+              "infringement_code": null
+            },
             "last_four_seconds": null
           }
         ]
@@ -2761,51 +2763,12 @@
         "group": null,
         "heat_number": 2,
         "heat_label": "Heat 2",
-        "source_start": "2026-12-05T09:57:00.000Z",
-        "result_status": "Start List",
-        "evidence": "official_start_list",
+        "source_start": "2026-12-05T10:02:27.000Z",
+        "result_status": "Official",
+        "evidence": "official_results",
         "has_china": false,
         "source_url": "https://www.isu-skating.com/en/short-track/events/eventdetail/isu-short-track-world-tour-5-beijing/?tab=results_16202&type=16447&round=23770",
         "participants": [
-          {
-            "athlete_id": "ath-4f40cd102a3090b8f68f",
-            "name": "Kayshan Azri Putra FIRDAUS",
-            "country": "INA",
-            "official_skater_id": 20552,
-            "helmet_number": 132,
-            "starting_position": 1,
-            "rank": null,
-            "result": null,
-            "qualification": null,
-            "penalty": null,
-            "last_four_seconds": null
-          },
-          {
-            "athlete_id": "ath-4ac66c3209c93722bab7",
-            "name": "Rafael SCHLOSSAREK",
-            "country": "GER",
-            "official_skater_id": 6220,
-            "helmet_number": 157,
-            "starting_position": 2,
-            "rank": null,
-            "result": null,
-            "qualification": null,
-            "penalty": null,
-            "last_four_seconds": null
-          },
-          {
-            "athlete_id": "ath-deb7324d5b25a9ec103c",
-            "name": "Marten TAUBERT",
-            "country": "GER",
-            "official_skater_id": 18224,
-            "helmet_number": 79,
-            "starting_position": 3,
-            "rank": null,
-            "result": null,
-            "qualification": null,
-            "penalty": null,
-            "last_four_seconds": null
-          },
           {
             "athlete_id": "ath-a00eed0777b06861a02d",
             "name": "Bas VAN DER VALK",
@@ -2813,37 +2776,11 @@
             "official_skater_id": 7341,
             "helmet_number": 139,
             "starting_position": 4,
-            "rank": null,
-            "result": null,
-            "qualification": null,
+            "rank": 1,
+            "result": "2:26.107",
+            "qualification": "Q",
             "penalty": null,
-            "last_four_seconds": null
-          },
-          {
-            "athlete_id": "ath-91ed24e9a56e745fb483",
-            "name": "Martin PRANTL",
-            "country": "CRO",
-            "official_skater_id": 5691,
-            "helmet_number": 131,
-            "starting_position": 5,
-            "rank": null,
-            "result": null,
-            "qualification": null,
-            "penalty": null,
-            "last_four_seconds": null
-          },
-          {
-            "athlete_id": "ath-09c3bd64993a90200cc2",
-            "name": "Yaroslav MOROZOV",
-            "country": "UKR",
-            "official_skater_id": 4901,
-            "helmet_number": 150,
-            "starting_position": 6,
-            "rank": null,
-            "result": null,
-            "qualification": null,
-            "penalty": null,
-            "last_four_seconds": null
+            "last_four_seconds": 36.447
           },
           {
             "athlete_id": "ath-64a844d676fa24746b6b",
@@ -2852,11 +2789,76 @@
             "official_skater_id": 5039,
             "helmet_number": 91,
             "starting_position": 7,
-            "rank": null,
-            "result": null,
+            "rank": 2,
+            "result": "2:26.216",
+            "qualification": "Q",
+            "penalty": null,
+            "last_four_seconds": 36.636
+          },
+          {
+            "athlete_id": "ath-deb7324d5b25a9ec103c",
+            "name": "Marten TAUBERT",
+            "country": "GER",
+            "official_skater_id": 18224,
+            "helmet_number": 79,
+            "starting_position": 3,
+            "rank": 3,
+            "result": "2:26.312",
+            "qualification": "p",
+            "penalty": null,
+            "last_four_seconds": 36.412
+          },
+          {
+            "athlete_id": "ath-4ac66c3209c93722bab7",
+            "name": "Rafael SCHLOSSAREK",
+            "country": "GER",
+            "official_skater_id": 6220,
+            "helmet_number": 157,
+            "starting_position": 2,
+            "rank": 4,
+            "result": "2:27.252",
             "qualification": null,
             "penalty": null,
-            "last_four_seconds": null
+            "last_four_seconds": 37.242
+          },
+          {
+            "athlete_id": "ath-4f40cd102a3090b8f68f",
+            "name": "Kayshan Azri Putra FIRDAUS",
+            "country": "INA",
+            "official_skater_id": 20552,
+            "helmet_number": 132,
+            "starting_position": 1,
+            "rank": 5,
+            "result": "2:29.577",
+            "qualification": null,
+            "penalty": null,
+            "last_four_seconds": 39.137
+          },
+          {
+            "athlete_id": "ath-91ed24e9a56e745fb483",
+            "name": "Martin PRANTL",
+            "country": "CRO",
+            "official_skater_id": 5691,
+            "helmet_number": 131,
+            "starting_position": 5,
+            "rank": 6,
+            "result": "2:33.183",
+            "qualification": null,
+            "penalty": null,
+            "last_four_seconds": 42.103
+          },
+          {
+            "athlete_id": "ath-09c3bd64993a90200cc2",
+            "name": "Yaroslav MOROZOV",
+            "country": "UKR",
+            "official_skater_id": 4901,
+            "helmet_number": 150,
+            "starting_position": 6,
+            "rank": 7,
+            "result": "2:33.274",
+            "qualification": null,
+            "penalty": null,
+            "last_four_seconds": 42.864
           }
         ]
       },
@@ -15601,16 +15603,14 @@
       "2026-12-06/repechage/women/500/heats/-": "The first and second placed skaters from each race and up to a maximum of two fastest third place skaters qualify for Rep Quarterfinals.",
       "2026-12-06/repechage/women/500/quarterfinal/-": "The first placed skater from each race and up to a maximum of four fastest second place skaters qualify for Rep Semifinals.",
       "2026-12-06/repechage/women/500/semifinal/-": "The first placed skater from each race qualify for Quarterfinals."
-    },
-    "error": "unexpected: documents: The read operation timed out"
+    }
   },
   "rankings": {
     "status": "not_published",
-    "update_status": "error",
+    "update_status": "ok",
     "checked_at": "2026-12-05T00:01:20+00:00",
     "updated_at": null,
     "source_urls": [],
-    "items": [],
-    "error": "unexpected: documents: The read operation timed out"
+    "items": []
   }
 }
