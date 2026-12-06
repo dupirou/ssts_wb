@@ -2,6 +2,61 @@
   "schema_version": 1,
   "events": [
     {
+      "id": "e1543c368a356e12",
+      "station": "beijing",
+      "at": "2026-12-06T07:21:21+00:00",
+      "local_date": "2026-12-06",
+      "round": "quarterfinal",
+      "group": null,
+      "repechage": false,
+      "gender": "men",
+      "distance_m": 1000,
+      "format": "individual",
+      "kind": "results",
+      "china": [
+        "张柏浩",
+        "孙龙",
+        "李禹衡"
+      ],
+      "china_results": [
+        {
+          "name": "张柏浩",
+          "rank": 6,
+          "status": "repechage",
+          "name_latin": "Bohao ZHANG"
+        },
+        {
+          "name": "孙龙",
+          "rank": 2,
+          "status": "advanced",
+          "name_latin": "Long SUN"
+        },
+        {
+          "name": "李禹衡",
+          "rank": 3,
+          "status": "out",
+          "name_latin": "Yuheng LI"
+        }
+      ]
+    },
+    {
+      "id": "d270333c359aefc9",
+      "station": "beijing",
+      "at": "2026-12-06T07:21:21+00:00",
+      "local_date": "2026-12-06",
+      "round": "semifinal",
+      "group": null,
+      "repechage": false,
+      "gender": "men",
+      "distance_m": 1000,
+      "format": "individual",
+      "kind": "groups",
+      "heats": 2,
+      "china": [
+        "孙龙"
+      ]
+    },
+    {
       "id": "8555108d2adf6e48",
       "station": "beijing",
       "at": "2026-12-06T07:01:32+00:00",
@@ -3193,62 +3248,6 @@
       "at": "2026-11-28T09:31:27+00:00",
       "count": 222,
       "changed": true
-    },
-    {
-      "id": "f67129c9a2a887e0",
-      "station": "shanghai",
-      "kind": "rankings",
-      "at": "2026-11-28T09:22:12+00:00",
-      "changed": true
-    },
-    {
-      "id": "ce8b6756399674f9",
-      "station": "shanghai",
-      "at": "2026-11-28T09:22:12+00:00",
-      "local_date": "2026-11-28",
-      "round": "final",
-      "group": null,
-      "repechage": false,
-      "gender": "men",
-      "distance_m": 1500,
-      "format": "individual",
-      "kind": "results",
-      "china": [
-        "王天佑",
-        "李禹衡"
-      ],
-      "china_results": [
-        {
-          "name": "王天佑",
-          "rank": 4,
-          "final_group": "B",
-          "name_latin": "Tianyou WANG"
-        },
-        {
-          "name": "李禹衡",
-          "rank": null,
-          "penalty": "PEN",
-          "final_group": "A",
-          "name_latin": "Yuheng LI"
-        }
-      ],
-      "podium": [
-        {
-          "rank": 1,
-          "name": "Seochan BAE",
-          "country": "KOR"
-        },
-        {
-          "rank": 2,
-          "name": "Michal NIEWINSKI",
-          "country": "POL"
-        },
-        {
-          "rank": 3,
-          "name": "Shogo MIYATA",
-          "country": "JPN"
-        }
-      ]
     }
   ]
 }
