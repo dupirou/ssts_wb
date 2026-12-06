@@ -2,7 +2,7 @@
   "schema_version": 1,
   "facts": {
     "beijing/entries": "676462dfe59fade1",
-    "beijing/rankings": "2e45ae27d601d238",
+    "beijing/rankings": "c8bf9b292764a811",
     "beijing/round/2026-12-04/qualifying/men/1000/heats/-/groups": "published",
     "beijing/round/2026-12-04/qualifying/men/1000/heats/-/results": "official",
     "beijing/round/2026-12-04/qualifying/men/1000/preliminaries/-/groups": "published",
@@ -80,6 +80,7 @@
     "beijing/round/2026-12-06/main/mixed/2000/final/-/groups": "published",
     "beijing/round/2026-12-06/main/mixed/2000/final/-/results": "official",
     "beijing/round/2026-12-06/main/women/1500/final/-/groups": "published",
+    "beijing/round/2026-12-06/main/women/1500/final/-/results": "official",
     "beijing/round/2026-12-06/main/women/1500/semifinal/-/groups": "published",
     "beijing/round/2026-12-06/main/women/1500/semifinal/-/results": "official",
     "beijing/round/2026-12-06/main/women/500/final/-/groups": "published",
@@ -860,46 +861,6 @@
     "vancouver/time/2026-10-25/repechage/women/500/semifinal/-": "2026-10-26 04:11"
   },
   "events": [
-    {
-      "id": "6f35d1b36f711098",
-      "station": "shanghai",
-      "at": "2026-11-29T03:41:14+00:00",
-      "local_date": "2026-11-29",
-      "round": "quarterfinal",
-      "group": null,
-      "repechage": true,
-      "gender": "men",
-      "distance_m": 1000,
-      "format": "individual",
-      "kind": "results",
-      "china": [
-        "Bohao ZHANG"
-      ],
-      "china_results": [
-        {
-          "name": "Bohao ZHANG",
-          "rank": 1,
-          "status": "advanced"
-        }
-      ]
-    },
-    {
-      "id": "f56090e4eaa2aa36",
-      "station": "shanghai",
-      "at": "2026-11-29T03:41:14+00:00",
-      "local_date": "2026-11-29",
-      "round": "semifinal",
-      "group": null,
-      "repechage": true,
-      "gender": "men",
-      "distance_m": 1000,
-      "format": "individual",
-      "kind": "groups",
-      "heats": 2,
-      "china": [
-        "Bohao ZHANG"
-      ]
-    },
     {
       "id": "6f44f21a619733e0",
       "station": "shanghai",
@@ -4071,6 +4032,65 @@
         "Jianing ZHANG",
         "Li GONG",
         "Yan ZHANG"
+      ]
+    },
+    {
+      "id": "36533e8c52270988",
+      "station": "beijing",
+      "kind": "rankings",
+      "at": "2026-12-06T09:21:17+00:00",
+      "changed": true
+    },
+    {
+      "id": "c96623761d9ec762",
+      "station": "beijing",
+      "at": "2026-12-06T09:21:17+00:00",
+      "local_date": "2026-12-06",
+      "round": "final",
+      "group": null,
+      "repechage": false,
+      "gender": "women",
+      "distance_m": 1500,
+      "format": "individual",
+      "kind": "results",
+      "china": [
+        "Jianing ZHANG",
+        "Li GONG",
+        "Yan ZHANG"
+      ],
+      "china_results": [
+        {
+          "name": "Jianing ZHANG",
+          "rank": 1,
+          "final_group": "B"
+        },
+        {
+          "name": "Li GONG",
+          "rank": 7,
+          "final_group": "A"
+        },
+        {
+          "name": "Yan ZHANG",
+          "rank": 2,
+          "final_group": "A"
+        }
+      ],
+      "podium": [
+        {
+          "rank": 1,
+          "name": "Courtney SARAULT",
+          "country": "CAN"
+        },
+        {
+          "rank": 2,
+          "name": "Yan ZHANG",
+          "country": "CHN"
+        },
+        {
+          "rank": 3,
+          "name": "Gilli KIM",
+          "country": "KOR"
+        }
       ]
     }
   ]
