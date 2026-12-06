@@ -245,6 +245,45 @@ Quarterfinals        11  CHN - People's Republic of China      3  2:51.826
             self.assertEqual(revised['rankings']['items'], result['rankings']['items'])
             self.assertEqual(revised['rankings']['status'], 'available')
 
+    def test_protocol_repairs_old_cached_rank_and_api_only_fills_missing_rows(self):
+        cfg = dict(CONFIG)
+        api_source = 'https://isu-skating.com/en/short-track/events/classification/example/123/'
+        base = dict(ranking_type='event', gender='women', distance_m=1500, format='individual', country='CHN')
+        wrong = dict(base, id='event/women/1500/zhang', rank=1, source_url=api_source)
+        correct = dict(wrong, rank=2, source_url=SOURCE, source_page=46)
+        gap = dict(base, id='event/women/1500/gong', rank=7, source_url=api_source)
+        cached = dict(base, id='event/women/1500/sarault', rank=1, source_url=SOURCE)
+
+        def fetch(url):
+            if url == cfg['documents_url']:
+                return f'<h1>Vancouver 2026</h1><a href="{SOURCE}">Protocol</a>'.encode()
+            if url == SOURCE:
+                return b'%PDF-checked'
+            return b'<h1>Vancouver 2026</h1>'
+
+        with (
+            tempfile.TemporaryDirectory() as folder,
+            patch.object(api, 'collect', return_value=[]),
+            patch.object(sync, 'collect_event_classifications', return_value=[wrong, gap]),
+            patch.object(sync, 'parse_reports', return_value=([], [correct, cached])) as parse,
+        ):
+            directory = Path(folder)
+            previous = data.empty_snapshot('vancouver')
+            sync.update_dataset(previous['rankings'], [wrong, cached], [api_source, SOURCE], '2026-10-26')
+            data.write_snapshot(previous, directory)
+            first, errors = sync.sync_event('vancouver', cfg, fetcher=fetch, directory=directory)
+            self.assertFalse(errors)
+            self.assertCountEqual(first['rankings']['items'], [correct, gap, cached])
+            second, errors = sync.sync_event('vancouver', cfg, fetcher=fetch, directory=directory)
+            self.assertFalse(errors)
+            self.assertEqual(first['rankings']['items'], second['rankings']['items'])
+            parse.assert_called_once()
+
+        # Temporary absence of the protocol from the documents page must not demote a verified rank.
+        self.assertCountEqual(
+            sync.merge_source_rows('rankings', [correct, cached], [wrong, gap]), [correct, gap, cached]
+        )
+
     def test_roster_country_and_substitute_are_distinct(self):
         with patch.object(sync, 'pdf_pages', return_value=[ROSTER]):
             people = sync.parse_entries(b'%PDF', CONFIG)

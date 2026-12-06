@@ -549,6 +549,8 @@ def result_catalog(out, calendar, archive):
                 status=terminal_status(r.get('official_details', '').split()),
                 source_url=r['source_url'],
             )
+            if r.get('source_page'):
+                existing['source_page'] = r['source_page']
             existing.pop('rank_basis', None)
         if rows:
             events.append(

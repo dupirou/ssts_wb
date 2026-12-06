@@ -135,7 +135,7 @@ def parse_reports(body, config, source_url):
     assert_identity('\n'.join(pages), config)
     rankings = []
     recognized = False
-    for text in pages:
+    for page, text in enumerate(pages, 1):
         title = re.search(
             r'^\s*(WORLD RANKING|EVENT CLASSIFICATION|FINAL CLASSIFICATION|WORLD TOUR CLASSIFICATION)\s*$', text, re.M
         )
@@ -172,7 +172,7 @@ def parse_reports(body, config, source_url):
                             points=None,
                             official_details=details.strip(),
                             source_url=source_url,
-                            source_page=pages.index(text) + 1,
+                            source_page=page,
                         )
                     )
                 continue
@@ -221,6 +221,8 @@ def parse_reports(body, config, source_url):
                 official_details=line[country_col + len(country) :].strip(),
                 source_url=source_url,
             )
+            if kind == 'event':
+                last['source_page'] = page
             # Re-key after all continuation lines have been appended.
             rankings.append(last)
     output = {}
@@ -353,6 +355,25 @@ def update_dataset(dataset, items, urls, now, published_at=None):
         dataset['published_at'] = published_at
 
 
+# Precedence changes can leave an otherwise cached PDF missing rows previously overwritten by the API.
+REPORT_CACHE_VERSION = 1
+
+
+def merge_source_rows(kind, previous, proposed):
+    replaced_sources = {row['source_url'] for row in proposed}
+    merged = {row['id']: row for row in previous if row['source_url'] not in replaced_sources}
+
+    def protocol_rank(row):
+        return row['ranking_type'] == 'event' and urlsplit(row['source_url']).path.lower().endswith('.pdf')
+
+    for row in proposed:
+        old = merged.get(row['id'])
+        if kind == 'rankings' and old and protocol_rank(old) and not protocol_rank(row):
+            continue
+        merged[row['id']] = row
+    return sorted(merged.values(), key=lambda row: row['id'])
+
+
 def sync_event(event_id, config, fetcher=fetch, now=None, directory=data.DATA, api_fetcher=None):
     now = now or datetime.now(timezone.utc).replace(microsecond=0).isoformat()
     snapshot = data.load_snapshot(event_id, directory)
@@ -388,8 +409,11 @@ def sync_event(event_id, config, fetcher=fetch, now=None, directory=data.DATA, a
     proposed_rounds, proposed_rankings = [], []
     parsed_reports = set()
     for kind in ('rounds', 'rankings'):
-        if snapshot[kind]['update_status'] == 'ok':
+        if snapshot[kind]['update_status'] == 'ok' and (
+            kind != 'rankings' or snapshot[kind].get('report_cache_version') == REPORT_CACHE_VERSION
+        ):
             parsed_reports |= {i['source_url'] for i in snapshot[kind]['items']}
+    all_reports_parsed = bool(report_docs)
     for url in report_docs:
         if url in parsed_reports:
             # A report PDF is immutable once parsed; reuse its rows instead of downloading again.
@@ -401,7 +425,10 @@ def sync_event(event_id, config, fetcher=fetch, now=None, directory=data.DATA, a
             proposed_rounds += rounds
             proposed_rankings += rankings
         except Exception as exc:
+            all_reports_parsed = False
             errors.append(('rejected: ' if isinstance(exc, ValueError) else 'unexpected: ') + 'reports: ' + str(exc))
+    if all_reports_parsed:
+        snapshot['rankings']['report_cache_version'] = REPORT_CACHE_VERSION
     try:
         import isu_results
 
@@ -428,10 +455,7 @@ def sync_event(event_id, config, fetcher=fetch, now=None, directory=data.DATA, a
         if proposed:
             # Replace full source reports, not individual rows: corrections/removals
             # are authoritative within a successfully parsed report.
-            replaced_sources = {p['source_url'] for p in proposed}
-            merged = {p['id']: p for p in snapshot[kind]['items'] if p['source_url'] not in replaced_sources}
-            merged.update({p['id']: p for p in proposed})
-            items = sorted(merged.values(), key=lambda i: i['id'])
+            items = merge_source_rows(kind, snapshot[kind]['items'], proposed)
             update_dataset(snapshot[kind], items, [p['source_url'] for p in items], now)
         elif snapshot[kind]['items']:
             snapshot[kind].update(
