@@ -2,7 +2,7 @@
   "schema_version": 1,
   "facts": {
     "beijing/entries": "676462dfe59fade1",
-    "beijing/rankings": "fd11576dc1fc4eaf",
+    "beijing/rankings": "068187d522893ef6",
     "beijing/round/2026-12-04/qualifying/men/1000/heats/-/groups": "published",
     "beijing/round/2026-12-04/qualifying/men/1000/heats/-/results": "official",
     "beijing/round/2026-12-04/qualifying/men/1000/preliminaries/-/groups": "published",
@@ -80,6 +80,7 @@
     "beijing/round/2026-12-06/main/mixed/2000/final/-/results": "official",
     "beijing/round/2026-12-06/main/women/1500/semifinal/-/groups": "published",
     "beijing/round/2026-12-06/main/women/500/final/-/groups": "published",
+    "beijing/round/2026-12-06/main/women/500/final/-/results": "official",
     "beijing/round/2026-12-06/main/women/500/quarterfinal/-/groups": "published",
     "beijing/round/2026-12-06/main/women/500/quarterfinal/-/results": "official",
     "beijing/round/2026-12-06/main/women/500/semifinal/-/groups": "published",
@@ -856,36 +857,6 @@
     "vancouver/time/2026-10-25/repechage/women/500/semifinal/-": "2026-10-26 04:11"
   },
   "events": [
-    {
-      "id": "b453fe4d8a6cabd2",
-      "station": "shanghai",
-      "at": "2026-11-29T02:21:15+00:00",
-      "local_date": "2026-11-29",
-      "round": "heats",
-      "group": null,
-      "repechage": true,
-      "gender": "women",
-      "distance_m": 500,
-      "format": "individual",
-      "kind": "results",
-      "china": [],
-      "china_results": []
-    },
-    {
-      "id": "2d45b275b965c127",
-      "station": "shanghai",
-      "at": "2026-11-29T02:31:12+00:00",
-      "local_date": "2026-11-29",
-      "round": "quarterfinal",
-      "group": null,
-      "repechage": true,
-      "gender": "women",
-      "distance_m": 500,
-      "format": "individual",
-      "kind": "groups",
-      "heats": 6,
-      "china": []
-    },
     {
       "id": "320c9acd543ca32a",
       "station": "shanghai",
@@ -4007,6 +3978,59 @@
           "status": "out"
         }
       ]
+    },
+    {
+      "id": "a4f2dfb487f46cc7",
+      "station": "beijing",
+      "at": "2026-12-06T08:01:20+00:00",
+      "local_date": "2026-12-06",
+      "round": "final",
+      "group": null,
+      "repechage": false,
+      "gender": "women",
+      "distance_m": 500,
+      "format": "individual",
+      "kind": "results",
+      "china": [
+        "Chutong ZHANG",
+        "Jiarui SONG"
+      ],
+      "china_results": [
+        {
+          "name": "Chutong ZHANG",
+          "rank": 2,
+          "final_group": "B"
+        },
+        {
+          "name": "Jiarui SONG",
+          "rank": 1,
+          "final_group": "B"
+        }
+      ],
+      "podium": [
+        {
+          "rank": 1,
+          "name": "Xandra VELZEBOER",
+          "country": "NED"
+        },
+        {
+          "rank": 2,
+          "name": "Courtney SARAULT",
+          "country": "CAN"
+        },
+        {
+          "rank": 3,
+          "name": "Danae BLAIS",
+          "country": "CAN"
+        }
+      ]
+    },
+    {
+      "id": "f9a6856389b9ebf5",
+      "station": "beijing",
+      "kind": "rankings",
+      "at": "2026-12-06T08:01:20+00:00",
+      "changed": true
     }
   ]
 }

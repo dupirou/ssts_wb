@@ -2,6 +2,61 @@
   "schema_version": 1,
   "events": [
     {
+      "id": "f9a6856389b9ebf5",
+      "station": "beijing",
+      "kind": "rankings",
+      "at": "2026-12-06T08:01:20+00:00",
+      "changed": true
+    },
+    {
+      "id": "a4f2dfb487f46cc7",
+      "station": "beijing",
+      "at": "2026-12-06T08:01:20+00:00",
+      "local_date": "2026-12-06",
+      "round": "final",
+      "group": null,
+      "repechage": false,
+      "gender": "women",
+      "distance_m": 500,
+      "format": "individual",
+      "kind": "results",
+      "china": [
+        "张楚桐",
+        "宋佳蕊"
+      ],
+      "china_results": [
+        {
+          "name": "张楚桐",
+          "rank": 2,
+          "final_group": "B",
+          "name_latin": "Chutong ZHANG"
+        },
+        {
+          "name": "宋佳蕊",
+          "rank": 1,
+          "final_group": "B",
+          "name_latin": "Jiarui SONG"
+        }
+      ],
+      "podium": [
+        {
+          "rank": 1,
+          "name": "Xandra VELZEBOER",
+          "country": "NED"
+        },
+        {
+          "rank": 2,
+          "name": "Courtney SARAULT",
+          "country": "CAN"
+        },
+        {
+          "rank": 3,
+          "name": "Danae BLAIS",
+          "country": "CAN"
+        }
+      ]
+    },
+    {
       "id": "c248e66bbf8d59f6",
       "station": "beijing",
       "at": "2026-12-06T07:51:19+00:00",
@@ -3217,36 +3272,6 @@
       "china": [
         "张柏浩"
       ]
-    },
-    {
-      "id": "2d45b275b965c127",
-      "station": "shanghai",
-      "at": "2026-11-29T02:31:12+00:00",
-      "local_date": "2026-11-29",
-      "round": "quarterfinal",
-      "group": null,
-      "repechage": true,
-      "gender": "women",
-      "distance_m": 500,
-      "format": "individual",
-      "kind": "groups",
-      "heats": 6,
-      "china": []
-    },
-    {
-      "id": "b453fe4d8a6cabd2",
-      "station": "shanghai",
-      "at": "2026-11-29T02:21:15+00:00",
-      "local_date": "2026-11-29",
-      "round": "heats",
-      "group": null,
-      "repechage": true,
-      "gender": "women",
-      "distance_m": 500,
-      "format": "individual",
-      "kind": "results",
-      "china": [],
-      "china_results": []
     }
   ]
 }
