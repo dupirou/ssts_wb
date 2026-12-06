@@ -2,6 +2,71 @@
   "schema_version": 1,
   "events": [
     {
+      "id": "b2aa1736cd5eeb07",
+      "station": "beijing",
+      "at": "2026-12-06T08:51:17+00:00",
+      "local_date": "2026-12-06",
+      "round": "final",
+      "group": null,
+      "repechage": false,
+      "gender": "women",
+      "distance_m": 1500,
+      "format": "individual",
+      "kind": "groups",
+      "heats": 2,
+      "china": [
+        "张珈宁",
+        "公俐",
+        "张延"
+      ]
+    },
+    {
+      "id": "95ebab38d93c456d",
+      "station": "beijing",
+      "at": "2026-12-06T08:51:17+00:00",
+      "local_date": "2026-12-06",
+      "round": "semifinal",
+      "group": null,
+      "repechage": false,
+      "gender": "women",
+      "distance_m": 1500,
+      "format": "individual",
+      "kind": "results",
+      "china": [
+        "张楚桐",
+        "张珈宁",
+        "公俐",
+        "张延"
+      ],
+      "china_results": [
+        {
+          "name": "张楚桐",
+          "rank": null,
+          "penalty": "PEN",
+          "status": "out",
+          "name_latin": "Chutong ZHANG"
+        },
+        {
+          "name": "张珈宁",
+          "rank": 5,
+          "status": "final_b",
+          "name_latin": "Jianing ZHANG"
+        },
+        {
+          "name": "公俐",
+          "rank": 6,
+          "status": "advanced",
+          "name_latin": "Li GONG"
+        },
+        {
+          "name": "张延",
+          "rank": 1,
+          "status": "advanced",
+          "name_latin": "Yan ZHANG"
+        }
+      ]
+    },
+    {
       "id": "c60132d5c83c192f",
       "station": "beijing",
       "kind": "rankings",
@@ -3249,36 +3314,6 @@
           "name_latin": "Bohao ZHANG"
         }
       ]
-    },
-    {
-      "id": "c16a7a198b517b7f",
-      "station": "shanghai",
-      "at": "2026-11-29T03:21:15+00:00",
-      "local_date": "2026-11-29",
-      "round": "semifinal",
-      "group": null,
-      "repechage": true,
-      "gender": "women",
-      "distance_m": 500,
-      "format": "individual",
-      "kind": "groups",
-      "heats": 2,
-      "china": []
-    },
-    {
-      "id": "bd237b31016a56b8",
-      "station": "shanghai",
-      "at": "2026-11-29T03:11:11+00:00",
-      "local_date": "2026-11-29",
-      "round": "quarterfinal",
-      "group": null,
-      "repechage": true,
-      "gender": "women",
-      "distance_m": 500,
-      "format": "individual",
-      "kind": "results",
-      "china": [],
-      "china_results": []
     }
   ]
 }
