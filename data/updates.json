@@ -78,8 +78,10 @@
     "beijing/round/2026-12-06/repechage/men/1000/quarterfinal/-/groups": "published",
     "beijing/round/2026-12-06/repechage/men/1000/quarterfinal/-/results": "official",
     "beijing/round/2026-12-06/repechage/men/1000/semifinal/-/groups": "published",
+    "beijing/round/2026-12-06/repechage/men/1000/semifinal/-/results": "official",
     "beijing/round/2026-12-06/repechage/women/1500/quarterfinal/-/groups": "published",
     "beijing/round/2026-12-06/repechage/women/1500/quarterfinal/-/results": "official",
+    "beijing/round/2026-12-06/repechage/women/1500/semifinal/-/groups": "published",
     "beijing/round/2026-12-06/repechage/women/500/heats/-/groups": "published",
     "beijing/round/2026-12-06/repechage/women/500/heats/-/results": "official",
     "beijing/round/2026-12-06/repechage/women/500/quarterfinal/-/groups": "published",
@@ -842,27 +844,6 @@
     "vancouver/time/2026-10-25/repechage/women/500/semifinal/-": "2026-10-26 04:11"
   },
   "events": [
-    {
-      "id": "a95c0b3e0771f0a7",
-      "station": "shanghai",
-      "at": "2026-11-28T07:31:11+00:00",
-      "local_date": "2026-11-28",
-      "round": "final",
-      "group": null,
-      "repechage": false,
-      "gender": "women",
-      "distance_m": 1000,
-      "format": "individual",
-      "kind": "groups",
-      "heats": 2,
-      "china": []
-    },
-    {
-      "id": "c36a7a516148ec33",
-      "station": "shanghai",
-      "kind": "rankings",
-      "at": "2026-11-28T07:31:11+00:00"
-    },
     {
       "id": "8001ea6dbc74736e",
       "station": "shanghai",
@@ -3958,6 +3939,51 @@
       "kind": "results",
       "china": [],
       "china_results": []
+    },
+    {
+      "id": "0efa2b7fc633bbac",
+      "station": "beijing",
+      "at": "2026-12-06T04:51:16+00:00",
+      "local_date": "2026-12-06",
+      "round": "semifinal",
+      "group": null,
+      "repechage": true,
+      "gender": "women",
+      "distance_m": 1500,
+      "format": "individual",
+      "kind": "groups",
+      "heats": 2,
+      "china": []
+    },
+    {
+      "id": "aeb12f304071c355",
+      "station": "beijing",
+      "at": "2026-12-06T04:51:16+00:00",
+      "local_date": "2026-12-06",
+      "round": "semifinal",
+      "group": null,
+      "repechage": true,
+      "gender": "men",
+      "distance_m": 1000,
+      "format": "individual",
+      "kind": "results",
+      "china": [
+        "Bohao ZHANG",
+        "Zixia ZHANG"
+      ],
+      "china_results": [
+        {
+          "name": "Bohao ZHANG",
+          "rank": 1,
+          "status": "advanced"
+        },
+        {
+          "name": "Zixia ZHANG",
+          "rank": null,
+          "penalty": "PEN",
+          "status": "out"
+        }
+      ]
     }
   ]
 }
