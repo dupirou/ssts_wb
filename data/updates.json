@@ -73,6 +73,7 @@
     "beijing/round/2026-12-06/main/men/1000/quarterfinal/-/groups": "published",
     "beijing/round/2026-12-06/main/men/5000/final/-/groups": "published",
     "beijing/round/2026-12-06/main/mixed/2000/final/-/groups": "published",
+    "beijing/round/2026-12-06/main/women/1500/semifinal/-/groups": "published",
     "beijing/round/2026-12-06/main/women/500/quarterfinal/-/groups": "published",
     "beijing/round/2026-12-06/repechage/men/1000/heats/-/groups": "published",
     "beijing/round/2026-12-06/repechage/men/1000/heats/-/results": "official",
@@ -83,6 +84,7 @@
     "beijing/round/2026-12-06/repechage/women/1500/quarterfinal/-/groups": "published",
     "beijing/round/2026-12-06/repechage/women/1500/quarterfinal/-/results": "official",
     "beijing/round/2026-12-06/repechage/women/1500/semifinal/-/groups": "published",
+    "beijing/round/2026-12-06/repechage/women/1500/semifinal/-/results": "official",
     "beijing/round/2026-12-06/repechage/women/500/heats/-/groups": "published",
     "beijing/round/2026-12-06/repechage/women/500/heats/-/results": "official",
     "beijing/round/2026-12-06/repechage/women/500/quarterfinal/-/groups": "published",
@@ -845,74 +847,6 @@
     "vancouver/time/2026-10-25/repechage/women/500/semifinal/-": "2026-10-26 04:11"
   },
   "events": [
-    {
-      "id": "e0e12b17d846d834",
-      "station": "shanghai",
-      "at": "2026-11-28T07:51:19+00:00",
-      "local_date": "2026-11-28",
-      "round": "final",
-      "group": null,
-      "repechage": false,
-      "gender": "women",
-      "distance_m": 1000,
-      "format": "individual",
-      "kind": "results",
-      "china": [],
-      "china_results": [],
-      "podium": [
-        {
-          "rank": 1,
-          "name": "Minjeong CHOI",
-          "country": "KOR"
-        },
-        {
-          "rank": 2,
-          "name": "Xandra VELZEBOER",
-          "country": "NED"
-        },
-        {
-          "rank": 3,
-          "name": "Gilli KIM",
-          "country": "KOR"
-        }
-      ]
-    },
-    {
-      "id": "a8a4a5e243f6a025",
-      "station": "shanghai",
-      "at": "2026-11-28T08:41:11+00:00",
-      "local_date": "2026-11-28",
-      "round": "semifinal",
-      "group": null,
-      "repechage": false,
-      "gender": "men",
-      "distance_m": 1500,
-      "format": "individual",
-      "kind": "results",
-      "china": [
-        "Bohao ZHANG",
-        "Tianyou WANG",
-        "Yuheng LI"
-      ],
-      "china_results": [
-        {
-          "name": "Bohao ZHANG",
-          "rank": null,
-          "penalty": "PEN",
-          "status": "out"
-        },
-        {
-          "name": "Tianyou WANG",
-          "rank": 5,
-          "status": "final_b"
-        },
-        {
-          "name": "Yuheng LI",
-          "rank": 2,
-          "status": "advanced"
-        }
-      ]
-    },
     {
       "id": "ad81a2d761a995fd",
       "station": "shanghai",
@@ -3996,6 +3930,41 @@
         "Bohao ZHANG",
         "Long SUN",
         "Yuheng LI"
+      ]
+    },
+    {
+      "id": "60626ff27addb203",
+      "station": "beijing",
+      "at": "2026-12-06T05:11:17+00:00",
+      "local_date": "2026-12-06",
+      "round": "semifinal",
+      "group": null,
+      "repechage": true,
+      "gender": "women",
+      "distance_m": 1500,
+      "format": "individual",
+      "kind": "results",
+      "china": [],
+      "china_results": []
+    },
+    {
+      "id": "ee76755e197df85b",
+      "station": "beijing",
+      "at": "2026-12-06T05:11:17+00:00",
+      "local_date": "2026-12-06",
+      "round": "semifinal",
+      "group": null,
+      "repechage": false,
+      "gender": "women",
+      "distance_m": 1500,
+      "format": "individual",
+      "kind": "groups",
+      "heats": 3,
+      "china": [
+        "Chutong ZHANG",
+        "Jianing ZHANG",
+        "Li GONG",
+        "Yan ZHANG"
       ]
     }
   ]
