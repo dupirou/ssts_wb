@@ -78,6 +78,8 @@
     "beijing/round/2026-12-06/repechage/women/500/heats/-/groups": "published",
     "beijing/round/2026-12-06/repechage/women/500/heats/-/results": "official",
     "beijing/round/2026-12-06/repechage/women/500/quarterfinal/-/groups": "published",
+    "beijing/round/2026-12-06/repechage/women/500/quarterfinal/-/results": "official",
+    "beijing/round/2026-12-06/repechage/women/500/semifinal/-/groups": "published",
     "beijing/schedule": "published",
     "beijing/time/2026-12-04/qualifying/men/1000/heats/-": "2026-12-04 15:05",
     "beijing/time/2026-12-04/qualifying/men/1000/preliminaries/-": "2026-12-04 10:37",
@@ -834,52 +836,6 @@
     "vancouver/time/2026-10-25/repechage/women/500/semifinal/-": "2026-10-26 04:11"
   },
   "events": [
-    {
-      "id": "9dc880abefae0b1b",
-      "station": "shanghai",
-      "at": "2026-11-28T06:31:14+00:00",
-      "local_date": "2026-11-28",
-      "round": "semifinal",
-      "group": null,
-      "repechage": false,
-      "gender": "men",
-      "distance_m": 500,
-      "format": "individual",
-      "kind": "groups",
-      "heats": 2,
-      "china": [
-        "Zixia ZHANG"
-      ]
-    },
-    {
-      "id": "c1f69417ed27b015",
-      "station": "shanghai",
-      "at": "2026-11-28T06:31:14+00:00",
-      "local_date": "2026-11-28",
-      "round": "quarterfinal",
-      "group": null,
-      "repechage": false,
-      "gender": "men",
-      "distance_m": 500,
-      "format": "individual",
-      "kind": "results",
-      "china": [
-        "Long SUN",
-        "Zixia ZHANG"
-      ],
-      "china_results": [
-        {
-          "name": "Long SUN",
-          "rank": 3,
-          "status": "out"
-        },
-        {
-          "name": "Zixia ZHANG",
-          "rank": 2,
-          "status": "advanced"
-        }
-      ]
-    },
     {
       "id": "60eddba9e8f5d071",
       "station": "shanghai",
@@ -3987,6 +3943,36 @@
         "Bohao ZHANG",
         "Zixia ZHANG"
       ]
+    },
+    {
+      "id": "60f538536323b941",
+      "station": "beijing",
+      "at": "2026-12-06T03:31:24+00:00",
+      "local_date": "2026-12-06",
+      "round": "semifinal",
+      "group": null,
+      "repechage": true,
+      "gender": "women",
+      "distance_m": 500,
+      "format": "individual",
+      "kind": "groups",
+      "heats": 2,
+      "china": []
+    },
+    {
+      "id": "8cd93bb769ee8e1b",
+      "station": "beijing",
+      "at": "2026-12-06T03:31:24+00:00",
+      "local_date": "2026-12-06",
+      "round": "quarterfinal",
+      "group": null,
+      "repechage": true,
+      "gender": "women",
+      "distance_m": 500,
+      "format": "individual",
+      "kind": "results",
+      "china": [],
+      "china_results": []
     }
   ]
 }
