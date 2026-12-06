@@ -92,6 +92,27 @@ class PenaltyProtocolTests(unittest.TestCase):
         self.assertEqual(len(result['official']), 3)
         self.assertEqual(sum(row['total'] for row in result['official']), 3)
 
+    def test_continuation_and_missing_helmet_use_same_official_athlete(self):
+        women, men, infra = fixture()
+        table, note = men.split('This report')
+        extra = (
+            'WORLD TOUR PENALTIES\nAfter 1 of 7 World Tour Events\n'
+            'Name   ISU   CAN1    Total\n       Member       Penalties\n'
+            '    LI Yuheng  CHN  1 - - - - - - 1\nThis report' + note
+        )
+        infra = infra.replace(
+            'Summary: PEN: 3',
+            '4  159 Men 1500 m         Final              152 LI Yuheng               CHN    PEN    F6\n'
+            'Summary: PEN: 4',
+        )
+        report = self.report([women, table, extra, infra])
+        row = next(row for row in report['official'] if row['name'] == 'LI Yuheng')
+        self.assertEqual((row['gender'], row['helmet_number'], row['total']), ('men', 152, 1))
+        with self.assertRaisesRegex(ValueError, 'Uncorroborated missing helmet'):
+            self.report([women, table, extra, infra.replace('152 LI Yuheng', '152 Other Skater')])
+        with self.assertRaisesRegex(ValueError, 'Missing season penalty gender'):
+            self.report([women, table, 'unrelated page', extra, infra])
+
     def test_inconsistent_published_protocol_does_not_crash_or_replace_snapshot(self):
         import sync_penalties
         from unittest.mock import patch

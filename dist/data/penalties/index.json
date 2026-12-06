@@ -1,5 +1,5 @@
 {
-  "completed_events": 3,
+  "completed_events": 4,
   "excluded_codes": [
     "EMB",
     "EQP",
@@ -8,43 +8,6 @@
     "ST6"
   ],
   "items": [
-    {
-      "athlete_id": "ath-672e318a34c40e9d2d36",
-      "country": "BUL",
-      "details": [
-        {
-          "counted": true,
-          "distance_m": 500,
-          "event_id": "seoul",
-          "infringement_code": "C5",
-          "race_number": 78,
-          "round_label": "Rep. Quarterfinals"
-        },
-        {
-          "counted": true,
-          "distance_m": 1000,
-          "event_id": "seoul",
-          "infringement_code": "S8",
-          "race_number": 119,
-          "round_label": "Rep. Heats"
-        }
-      ],
-      "gender": "men",
-      "name": "GYUROV Asen",
-      "next_restriction": {
-        "blocked_individual_distances": 1,
-        "distances_m": null,
-        "event_id": "shanghai",
-        "ranking_event_id": null,
-        "ranking_source_url": null
-      },
-      "station_counts": [
-        1,
-        0,
-        2
-      ],
-      "total": 3
-    },
     {
       "athlete_id": "ath-295c31a30610e64d9499",
       "country": "CAN",
@@ -72,6 +35,14 @@
           "infringement_code": "S9",
           "race_number": 149,
           "round_label": "Semifinals"
+        },
+        {
+          "counted": true,
+          "distance_m": 1000,
+          "event_id": "shanghai",
+          "infringement_code": "S2",
+          "race_number": 78,
+          "round_label": "Heats"
         }
       ],
       "gender": "men",
@@ -86,7 +57,140 @@
       "station_counts": [
         2,
         1,
+        0,
+        1
+      ],
+      "total": 4
+    },
+    {
+      "athlete_id": "ath-672e318a34c40e9d2d36",
+      "country": "BUL",
+      "details": [
+        {
+          "counted": true,
+          "distance_m": 500,
+          "event_id": "seoul",
+          "infringement_code": "C5",
+          "race_number": 78,
+          "round_label": "Rep. Quarterfinals"
+        },
+        {
+          "counted": true,
+          "distance_m": 1000,
+          "event_id": "seoul",
+          "infringement_code": "S8",
+          "race_number": 119,
+          "round_label": "Rep. Heats"
+        }
+      ],
+      "gender": "men",
+      "name": "GYUROV Asen",
+      "next_restriction": {
+        "blocked_individual_distances": 0,
+        "distances_m": [],
+        "event_id": null,
+        "ranking_event_id": null,
+        "ranking_source_url": null
+      },
+      "station_counts": [
+        1,
+        0,
+        2,
         0
+      ],
+      "total": 3
+    },
+    {
+      "athlete_id": "ath-32780e84744937993fa2",
+      "country": "CAN",
+      "details": [
+        {
+          "counted": true,
+          "distance_m": 1000,
+          "event_id": "vancouver",
+          "infringement_code": "C1",
+          "race_number": 116,
+          "round_label": "Rep. Quarterfinals"
+        },
+        {
+          "counted": true,
+          "distance_m": 1000,
+          "event_id": "montreal",
+          "infringement_code": "C3",
+          "race_number": 125,
+          "round_label": "Rep. Semifinals"
+        },
+        {
+          "counted": true,
+          "distance_m": 1000,
+          "event_id": "shanghai",
+          "infringement_code": "S8",
+          "race_number": 147,
+          "round_label": "Semifinals"
+        }
+      ],
+      "gender": "women",
+      "name": "BACHAND Ann-Sophie",
+      "next_restriction": {
+        "blocked_individual_distances": 1,
+        "distances_m": [
+          1500
+        ],
+        "event_id": "beijing",
+        "ranking_event_id": "shanghai",
+        "ranking_source_url": "https://isu-d8g8b4b7ece7aphs.a03.azurefd.net/isudamcontainer/uploads/isunewrevamp/document/original/7b9e8bc99102cb15718491e12e912b3c12753e29fc93872c34bd425c3f134cfb.pdf"
+      },
+      "station_counts": [
+        1,
+        1,
+        0,
+        1
+      ],
+      "total": 3
+    },
+    {
+      "athlete_id": "ath-2f5775133539f6a7e0f7",
+      "country": "CAN",
+      "details": [
+        {
+          "counted": true,
+          "distance_m": 500,
+          "event_id": "vancouver",
+          "infringement_code": "C5",
+          "race_number": 122,
+          "round_label": "Rep. Semifinals"
+        },
+        {
+          "counted": true,
+          "distance_m": 1000,
+          "event_id": "vancouver",
+          "infringement_code": "C5",
+          "race_number": 205,
+          "round_label": "Semifinals"
+        },
+        {
+          "counted": true,
+          "distance_m": 1500,
+          "event_id": "shanghai",
+          "infringement_code": "S2",
+          "race_number": 153,
+          "round_label": "Semifinals"
+        }
+      ],
+      "gender": "men",
+      "name": "ROUSSEL Felix",
+      "next_restriction": {
+        "blocked_individual_distances": 1,
+        "distances_m": null,
+        "event_id": "beijing",
+        "ranking_event_id": null,
+        "ranking_source_url": null
+      },
+      "station_counts": [
+        2,
+        0,
+        0,
+        1
       ],
       "total": 3
     },
@@ -122,21 +226,68 @@
       "gender": "women",
       "name": "张楚桐",
       "next_restriction": {
-        "blocked_individual_distances": 1,
-        "distances_m": [
-          500
-        ],
-        "event_id": "shanghai",
-        "ranking_event_id": "seoul",
-        "ranking_source_url": "https://isu-d8g8b4b7ece7aphs.a03.azurefd.net/isudamcontainer/uploads/isunewrevamp/document/original/73651893c8c3a2d59466516e551fa6e28233d0811b004b136332e28205025701.pdf"
+        "blocked_individual_distances": 0,
+        "distances_m": [],
+        "event_id": null,
+        "ranking_event_id": null,
+        "ranking_source_url": null
       },
       "station_counts": [
         0,
         2,
-        1
+        1,
+        0
       ],
       "total": 3,
       "name_latin": "ZHANG Chutong"
+    },
+    {
+      "athlete_id": "ath-ee4b7a824eb8cb36d140",
+      "country": "GER",
+      "details": [
+        {
+          "counted": true,
+          "distance_m": 1500,
+          "event_id": "vancouver",
+          "infringement_code": "S2",
+          "race_number": 76,
+          "round_label": "Quarterfinals"
+        },
+        {
+          "counted": true,
+          "distance_m": 1500,
+          "event_id": "montreal",
+          "infringement_code": "S8",
+          "race_number": 75,
+          "round_label": "Quarterfinals"
+        },
+        {
+          "counted": true,
+          "distance_m": 500,
+          "event_id": "shanghai",
+          "infringement_code": "C1",
+          "race_number": 177,
+          "round_label": "Rep. Quarterfinals"
+        }
+      ],
+      "gender": "women",
+      "name": "SOLOVIOVA Kateryna",
+      "next_restriction": {
+        "blocked_individual_distances": 1,
+        "distances_m": [
+          500
+        ],
+        "event_id": "beijing",
+        "ranking_event_id": "shanghai",
+        "ranking_source_url": "https://isu-d8g8b4b7ece7aphs.a03.azurefd.net/isudamcontainer/uploads/isunewrevamp/document/original/7b9e8bc99102cb15718491e12e912b3c12753e29fc93872c34bd425c3f134cfb.pdf"
+      },
+      "station_counts": [
+        1,
+        1,
+        0,
+        1
+      ],
+      "total": 3
     },
     {
       "athlete_id": "ath-bf93d274dece11d17ae7",
@@ -170,20 +321,191 @@
       "gender": "men",
       "name": "PREVITALI Lorenzo",
       "next_restriction": {
-        "blocked_individual_distances": 1,
-        "distances_m": [
-          500
-        ],
-        "event_id": "shanghai",
-        "ranking_event_id": "seoul",
-        "ranking_source_url": "https://isu-d8g8b4b7ece7aphs.a03.azurefd.net/isudamcontainer/uploads/isunewrevamp/document/original/73651893c8c3a2d59466516e551fa6e28233d0811b004b136332e28205025701.pdf"
+        "blocked_individual_distances": 0,
+        "distances_m": [],
+        "event_id": null,
+        "ranking_event_id": null,
+        "ranking_source_url": null
       },
       "station_counts": [
         1,
         1,
+        1,
+        0
+      ],
+      "total": 3
+    },
+    {
+      "athlete_id": "ath-64a844d676fa24746b6b",
+      "country": "KAZ",
+      "details": [
+        {
+          "counted": true,
+          "distance_m": 500,
+          "event_id": "vancouver",
+          "infringement_code": "S2",
+          "race_number": 100,
+          "round_label": "Rep. Heats"
+        },
+        {
+          "counted": true,
+          "distance_m": 1000,
+          "event_id": "vancouver",
+          "infringement_code": "S2",
+          "race_number": 179,
+          "round_label": "Rep. Quarterfinals"
+        },
+        {
+          "counted": true,
+          "distance_m": 500,
+          "event_id": "shanghai",
+          "infringement_code": "F1",
+          "race_number": 138,
+          "round_label": "Quarterfinals"
+        }
+      ],
+      "gender": "men",
+      "name": "NASSEN Aibek",
+      "next_restriction": {
+        "blocked_individual_distances": 1,
+        "distances_m": [
+          500
+        ],
+        "event_id": "beijing",
+        "ranking_event_id": "shanghai",
+        "ranking_source_url": "https://isu-d8g8b4b7ece7aphs.a03.azurefd.net/isudamcontainer/uploads/isunewrevamp/document/original/7b9e8bc99102cb15718491e12e912b3c12753e29fc93872c34bd425c3f134cfb.pdf"
+      },
+      "station_counts": [
+        2,
+        0,
+        0,
         1
       ],
       "total": 3
+    },
+    {
+      "athlete_id": "ath-2eea258e3a0d28fc0ba5",
+      "country": "KOR",
+      "details": [
+        {
+          "counted": true,
+          "distance_m": 500,
+          "event_id": "vancouver",
+          "infringement_code": "C3",
+          "race_number": 147,
+          "round_label": "Final"
+        },
+        {
+          "counted": true,
+          "distance_m": 1000,
+          "event_id": "seoul",
+          "infringement_code": "S2",
+          "race_number": 60,
+          "round_label": "Heats"
+        },
+        {
+          "counted": true,
+          "distance_m": 500,
+          "event_id": "shanghai",
+          "infringement_code": "C5",
+          "race_number": 139,
+          "round_label": "Quarterfinals"
+        }
+      ],
+      "gender": "men",
+      "name": "LEE Jeongmin",
+      "next_restriction": {
+        "blocked_individual_distances": 1,
+        "distances_m": [
+          500
+        ],
+        "event_id": "beijing",
+        "ranking_event_id": "shanghai",
+        "ranking_source_url": "https://isu-d8g8b4b7ece7aphs.a03.azurefd.net/isudamcontainer/uploads/isunewrevamp/document/original/7b9e8bc99102cb15718491e12e912b3c12753e29fc93872c34bd425c3f134cfb.pdf"
+      },
+      "station_counts": [
+        1,
+        0,
+        1,
+        1
+      ],
+      "total": 3
+    },
+    {
+      "athlete_id": "ath-766b41e307ecb7b3445a",
+      "country": "AIN2",
+      "details": [
+        {
+          "counted": true,
+          "distance_m": 500,
+          "event_id": "seoul",
+          "infringement_code": "F1",
+          "race_number": 100,
+          "round_label": "Semifinals"
+        },
+        {
+          "counted": true,
+          "distance_m": 500,
+          "event_id": "shanghai",
+          "infringement_code": "S8",
+          "race_number": 137,
+          "round_label": "Quarterfinals"
+        }
+      ],
+      "gender": "men",
+      "name": "IVLIEV Konstantin",
+      "next_restriction": {
+        "blocked_individual_distances": 0,
+        "distances_m": [],
+        "event_id": null,
+        "ranking_event_id": null,
+        "ranking_source_url": null
+      },
+      "station_counts": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "total": 2
+    },
+    {
+      "athlete_id": "ath-e0867fdf3c14aab30440",
+      "country": "AUS",
+      "details": [
+        {
+          "counted": true,
+          "distance_m": 1500,
+          "event_id": "vancouver",
+          "infringement_code": "S8",
+          "race_number": 39,
+          "round_label": "Heats"
+        },
+        {
+          "counted": true,
+          "distance_m": 500,
+          "event_id": "shanghai",
+          "infringement_code": "S2",
+          "race_number": 113,
+          "round_label": "Rep. Quarterfinals"
+        }
+      ],
+      "gender": "men",
+      "name": "WAREHAM Lucas",
+      "next_restriction": {
+        "blocked_individual_distances": 0,
+        "distances_m": [],
+        "event_id": null,
+        "ranking_event_id": null,
+        "ranking_source_url": null
+      },
+      "station_counts": [
+        1,
+        0,
+        0,
+        1
+      ],
+      "total": 2
     },
     {
       "athlete_id": "ath-623779beeda587847aba",
@@ -218,7 +540,46 @@
       "station_counts": [
         1,
         1,
+        0,
         0
+      ],
+      "total": 2
+    },
+    {
+      "athlete_id": "ath-3e4f8461219f16c88e65",
+      "country": "AUT",
+      "details": [
+        {
+          "counted": true,
+          "distance_m": 1500,
+          "event_id": "seoul",
+          "infringement_code": "S2",
+          "race_number": 88,
+          "round_label": "Rep. Semifinals"
+        },
+        {
+          "counted": true,
+          "distance_m": 1500,
+          "event_id": "shanghai",
+          "infringement_code": "F1",
+          "race_number": 134,
+          "round_label": "Rep. Semifinals"
+        }
+      ],
+      "gender": "men",
+      "name": "WOLF Tobias",
+      "next_restriction": {
+        "blocked_individual_distances": 0,
+        "distances_m": [],
+        "event_id": null,
+        "ranking_event_id": null,
+        "ranking_source_url": null
+      },
+      "station_counts": [
+        0,
+        0,
+        1,
+        1
       ],
       "total": 2
     },
@@ -255,33 +616,72 @@
       "station_counts": [
         1,
         1,
+        0,
         0
       ],
       "total": 2
     },
     {
-      "athlete_id": "ath-32780e84744937993fa2",
-      "country": "CAN",
+      "athlete_id": "ath-4c7366f027ce91fd36df",
+      "country": "BEL",
       "details": [
         {
           "counted": true,
-          "distance_m": 1000,
-          "event_id": "vancouver",
-          "infringement_code": "C1",
-          "race_number": 116,
-          "round_label": "Rep. Quarterfinals"
+          "distance_m": 1500,
+          "event_id": "seoul",
+          "infringement_code": "S8",
+          "race_number": 20,
+          "round_label": "Quarterfinals"
         },
+        {
+          "counted": true,
+          "distance_m": 1000,
+          "event_id": "shanghai",
+          "infringement_code": "S5",
+          "race_number": 142,
+          "round_label": "Quarterfinals"
+        }
+      ],
+      "gender": "women",
+      "name": "den DULK Tineke",
+      "next_restriction": {
+        "blocked_individual_distances": 0,
+        "distances_m": [],
+        "event_id": null,
+        "ranking_event_id": null,
+        "ranking_source_url": null
+      },
+      "station_counts": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "total": 2
+    },
+    {
+      "athlete_id": "ath-a4c9e0fa92c31f6f11ce",
+      "country": "BUL",
+      "details": [
         {
           "counted": true,
           "distance_m": 1000,
           "event_id": "montreal",
-          "infringement_code": "C3",
-          "race_number": 125,
-          "round_label": "Rep. Semifinals"
+          "infringement_code": "YC-2",
+          "race_number": 163,
+          "round_label": "Rep. Heats"
+        },
+        {
+          "counted": true,
+          "distance_m": 500,
+          "event_id": "shanghai",
+          "infringement_code": "S8",
+          "race_number": 59,
+          "round_label": "Heats"
         }
       ],
-      "gender": "women",
-      "name": "BACHAND Ann-Sophie",
+      "gender": "men",
+      "name": "DONCHEV Ivan",
       "next_restriction": {
         "blocked_individual_distances": 0,
         "distances_m": [],
@@ -290,35 +690,36 @@
         "ranking_source_url": null
       },
       "station_counts": [
+        0,
         1,
-        1,
-        0
+        0,
+        1
       ],
       "total": 2
     },
     {
-      "athlete_id": "ath-2f5775133539f6a7e0f7",
+      "athlete_id": "ath-b4c0d7a64d2a48d2b32c",
       "country": "CAN",
       "details": [
         {
           "counted": true,
-          "distance_m": 500,
+          "distance_m": 1000,
           "event_id": "vancouver",
-          "infringement_code": "C5",
-          "race_number": 122,
-          "round_label": "Rep. Semifinals"
+          "infringement_code": "S8",
+          "race_number": 63,
+          "round_label": "Heats"
         },
         {
           "counted": true,
           "distance_m": 1000,
-          "event_id": "vancouver",
-          "infringement_code": "C5",
-          "race_number": 205,
+          "event_id": "shanghai",
+          "infringement_code": "S2",
+          "race_number": 148,
           "round_label": "Semifinals"
         }
       ],
-      "gender": "men",
-      "name": "ROUSSEL Felix",
+      "gender": "women",
+      "name": "BRUNELLE Florence",
       "next_restriction": {
         "blocked_individual_distances": 0,
         "distances_m": [],
@@ -327,9 +728,10 @@
         "ranking_source_url": null
       },
       "station_counts": [
-        2,
+        1,
         0,
-        0
+        0,
+        1
       ],
       "total": 2
     },
@@ -366,10 +768,50 @@
       "station_counts": [
         1,
         1,
+        0,
         0
       ],
       "total": 2,
       "name_latin": "GONG Li"
+    },
+    {
+      "athlete_id": "ath-872b8b25f1eda8723e33",
+      "country": "CHN",
+      "details": [
+        {
+          "counted": true,
+          "distance_m": 1000,
+          "event_id": "vancouver",
+          "infringement_code": "S6",
+          "race_number": 177,
+          "round_label": "Rep. Quarterfinals"
+        },
+        {
+          "counted": true,
+          "distance_m": 500,
+          "event_id": "shanghai",
+          "infringement_code": "YC-B",
+          "race_number": 125,
+          "round_label": "Rep. Semifinals"
+        }
+      ],
+      "gender": "men",
+      "name": "李坤",
+      "next_restriction": {
+        "blocked_individual_distances": 0,
+        "distances_m": [],
+        "event_id": null,
+        "ranking_event_id": null,
+        "ranking_source_url": null
+      },
+      "station_counts": [
+        1,
+        0,
+        0,
+        1
+      ],
+      "total": 2,
+      "name_latin": "LI Kun"
     },
     {
       "athlete_id": "ath-387545148a759a14a937",
@@ -404,7 +846,8 @@
       "station_counts": [
         1,
         0,
-        1
+        1,
+        0
       ],
       "total": 2,
       "name_latin": "SONG Jiarui"
@@ -442,34 +885,35 @@
       "station_counts": [
         1,
         0,
-        1
+        1,
+        0
       ],
       "total": 2,
       "name_latin": "ZHANG Zixia"
     },
     {
-      "athlete_id": "ath-ee4b7a824eb8cb36d140",
-      "country": "GER",
+      "athlete_id": "ath-4fe64c204a3ae6446d70",
+      "country": "FRA",
       "details": [
         {
           "counted": true,
-          "distance_m": 1500,
-          "event_id": "vancouver",
-          "infringement_code": "S2",
-          "race_number": 76,
-          "round_label": "Quarterfinals"
+          "distance_m": 1000,
+          "event_id": "montreal",
+          "infringement_code": "C3",
+          "race_number": 20,
+          "round_label": "Preliminaries"
         },
         {
           "counted": true,
-          "distance_m": 1500,
-          "event_id": "montreal",
-          "infringement_code": "S8",
-          "race_number": 75,
-          "round_label": "Quarterfinals"
+          "distance_m": 1000,
+          "event_id": "shanghai",
+          "infringement_code": "C2",
+          "race_number": 119,
+          "round_label": "Rep. Quarterfinals"
         }
       ],
       "gender": "women",
-      "name": "SOLOVIOVA Kateryna",
+      "name": "COMBY Berenice",
       "next_restriction": {
         "blocked_individual_distances": 0,
         "distances_m": [],
@@ -478,9 +922,10 @@
         "ranking_source_url": null
       },
       "station_counts": [
+        0,
         1,
-        1,
-        0
+        0,
+        1
       ],
       "total": 2
     },
@@ -517,7 +962,8 @@
       "station_counts": [
         1,
         0,
-        1
+        1,
+        0
       ],
       "total": 2
     },
@@ -554,33 +1000,34 @@
       "station_counts": [
         1,
         0,
-        1
+        1,
+        0
       ],
       "total": 2
     },
     {
-      "athlete_id": "ath-64a844d676fa24746b6b",
-      "country": "KAZ",
+      "athlete_id": "ath-950324020eca0420a24c",
+      "country": "ITA",
       "details": [
         {
           "counted": true,
-          "distance_m": 500,
-          "event_id": "vancouver",
-          "infringement_code": "S2",
-          "race_number": 100,
-          "round_label": "Rep. Heats"
+          "distance_m": 1500,
+          "event_id": "seoul",
+          "infringement_code": "S8",
+          "race_number": 140,
+          "round_label": "Rep. Semifinals"
         },
         {
           "counted": true,
           "distance_m": 1000,
-          "event_id": "vancouver",
-          "infringement_code": "S2",
-          "race_number": 179,
-          "round_label": "Rep. Quarterfinals"
+          "event_id": "shanghai",
+          "infringement_code": "C1",
+          "race_number": 68,
+          "round_label": "Heats"
         }
       ],
-      "gender": "men",
-      "name": "NASSEN Aibek",
+      "gender": "women",
+      "name": "BETTI Margherita",
       "next_restriction": {
         "blocked_individual_distances": 0,
         "distances_m": [],
@@ -589,9 +1036,246 @@
         "ranking_source_url": null
       },
       "station_counts": [
-        2,
         0,
-        0
+        0,
+        1,
+        1
+      ],
+      "total": 2
+    },
+    {
+      "athlete_id": "ath-4ee0f4f305dd7e06cf81",
+      "country": "ITA",
+      "details": [
+        {
+          "counted": true,
+          "distance_m": 500,
+          "event_id": "montreal",
+          "infringement_code": "S6",
+          "race_number": 47,
+          "round_label": "Heats"
+        },
+        {
+          "counted": true,
+          "distance_m": 500,
+          "event_id": "shanghai",
+          "infringement_code": "S8",
+          "race_number": 48,
+          "round_label": "Heats"
+        }
+      ],
+      "gender": "women",
+      "name": "IORIATTI Gloria",
+      "next_restriction": {
+        "blocked_individual_distances": 0,
+        "distances_m": [],
+        "event_id": null,
+        "ranking_event_id": null,
+        "ranking_source_url": null
+      },
+      "station_counts": [
+        0,
+        1,
+        0,
+        1
+      ],
+      "total": 2
+    },
+    {
+      "athlete_id": "ath-b94dfa98131e8ff1906a",
+      "country": "ITA",
+      "details": [
+        {
+          "counted": true,
+          "distance_m": 1500,
+          "event_id": "vancouver",
+          "infringement_code": "S1",
+          "race_number": 124,
+          "round_label": "Rep. Quarterfinals"
+        },
+        {
+          "counted": false,
+          "distance_m": 500,
+          "event_id": "shanghai",
+          "infringement_code": "ST6",
+          "race_number": 113,
+          "round_label": "Rep. Quarterfinals"
+        },
+        {
+          "counted": true,
+          "distance_m": 1500,
+          "event_id": "shanghai",
+          "infringement_code": "S2",
+          "race_number": 134,
+          "round_label": "Rep. Semifinals"
+        }
+      ],
+      "gender": "men",
+      "name": "MARINELLI Pietro",
+      "next_restriction": {
+        "blocked_individual_distances": 0,
+        "distances_m": [],
+        "event_id": null,
+        "ranking_event_id": null,
+        "ranking_source_url": null
+      },
+      "station_counts": [
+        1,
+        0,
+        0,
+        1
+      ],
+      "total": 2
+    },
+    {
+      "athlete_id": "ath-d92eaba24dcaf8aca602",
+      "country": "ITA",
+      "details": [
+        {
+          "counted": true,
+          "distance_m": 1500,
+          "event_id": "vancouver",
+          "infringement_code": "S2",
+          "race_number": 151,
+          "round_label": "Semifinals"
+        },
+        {
+          "counted": true,
+          "distance_m": 1500,
+          "event_id": "shanghai",
+          "infringement_code": "S1",
+          "race_number": 159,
+          "round_label": "Final"
+        }
+      ],
+      "gender": "men",
+      "name": "SPECHENHAUSER Luca",
+      "next_restriction": {
+        "blocked_individual_distances": 0,
+        "distances_m": [],
+        "event_id": null,
+        "ranking_event_id": null,
+        "ranking_source_url": null
+      },
+      "station_counts": [
+        1,
+        0,
+        0,
+        1
+      ],
+      "total": 2
+    },
+    {
+      "athlete_id": "ath-e5c572b5a7978d920d74",
+      "country": "JPN",
+      "details": [
+        {
+          "counted": true,
+          "distance_m": 1000,
+          "event_id": "shanghai",
+          "infringement_code": "S1",
+          "race_number": 31,
+          "round_label": "Preliminaries"
+        },
+        {
+          "counted": true,
+          "distance_m": 500,
+          "event_id": "shanghai",
+          "infringement_code": "S8",
+          "race_number": 107,
+          "round_label": "Rep. Heats"
+        }
+      ],
+      "gender": "men",
+      "name": "SASAKI Taiga",
+      "next_restriction": {
+        "blocked_individual_distances": 0,
+        "distances_m": [],
+        "event_id": null,
+        "ranking_event_id": null,
+        "ranking_source_url": null
+      },
+      "station_counts": [
+        0,
+        0,
+        0,
+        2
+      ],
+      "total": 2
+    },
+    {
+      "athlete_id": "ath-3c87cc73801139f1ee27",
+      "country": "KAZ",
+      "details": [
+        {
+          "counted": true,
+          "distance_m": 1500,
+          "event_id": "montreal",
+          "infringement_code": "S2",
+          "race_number": 182,
+          "round_label": "Rep. Quarterfinals"
+        },
+        {
+          "counted": true,
+          "distance_m": 1500,
+          "event_id": "shanghai",
+          "infringement_code": "S8",
+          "race_number": 84,
+          "round_label": "Quarterfinals"
+        }
+      ],
+      "gender": "women",
+      "name": "GALECHINA Anastassiya",
+      "next_restriction": {
+        "blocked_individual_distances": 0,
+        "distances_m": [],
+        "event_id": null,
+        "ranking_event_id": null,
+        "ranking_source_url": null
+      },
+      "station_counts": [
+        0,
+        1,
+        0,
+        1
+      ],
+      "total": 2
+    },
+    {
+      "athlete_id": "ath-2fb137b7530e2d3409db",
+      "country": "KAZ",
+      "details": [
+        {
+          "counted": true,
+          "distance_m": 1500,
+          "event_id": "montreal",
+          "infringement_code": "S6",
+          "race_number": 123,
+          "round_label": "Rep. Quarterfinals"
+        },
+        {
+          "counted": true,
+          "distance_m": 500,
+          "event_id": "shanghai",
+          "infringement_code": "C1",
+          "race_number": 114,
+          "round_label": "Rep. Quarterfinals"
+        }
+      ],
+      "gender": "men",
+      "name": "IVCHENKO Gleb",
+      "next_restriction": {
+        "blocked_individual_distances": 0,
+        "distances_m": [],
+        "event_id": null,
+        "ranking_event_id": null,
+        "ranking_source_url": null
+      },
+      "station_counts": [
+        0,
+        1,
+        0,
+        1
       ],
       "total": 2
     },
@@ -628,7 +1312,8 @@
       "station_counts": [
         0,
         1,
-        1
+        1,
+        0
       ],
       "total": 2
     },
@@ -665,44 +1350,8 @@
       "station_counts": [
         1,
         0,
-        1
-      ],
-      "total": 2
-    },
-    {
-      "athlete_id": "ath-2eea258e3a0d28fc0ba5",
-      "country": "KOR",
-      "details": [
-        {
-          "counted": true,
-          "distance_m": 500,
-          "event_id": "vancouver",
-          "infringement_code": "C3",
-          "race_number": 147,
-          "round_label": "Final"
-        },
-        {
-          "counted": true,
-          "distance_m": 1000,
-          "event_id": "seoul",
-          "infringement_code": "S2",
-          "race_number": 60,
-          "round_label": "Heats"
-        }
-      ],
-      "gender": "men",
-      "name": "LEE Jeongmin",
-      "next_restriction": {
-        "blocked_individual_distances": 0,
-        "distances_m": [],
-        "event_id": null,
-        "ranking_event_id": null,
-        "ranking_source_url": null
-      },
-      "station_counts": [
         1,
-        0,
-        1
+        0
       ],
       "total": 2
     },
@@ -739,7 +1388,84 @@
       "station_counts": [
         0,
         2,
+        0,
         0
+      ],
+      "total": 2
+    },
+    {
+      "athlete_id": "ath-6341667ddb63ec55f914",
+      "country": "NED",
+      "details": [
+        {
+          "counted": true,
+          "distance_m": 1500,
+          "event_id": "montreal",
+          "infringement_code": "S2",
+          "race_number": 210,
+          "round_label": "Final"
+        },
+        {
+          "counted": true,
+          "distance_m": 1500,
+          "event_id": "shanghai",
+          "infringement_code": "S8",
+          "race_number": 215,
+          "round_label": "Semifinals"
+        }
+      ],
+      "gender": "women",
+      "name": "van OORSCHOT Diede",
+      "next_restriction": {
+        "blocked_individual_distances": 0,
+        "distances_m": [],
+        "event_id": null,
+        "ranking_event_id": null,
+        "ranking_source_url": null
+      },
+      "station_counts": [
+        0,
+        1,
+        0,
+        1
+      ],
+      "total": 2
+    },
+    {
+      "athlete_id": "ath-c1d7bd7451e837684ae7",
+      "country": "POL",
+      "details": [
+        {
+          "counted": true,
+          "distance_m": 500,
+          "event_id": "montreal",
+          "infringement_code": "S9",
+          "race_number": 48,
+          "round_label": "Heats"
+        },
+        {
+          "counted": true,
+          "distance_m": 500,
+          "event_id": "shanghai",
+          "infringement_code": "S8",
+          "race_number": 172,
+          "round_label": "Rep. Quarterfinals"
+        }
+      ],
+      "gender": "women",
+      "name": "FALKOWSKA Anna",
+      "next_restriction": {
+        "blocked_individual_distances": 0,
+        "distances_m": [],
+        "event_id": null,
+        "ranking_event_id": null,
+        "ranking_source_url": null
+      },
+      "station_counts": [
+        0,
+        1,
+        0,
+        1
       ],
       "total": 2
     },
@@ -776,6 +1502,45 @@
       "station_counts": [
         0,
         1,
+        1,
+        0
+      ],
+      "total": 2
+    },
+    {
+      "athlete_id": "ath-cedc15305e504b579972",
+      "country": "TUR",
+      "details": [
+        {
+          "counted": true,
+          "distance_m": 1500,
+          "event_id": "montreal",
+          "infringement_code": "S1",
+          "race_number": 38,
+          "round_label": "Heats"
+        },
+        {
+          "counted": true,
+          "distance_m": 1500,
+          "event_id": "shanghai",
+          "infringement_code": "S1",
+          "race_number": 45,
+          "round_label": "Heats"
+        }
+      ],
+      "gender": "men",
+      "name": "ATAN Metehan",
+      "next_restriction": {
+        "blocked_individual_distances": 0,
+        "distances_m": [],
+        "event_id": null,
+        "ranking_event_id": null,
+        "ranking_source_url": null
+      },
+      "station_counts": [
+        0,
+        1,
+        0,
         1
       ],
       "total": 2
@@ -813,6 +1578,7 @@
       "station_counts": [
         1,
         1,
+        0,
         0
       ],
       "total": 2
@@ -850,38 +1616,10 @@
       "station_counts": [
         2,
         0,
+        0,
         0
       ],
       "total": 2
-    },
-    {
-      "athlete_id": "ath-766b41e307ecb7b3445a",
-      "country": "AIN2",
-      "details": [
-        {
-          "counted": true,
-          "distance_m": 500,
-          "event_id": "seoul",
-          "infringement_code": "F1",
-          "race_number": 100,
-          "round_label": "Semifinals"
-        }
-      ],
-      "gender": "men",
-      "name": "IVLIEV Konstantin",
-      "next_restriction": {
-        "blocked_individual_distances": 0,
-        "distances_m": [],
-        "event_id": null,
-        "ranking_event_id": null,
-        "ranking_source_url": null
-      },
-      "station_counts": [
-        0,
-        0,
-        1
-      ],
-      "total": 1
     },
     {
       "athlete_id": "ath-05fa7ba7935d7438f295",
@@ -908,7 +1646,8 @@
       "station_counts": [
         0,
         0,
-        1
+        1,
+        0
       ],
       "total": 1
     },
@@ -937,83 +1676,26 @@
       "station_counts": [
         1,
         0,
-        0
-      ],
-      "total": 1
-    },
-    {
-      "athlete_id": "ath-e0867fdf3c14aab30440",
-      "country": "AUS",
-      "details": [
-        {
-          "counted": true,
-          "distance_m": 1500,
-          "event_id": "vancouver",
-          "infringement_code": "S8",
-          "race_number": 39,
-          "round_label": "Heats"
-        }
-      ],
-      "gender": "men",
-      "name": "WAREHAM Lucas",
-      "next_restriction": {
-        "blocked_individual_distances": 0,
-        "distances_m": [],
-        "event_id": null,
-        "ranking_event_id": null,
-        "ranking_source_url": null
-      },
-      "station_counts": [
-        1,
         0,
         0
       ],
       "total": 1
     },
     {
-      "athlete_id": "ath-3e4f8461219f16c88e65",
-      "country": "AUT",
-      "details": [
-        {
-          "counted": true,
-          "distance_m": 1500,
-          "event_id": "seoul",
-          "infringement_code": "S2",
-          "race_number": 88,
-          "round_label": "Rep. Semifinals"
-        }
-      ],
-      "gender": "men",
-      "name": "WOLF Tobias",
-      "next_restriction": {
-        "blocked_individual_distances": 0,
-        "distances_m": [],
-        "event_id": null,
-        "ranking_event_id": null,
-        "ranking_source_url": null
-      },
-      "station_counts": [
-        0,
-        0,
-        1
-      ],
-      "total": 1
-    },
-    {
-      "athlete_id": "ath-4c7366f027ce91fd36df",
+      "athlete_id": "ath-9f8261b4f03d9bcbec9a",
       "country": "BEL",
       "details": [
         {
           "counted": true,
-          "distance_m": 1500,
-          "event_id": "seoul",
-          "infringement_code": "S8",
-          "race_number": 20,
-          "round_label": "Quarterfinals"
+          "distance_m": 1000,
+          "event_id": "shanghai",
+          "infringement_code": "S2",
+          "race_number": 169,
+          "round_label": "Rep. Heats"
         }
       ],
-      "gender": "women",
-      "name": "den DULK Tineke",
+      "gender": "men",
+      "name": "Van DAMME Fre",
       "next_restriction": {
         "blocked_individual_distances": 0,
         "distances_m": [],
@@ -1022,6 +1704,7 @@
         "ranking_source_url": null
       },
       "station_counts": [
+        0,
         0,
         0,
         1
@@ -1053,63 +1736,6 @@
       "station_counts": [
         0,
         1,
-        0
-      ],
-      "total": 1
-    },
-    {
-      "athlete_id": "ath-a4c9e0fa92c31f6f11ce",
-      "country": "BUL",
-      "details": [
-        {
-          "counted": true,
-          "distance_m": 1000,
-          "event_id": "montreal",
-          "infringement_code": "YC-2",
-          "race_number": 163,
-          "round_label": "Rep. Heats"
-        }
-      ],
-      "gender": "men",
-      "name": "DONCHEV Ivan",
-      "next_restriction": {
-        "blocked_individual_distances": 0,
-        "distances_m": [],
-        "event_id": null,
-        "ranking_event_id": null,
-        "ranking_source_url": null
-      },
-      "station_counts": [
-        0,
-        1,
-        0
-      ],
-      "total": 1
-    },
-    {
-      "athlete_id": "ath-b4c0d7a64d2a48d2b32c",
-      "country": "CAN",
-      "details": [
-        {
-          "counted": true,
-          "distance_m": 1000,
-          "event_id": "vancouver",
-          "infringement_code": "S8",
-          "race_number": 63,
-          "round_label": "Heats"
-        }
-      ],
-      "gender": "women",
-      "name": "BRUNELLE Florence",
-      "next_restriction": {
-        "blocked_individual_distances": 0,
-        "distances_m": [],
-        "event_id": null,
-        "ranking_event_id": null,
-        "ranking_source_url": null
-      },
-      "station_counts": [
-        1,
         0,
         0
       ],
@@ -1140,7 +1766,8 @@
       "station_counts": [
         0,
         0,
-        1
+        1,
+        0
       ],
       "total": 1
     },
@@ -1169,7 +1796,8 @@
       "station_counts": [
         0,
         0,
-        1
+        1,
+        0
       ],
       "total": 1
     },
@@ -1198,7 +1826,8 @@
       "station_counts": [
         0,
         0,
-        1
+        1,
+        0
       ],
       "total": 1
     },
@@ -1227,25 +1856,26 @@
       "station_counts": [
         0,
         0,
-        1
+        1,
+        0
       ],
       "total": 1
     },
     {
-      "athlete_id": "ath-872b8b25f1eda8723e33",
-      "country": "CHN",
+      "athlete_id": "ath-5a7e933f9339f1d8f8c6",
+      "country": "CAN",
       "details": [
         {
           "counted": true,
           "distance_m": 1000,
-          "event_id": "vancouver",
-          "infringement_code": "S6",
-          "race_number": 177,
-          "round_label": "Rep. Quarterfinals"
+          "event_id": "shanghai",
+          "infringement_code": "S2",
+          "race_number": 144,
+          "round_label": "Quarterfinals"
         }
       ],
-      "gender": "men",
-      "name": "李坤",
+      "gender": "women",
+      "name": "SARAULT Courtney",
       "next_restriction": {
         "blocked_individual_distances": 0,
         "distances_m": [],
@@ -1254,12 +1884,43 @@
         "ranking_source_url": null
       },
       "station_counts": [
-        1,
         0,
-        0
+        0,
+        0,
+        1
+      ],
+      "total": 1
+    },
+    {
+      "athlete_id": "ath-c1101796a5a03fa62c35",
+      "country": "CHN",
+      "details": [
+        {
+          "counted": true,
+          "distance_m": 1500,
+          "event_id": "shanghai",
+          "infringement_code": "F6",
+          "race_number": 159,
+          "round_label": "Final"
+        }
+      ],
+      "gender": "men",
+      "name": "李禹衡",
+      "next_restriction": {
+        "blocked_individual_distances": 0,
+        "distances_m": [],
+        "event_id": null,
+        "ranking_event_id": null,
+        "ranking_source_url": null
+      },
+      "station_counts": [
+        0,
+        0,
+        0,
+        1
       ],
       "total": 1,
-      "name_latin": "LI Kun"
+      "name_latin": "LI Yuheng"
     },
     {
       "athlete_id": "ath-78a6ed2c7eac904f5ca0",
@@ -1286,10 +1947,42 @@
       "station_counts": [
         1,
         0,
+        0,
         0
       ],
       "total": 1,
       "name_latin": "SUN Long"
+    },
+    {
+      "athlete_id": "ath-49a455de09fadeaad9c9",
+      "country": "CHN",
+      "details": [
+        {
+          "counted": true,
+          "distance_m": 1500,
+          "event_id": "shanghai",
+          "infringement_code": "C1",
+          "race_number": 154,
+          "round_label": "Semifinals"
+        }
+      ],
+      "gender": "men",
+      "name": "张柏浩",
+      "next_restriction": {
+        "blocked_individual_distances": 0,
+        "distances_m": [],
+        "event_id": null,
+        "ranking_event_id": null,
+        "ranking_source_url": null
+      },
+      "station_counts": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "total": 1,
+      "name_latin": "ZHANG Bohao"
     },
     {
       "athlete_id": "ath-f5df095326a0281962ea",
@@ -1316,10 +2009,42 @@
       "station_counts": [
         0,
         1,
+        0,
         0
       ],
       "total": 1,
       "name_latin": "ZHANG Jianing"
+    },
+    {
+      "athlete_id": "ath-c9d7d5a38485bd9c344f",
+      "country": "CHN",
+      "details": [
+        {
+          "counted": true,
+          "distance_m": 1000,
+          "event_id": "shanghai",
+          "infringement_code": "S2",
+          "race_number": 144,
+          "round_label": "Quarterfinals"
+        }
+      ],
+      "gender": "women",
+      "name": "张延",
+      "next_restriction": {
+        "blocked_individual_distances": 0,
+        "distances_m": [],
+        "event_id": null,
+        "ranking_event_id": null,
+        "ranking_source_url": null
+      },
+      "station_counts": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "total": 1,
+      "name_latin": "ZHANG Yan"
     },
     {
       "athlete_id": "ath-bee9da3654fa7dbc10d1",
@@ -1346,6 +2071,7 @@
       "station_counts": [
         0,
         1,
+        0,
         0
       ],
       "total": 1
@@ -1375,25 +2101,26 @@
       "station_counts": [
         0,
         1,
+        0,
         0
       ],
       "total": 1
     },
     {
-      "athlete_id": "ath-4fe64c204a3ae6446d70",
+      "athlete_id": "ath-8e82dc2af25e8e98a240",
       "country": "FRA",
       "details": [
         {
           "counted": true,
-          "distance_m": 1000,
-          "event_id": "montreal",
-          "infringement_code": "C3",
-          "race_number": 20,
-          "round_label": "Preliminaries"
+          "distance_m": 500,
+          "event_id": "shanghai",
+          "infringement_code": "S8",
+          "race_number": 177,
+          "round_label": "Rep. Quarterfinals"
         }
       ],
       "gender": "women",
-      "name": "COMBY Berenice",
+      "name": "OLLIVIER Cloe",
       "next_restriction": {
         "blocked_individual_distances": 0,
         "distances_m": [],
@@ -1403,8 +2130,9 @@
       },
       "station_counts": [
         0,
-        1,
-        0
+        0,
+        0,
+        1
       ],
       "total": 1
     },
@@ -1433,6 +2161,7 @@
       "station_counts": [
         0,
         1,
+        0,
         0
       ],
       "total": 1
@@ -1461,6 +2190,7 @@
       },
       "station_counts": [
         1,
+        0,
         0,
         0
       ],
@@ -1491,6 +2221,7 @@
       "station_counts": [
         0,
         1,
+        0,
         0
       ],
       "total": 1
@@ -1520,7 +2251,38 @@
       "station_counts": [
         0,
         1,
+        0,
         0
+      ],
+      "total": 1
+    },
+    {
+      "athlete_id": "ath-dca7784fc8fdf2fbec50",
+      "country": "HUN",
+      "details": [
+        {
+          "counted": true,
+          "distance_m": 1000,
+          "event_id": "shanghai",
+          "infringement_code": "YC-B",
+          "race_number": 171,
+          "round_label": "Rep. Heats"
+        }
+      ],
+      "gender": "men",
+      "name": "TIBORCZ Daniel",
+      "next_restriction": {
+        "blocked_individual_distances": 0,
+        "distances_m": [],
+        "event_id": null,
+        "ranking_event_id": null,
+        "ranking_source_url": null
+      },
+      "station_counts": [
+        0,
+        0,
+        0,
+        1
       ],
       "total": 1
     },
@@ -1549,6 +2311,7 @@
       "station_counts": [
         0,
         1,
+        0,
         0
       ],
       "total": 1
@@ -1578,7 +2341,38 @@
       "station_counts": [
         1,
         0,
+        0,
         0
+      ],
+      "total": 1
+    },
+    {
+      "athlete_id": "ath-154610d4b0cb7055236f",
+      "country": "HUN",
+      "details": [
+        {
+          "counted": true,
+          "distance_m": 1500,
+          "event_id": "shanghai",
+          "infringement_code": "S6",
+          "race_number": 111,
+          "round_label": "Rep. Heats"
+        }
+      ],
+      "gender": "men",
+      "name": "Z MOLNAR Borisz",
+      "next_restriction": {
+        "blocked_individual_distances": 0,
+        "distances_m": [],
+        "event_id": null,
+        "ranking_event_id": null,
+        "ranking_source_url": null
+      },
+      "station_counts": [
+        0,
+        0,
+        0,
+        1
       ],
       "total": 1
     },
@@ -1607,36 +2401,8 @@
       "station_counts": [
         0,
         0,
-        1
-      ],
-      "total": 1
-    },
-    {
-      "athlete_id": "ath-950324020eca0420a24c",
-      "country": "ITA",
-      "details": [
-        {
-          "counted": true,
-          "distance_m": 1500,
-          "event_id": "seoul",
-          "infringement_code": "S8",
-          "race_number": 140,
-          "round_label": "Rep. Semifinals"
-        }
-      ],
-      "gender": "women",
-      "name": "BETTI Margherita",
-      "next_restriction": {
-        "blocked_individual_distances": 0,
-        "distances_m": [],
-        "event_id": null,
-        "ranking_event_id": null,
-        "ranking_source_url": null
-      },
-      "station_counts": [
-        0,
-        0,
-        1
+        1,
+        0
       ],
       "total": 1
     },
@@ -1665,83 +2431,34 @@
       "station_counts": [
         0,
         1,
-        0
-      ],
-      "total": 1
-    },
-    {
-      "athlete_id": "ath-4ee0f4f305dd7e06cf81",
-      "country": "ITA",
-      "details": [
-        {
-          "counted": true,
-          "distance_m": 500,
-          "event_id": "montreal",
-          "infringement_code": "S6",
-          "race_number": 47,
-          "round_label": "Heats"
-        }
-      ],
-      "gender": "women",
-      "name": "IORIATTI Gloria",
-      "next_restriction": {
-        "blocked_individual_distances": 0,
-        "distances_m": [],
-        "event_id": null,
-        "ranking_event_id": null,
-        "ranking_source_url": null
-      },
-      "station_counts": [
         0,
-        1,
         0
       ],
       "total": 1
     },
     {
-      "athlete_id": "ath-b94dfa98131e8ff1906a",
+      "athlete_id": "ath-0b75c8b148a940d59dbb",
       "country": "ITA",
       "details": [
         {
           "counted": true,
           "distance_m": 1500,
-          "event_id": "vancouver",
+          "event_id": "shanghai",
           "infringement_code": "S1",
-          "race_number": 124,
-          "round_label": "Rep. Quarterfinals"
-        }
-      ],
-      "gender": "men",
-      "name": "MARINELLI Pietro",
-      "next_restriction": {
-        "blocked_individual_distances": 0,
-        "distances_m": [],
-        "event_id": null,
-        "ranking_event_id": null,
-        "ranking_source_url": null
-      },
-      "station_counts": [
-        1,
-        0,
-        0
-      ],
-      "total": 1
-    },
-    {
-      "athlete_id": "ath-d92eaba24dcaf8aca602",
-      "country": "ITA",
-      "details": [
+          "race_number": 92,
+          "round_label": "Quarterfinals"
+        },
         {
-          "counted": true,
-          "distance_m": 1500,
-          "event_id": "vancouver",
-          "infringement_code": "S2",
-          "race_number": 151,
-          "round_label": "Semifinals"
+          "counted": false,
+          "distance_m": 500,
+          "event_id": "shanghai",
+          "infringement_code": "EQP",
+          "race_number": 138,
+          "round_label": "Quarterfinals"
         }
       ],
       "gender": "men",
-      "name": "SPECHENHAUSER Luca",
+      "name": "NADALINI Thomas",
       "next_restriction": {
         "blocked_individual_distances": 0,
         "distances_m": [],
@@ -1750,9 +2467,10 @@
         "ranking_source_url": null
       },
       "station_counts": [
-        1,
         0,
-        0
+        0,
+        0,
+        1
       ],
       "total": 1
     },
@@ -1781,7 +2499,38 @@
       "station_counts": [
         0,
         1,
+        0,
         0
+      ],
+      "total": 1
+    },
+    {
+      "athlete_id": "ath-ccb448108645fa010aff",
+      "country": "JPN",
+      "details": [
+        {
+          "counted": true,
+          "distance_m": 500,
+          "event_id": "shanghai",
+          "infringement_code": "C3",
+          "race_number": 3,
+          "round_label": "Preliminaries"
+        }
+      ],
+      "gender": "women",
+      "name": "SEKIGUCHI Ayano",
+      "next_restriction": {
+        "blocked_individual_distances": 0,
+        "distances_m": [],
+        "event_id": null,
+        "ranking_event_id": null,
+        "ranking_source_url": null
+      },
+      "station_counts": [
+        0,
+        0,
+        0,
+        1
       ],
       "total": 1
     },
@@ -1810,54 +2559,26 @@
       "station_counts": [
         1,
         0,
-        0
-      ],
-      "total": 1
-    },
-    {
-      "athlete_id": "ath-3c87cc73801139f1ee27",
-      "country": "KAZ",
-      "details": [
-        {
-          "counted": true,
-          "distance_m": 1500,
-          "event_id": "montreal",
-          "infringement_code": "S2",
-          "race_number": 182,
-          "round_label": "Rep. Quarterfinals"
-        }
-      ],
-      "gender": "women",
-      "name": "GALECHINA Anastassiya",
-      "next_restriction": {
-        "blocked_individual_distances": 0,
-        "distances_m": [],
-        "event_id": null,
-        "ranking_event_id": null,
-        "ranking_source_url": null
-      },
-      "station_counts": [
         0,
-        1,
         0
       ],
       "total": 1
     },
     {
-      "athlete_id": "ath-2fb137b7530e2d3409db",
-      "country": "KAZ",
+      "athlete_id": "ath-26292f2efadb197ddb94",
+      "country": "JPN",
       "details": [
         {
           "counted": true,
-          "distance_m": 1500,
-          "event_id": "montreal",
-          "infringement_code": "S6",
-          "race_number": 123,
-          "round_label": "Rep. Quarterfinals"
+          "distance_m": 500,
+          "event_id": "shanghai",
+          "infringement_code": "F3",
+          "race_number": 124,
+          "round_label": "Rep. Semifinals"
         }
       ],
       "gender": "men",
-      "name": "IVCHENKO Gleb",
+      "name": "YOSHINAGA Kazuki",
       "next_restriction": {
         "blocked_individual_distances": 0,
         "distances_m": [],
@@ -1867,8 +2588,39 @@
       },
       "station_counts": [
         0,
-        1,
-        0
+        0,
+        0,
+        1
+      ],
+      "total": 1
+    },
+    {
+      "athlete_id": "ath-d7393090231b3ef25ede",
+      "country": "KAZ",
+      "details": [
+        {
+          "counted": true,
+          "distance_m": 1500,
+          "event_id": "shanghai",
+          "infringement_code": "S3",
+          "race_number": 193,
+          "round_label": "Rep. Semifinals"
+        }
+      ],
+      "gender": "women",
+      "name": "AZHGALIYEVA Alina",
+      "next_restriction": {
+        "blocked_individual_distances": 0,
+        "distances_m": [],
+        "event_id": null,
+        "ranking_event_id": null,
+        "ranking_source_url": null
+      },
+      "station_counts": [
+        0,
+        0,
+        0,
+        1
       ],
       "total": 1
     },
@@ -1897,7 +2649,8 @@
       "station_counts": [
         0,
         0,
-        1
+        1,
+        0
       ],
       "total": 1
     },
@@ -1926,7 +2679,8 @@
       "station_counts": [
         0,
         0,
-        1
+        1,
+        0
       ],
       "total": 1
     },
@@ -1954,6 +2708,7 @@
       },
       "station_counts": [
         1,
+        0,
         0,
         0
       ],
@@ -1984,7 +2739,68 @@
       "station_counts": [
         0,
         1,
+        0,
         0
+      ],
+      "total": 1
+    },
+    {
+      "athlete_id": "ath-312405ae84ff65c4ae3a",
+      "country": "KOR",
+      "details": [
+        {
+          "counted": true,
+          "distance_m": 1000,
+          "event_id": "shanghai",
+          "infringement_code": "S1",
+          "race_number": 71,
+          "round_label": "Heats"
+        }
+      ],
+      "gender": "men",
+      "name": "KIM Taesung",
+      "next_restriction": {
+        "blocked_individual_distances": 0,
+        "distances_m": [],
+        "event_id": null,
+        "ranking_event_id": null,
+        "ranking_source_url": null
+      },
+      "station_counts": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "total": 1
+    },
+    {
+      "athlete_id": "ath-7c9576fc5f305230747a",
+      "country": "KOR",
+      "details": [
+        {
+          "counted": true,
+          "distance_m": 1500,
+          "event_id": "shanghai",
+          "infringement_code": "C1",
+          "race_number": 155,
+          "round_label": "Semifinals"
+        }
+      ],
+      "gender": "men",
+      "name": "SHIN Dong Min",
+      "next_restriction": {
+        "blocked_individual_distances": 0,
+        "distances_m": [],
+        "event_id": null,
+        "ranking_event_id": null,
+        "ranking_source_url": null
+      },
+      "station_counts": [
+        0,
+        0,
+        0,
+        1
       ],
       "total": 1
     },
@@ -2021,6 +2837,7 @@
       "station_counts": [
         1,
         0,
+        0,
         0
       ],
       "total": 1
@@ -2050,6 +2867,7 @@
       "station_counts": [
         0,
         1,
+        0,
         0
       ],
       "total": 1
@@ -2077,6 +2895,37 @@
         "ranking_source_url": null
       },
       "station_counts": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "total": 1
+    },
+    {
+      "athlete_id": "ath-ed4d41133f871dbcd2f6",
+      "country": "NED",
+      "details": [
+        {
+          "counted": true,
+          "distance_m": 1500,
+          "event_id": "shanghai",
+          "infringement_code": "C2",
+          "race_number": 128,
+          "round_label": "Rep. Quarterfinals"
+        }
+      ],
+      "gender": "men",
+      "name": "KINGMA Niels",
+      "next_restriction": {
+        "blocked_individual_distances": 0,
+        "distances_m": [],
+        "event_id": null,
+        "ranking_event_id": null,
+        "ranking_source_url": null
+      },
+      "station_counts": [
+        0,
         0,
         0,
         1
@@ -2108,7 +2957,8 @@
       "station_counts": [
         0,
         0,
-        1
+        1,
+        0
       ],
       "total": 1
     },
@@ -2136,6 +2986,7 @@
       },
       "station_counts": [
         1,
+        0,
         0,
         0
       ],
@@ -2166,35 +3017,7 @@
       "station_counts": [
         0,
         1,
-        0
-      ],
-      "total": 1
-    },
-    {
-      "athlete_id": "ath-6341667ddb63ec55f914",
-      "country": "NED",
-      "details": [
-        {
-          "counted": true,
-          "distance_m": 1500,
-          "event_id": "montreal",
-          "infringement_code": "S2",
-          "race_number": 210,
-          "round_label": "Final"
-        }
-      ],
-      "gender": "women",
-      "name": "van OORSCHOT Diede",
-      "next_restriction": {
-        "blocked_individual_distances": 0,
-        "distances_m": [],
-        "event_id": null,
-        "ranking_event_id": null,
-        "ranking_source_url": null
-      },
-      "station_counts": [
         0,
-        1,
         0
       ],
       "total": 1
@@ -2224,6 +3047,7 @@
       "station_counts": [
         0,
         1,
+        0,
         0
       ],
       "total": 1
@@ -2252,6 +3076,7 @@
       },
       "station_counts": [
         1,
+        0,
         0,
         0
       ],
@@ -2282,6 +3107,7 @@
       "station_counts": [
         1,
         0,
+        0,
         0
       ],
       "total": 1
@@ -2311,25 +3137,26 @@
       "station_counts": [
         1,
         0,
+        0,
         0
       ],
       "total": 1
     },
     {
-      "athlete_id": "ath-c1d7bd7451e837684ae7",
+      "athlete_id": "ath-0e38b751b0d28ae491f5",
       "country": "POL",
       "details": [
         {
           "counted": true,
-          "distance_m": 500,
-          "event_id": "montreal",
-          "infringement_code": "S9",
-          "race_number": 48,
-          "round_label": "Heats"
+          "distance_m": 1000,
+          "event_id": "shanghai",
+          "infringement_code": "C1",
+          "race_number": 181,
+          "round_label": "Rep. Quarterfinals"
         }
       ],
-      "gender": "women",
-      "name": "FALKOWSKA Anna",
+      "gender": "men",
+      "name": "ADAMSKI Pawel",
       "next_restriction": {
         "blocked_individual_distances": 0,
         "distances_m": [],
@@ -2339,8 +3166,39 @@
       },
       "station_counts": [
         0,
-        1,
-        0
+        0,
+        0,
+        1
+      ],
+      "total": 1
+    },
+    {
+      "athlete_id": "ath-7a90548f25275fc9709d",
+      "country": "POL",
+      "details": [
+        {
+          "counted": true,
+          "distance_m": 1000,
+          "event_id": "shanghai",
+          "infringement_code": "S2",
+          "race_number": 63,
+          "round_label": "Heats"
+        }
+      ],
+      "gender": "women",
+      "name": "TOPOLSKA Gabriela",
+      "next_restriction": {
+        "blocked_individual_distances": 0,
+        "distances_m": [],
+        "event_id": null,
+        "ranking_event_id": null,
+        "ranking_source_url": null
+      },
+      "station_counts": [
+        0,
+        0,
+        0,
+        1
       ],
       "total": 1
     },
@@ -2368,6 +3226,7 @@
       },
       "station_counts": [
         1,
+        0,
         0,
         0
       ],
@@ -2398,25 +3257,26 @@
       "station_counts": [
         0,
         0,
-        1
+        1,
+        0
       ],
       "total": 1
     },
     {
-      "athlete_id": "ath-cedc15305e504b579972",
-      "country": "TUR",
+      "athlete_id": "ath-827e905d163c7f93c593",
+      "country": "USA",
       "details": [
         {
           "counted": true,
-          "distance_m": 1500,
-          "event_id": "montreal",
-          "infringement_code": "S1",
-          "race_number": 38,
+          "distance_m": 1000,
+          "event_id": "shanghai",
+          "infringement_code": "C3",
+          "race_number": 73,
           "round_label": "Heats"
         }
       ],
       "gender": "men",
-      "name": "ATAN Metehan",
+      "name": "KIM Brandon",
       "next_restriction": {
         "blocked_individual_distances": 0,
         "distances_m": [],
@@ -2426,8 +3286,9 @@
       },
       "station_counts": [
         0,
-        1,
-        0
+        0,
+        0,
+        1
       ],
       "total": 1
     },
@@ -2456,6 +3317,7 @@
       "station_counts": [
         0,
         1,
+        0,
         0
       ],
       "total": 1
@@ -2485,13 +3347,14 @@
       "station_counts": [
         0,
         0,
-        1
+        1,
+        0
       ],
       "total": 1
     }
   ],
   "schema_version": 1,
   "season": "2026/27",
-  "source_url": "https://isu-d8g8b4b7ece7aphs.a03.azurefd.net/isudamcontainer/uploads/isunewrevamp/document/original/73651893c8c3a2d59466516e551fa6e28233d0811b004b136332e28205025701.pdf",
-  "through_event_id": "seoul"
+  "source_url": "https://isu-d8g8b4b7ece7aphs.a03.azurefd.net/isudamcontainer/uploads/isunewrevamp/document/original/7b9e8bc99102cb15718491e12e912b3c12753e29fc93872c34bd425c3f134cfb.pdf",
+  "through_event_id": "shanghai"
 }

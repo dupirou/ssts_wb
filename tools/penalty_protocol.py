@@ -16,7 +16,7 @@ import competition_data
 
 STATUSES = {'PEN', 'YC', 'RC'}
 MAX_PDF_BYTES = 20_000_000
-ROW = re.compile(r'^\s*(\d+)\s{2,}(.+?)\s{2,}([A-Z]{3}\d?)\s+((?:\d+|-)(?:\s+(?:\d+|-)){7})\s*$')
+ROW = re.compile(r'^\s*(?:(\d+)\s{2,})?([^\d\s].*?)\s{2,}([A-Z]{3}\d?)\s+((?:\d+|-)(?:\s+(?:\d+|-)){7})\s*$')
 INFRINGEMENT = re.compile(
     r'^\s*(\d+)\s+(\d+)\s+(Women|Men|Mixed)\s+'
     r'(?:(\d+)\s*m(\s+Relay)?|(Team\s+Relay))\s{2,}(.+)$',
@@ -42,16 +42,31 @@ def parse_pages(pages, config, source_url, sha256=''):
     completed = set()
     genders = set()
     records = {}
+    previous_table = None
     for page_number, page in totals:
         progress = re.search(r'After\s+(\d+)\s+of\s+7\s+World Tour Events', page, re.I)
         gender = re.search(r'^\s*(Women|Men)\s*$', page, re.M)
         if not progress and not gender and 'This report does not include the following penalties:' in page:
             if not any(ROW.match(line) for line in page.splitlines()):
                 continue  # C98P can put its exclusion note alone on the last page.
-        if not progress or not gender:
+        if not progress:
             raise ValueError('Missing season penalty gender or progress')
-        completed.add(int(progress.group(1)))
-        sex = gender.group(1).lower()
+        event_count = int(progress.group(1))
+        if gender:
+            sex = gender.group(1).lower()
+        elif (
+            previous_table
+            and previous_table[:2] == (page_number - 1, event_count)
+            and re.search(r'\bName\s+ISU\b', page)
+            and re.search(r'\bMember\s+Penalties\b', page)
+            and any(ROW.match(line) for line in page.splitlines())
+        ):
+            # The ISU can omit the gender label on an adjacent C98P continuation page.
+            sex = previous_table[2]
+        else:
+            raise ValueError('Missing season penalty gender or progress')
+        completed.add(event_count)
+        previous_table = page_number, event_count, sex
         genders.add(sex)
         found = 0
         for line in page.splitlines():
@@ -72,7 +87,7 @@ def parse_pages(pages, config, source_url, sha256=''):
                 name=name,
                 country=country,
                 gender=sex,
-                helmet_number=int(helmet),
+                helmet_number=int(helmet) if helmet is not None else None,
                 station_counts=station_counts,
                 total=total,
             )
@@ -162,6 +177,7 @@ def parse_pages(pages, config, source_url, sha256=''):
             f'unparsed_samples={unparsed}'
         )
     counted = {}
+    eligible_helmets = {}
     for row in infringements:
         if row['format'] == 'relay' or row['infringement_code'] in excluded:
             continue
@@ -169,6 +185,21 @@ def parse_pages(pages, config, source_url, sha256=''):
             raise ValueError('Individual sanction lacks helmet identifier')
         key = (row['gender'], row['country'], row['helmet_number'])
         counted[key] = counted.get(key, 0) + 1
+        eligible_helmets.setdefault(row['athlete_id'], set()).add(row['helmet_number'])
+    for row in records.values():
+        if row['helmet_number'] is not None:
+            continue
+        # A blank C98P helmet can be recovered only from the same named athlete
+        # in this Protocol's eligible individual referee decisions.
+        helmets = eligible_helmets.get(row['athlete_id'], set())
+        if len(helmets) != 1 or not row['station_counts'][after - 1]:
+            raise ValueError('Uncorroborated missing helmet in official season penalty row')
+        row['helmet_number'] = next(iter(helmets))
+    station_keys = [
+        (r['gender'], r['country'], r['helmet_number']) for r in records.values() if r['station_counts'][after - 1]
+    ]
+    if len(station_keys) != len(set(station_keys)):
+        raise ValueError('Duplicate official station penalty helmet')
     current = {
         (row['gender'], row['country'], row['helmet_number']): row['station_counts'][after - 1]
         for row in records.values()
