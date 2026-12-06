@@ -187,12 +187,12 @@ def parse_pages(pages, config, source_url, sha256=''):
         counted[key] = counted.get(key, 0) + 1
         eligible_helmets.setdefault(row['athlete_id'], set()).add(row['helmet_number'])
     for row in records.values():
-        if row['helmet_number'] is not None:
-            continue
+        if row['helmet_number'] is not None or not row['station_counts'][after - 1]:
+            continue  # A historical-only row needs no helmet to reconcile this station.
         # A blank C98P helmet can be recovered only from the same named athlete
         # in this Protocol's eligible individual referee decisions.
         helmets = eligible_helmets.get(row['athlete_id'], set())
-        if len(helmets) != 1 or not row['station_counts'][after - 1]:
+        if len(helmets) != 1:
             raise ValueError('Uncorroborated missing helmet in official season penalty row')
         row['helmet_number'] = next(iter(helmets))
     station_keys = [
@@ -418,7 +418,11 @@ def export(out, config, source=None):
                 for p in previous['infringements']
                 if p['country'] == previous_row['country']
                 and p['gender'] == previous_row['gender']
-                and p['helmet_number'] == previous_row['helmet_number']
+                and (
+                    p['helmet_number'] == previous_row['helmet_number']
+                    if previous_row['helmet_number'] is not None
+                    else p['athlete_id'] == previous_row['athlete_id']
+                )
             ]
             entries.append(
                 dict(

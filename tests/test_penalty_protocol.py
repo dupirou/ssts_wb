@@ -113,6 +113,23 @@ class PenaltyProtocolTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'Missing season penalty gender'):
             self.report([women, table, 'unrelated page', extra, infra])
 
+    def test_old_only_penalty_carryover_does_not_require_current_helmet(self):
+        women, men, infra = fixture()
+        men = men.replace(
+            'This report does not include',
+            '    LI Yuheng  CHN  1 - - - - - - 1\nThis report does not include',
+        )
+        # Move the actual current offences to station two, keeping Li at station one only.
+        women = women.replace('After 1 of', 'After 2 of').replace('1 - - - - - - 1', '- 1 - - - - - 1')
+        men = men.replace('After 1 of', 'After 2 of')
+        men = '\n'.join(
+            line.replace('1 - - - - - - 1', '- 1 - - - - - 1') if 'LI Yuheng' not in line else line
+            for line in men.splitlines()
+        )
+        result = self.report([women, men, infra])
+        row = next(r for r in result['official'] if r['name'] == 'LI Yuheng')
+        self.assertEqual((row['helmet_number'], row['station_counts'][:2], row['total']), (None, [1, 0], 1))
+
     def test_inconsistent_published_protocol_does_not_crash_or_replace_snapshot(self):
         import sync_penalties
         from unittest.mock import patch

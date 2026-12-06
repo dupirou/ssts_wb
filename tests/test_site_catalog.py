@@ -185,6 +185,54 @@ class SiteCatalogTests(unittest.TestCase):
             self.assertEqual(value['ranking_as_of'], [])
             self.assertEqual(value['ranking_context']['synced_at'], official['checked_at'])
 
+    def test_complete_station_protocol_beats_stale_wcd_but_partial_next_station_does_not(self):
+        with tempfile.TemporaryDirectory() as temp:
+            out = Path(temp)
+            folder = out / 'data/competitions'
+            folder.mkdir(parents=True)
+            keys = sorted(site_catalog.DISTANCES)
+            protocol = [
+                dict(
+                    gender=g,
+                    distance_m=d,
+                    rank=1,
+                    points=100,
+                    athlete_id=g,
+                    country='CHN',
+                    source_url='https://isu.example/protocol.pdf',
+                    ranking_type='world_tour',
+                    format='individual',
+                )
+                for g, d in keys
+            ]
+            entries = [dict(athlete_id=g, name=g, country='CHN', gender=g) for g in ('men', 'women')]
+            calendar = dict(season='2026/27', stations=[])
+            for name, date, rows in [('beijing', '2026-12-06', protocol), ('gdansk', '2027-02-07', protocol[:1])]:
+                calendar['stations'].append(dict(id=name, city=name, date_end=date))
+                (folder / f'{name}.json').write_text(
+                    json.dumps(dict(entries=dict(items=entries), rounds=dict(items=[]), rankings=dict(items=rows)))
+                )
+            path = out / 'old-wcd.json'
+            path.write_text(
+                json.dumps(
+                    dict(
+                        schema_version=1,
+                        season='2026/27',
+                        checked_at='2026-12-06T22:00:00Z',
+                        source_url='https://isu.example/standings',
+                        tables=[
+                            dict(gender=g, distance_m=d, items=[dict(athlete_id=g, country='CHN', rank=3)])
+                            for g, d in keys
+                        ],
+                    )
+                )
+            )
+            site_catalog.export(out, calendar, standings_path=path)
+            result = json.loads((out / 'data/athletes.json').read_text())
+            self.assertEqual(result['ranking_as_of'], [dict(event_id='beijing', city='beijing')])
+            self.assertTrue(all(len(x['season_rankings']) == 3 for x in result['items']))
+            self.assertTrue(all(r['rank'] == 1 for x in result['items'] for r in x['season_rankings']))
+
     def test_all_generated_deep_pages_use_root_assets_and_include_global_navigation(self):
         for route in (
             'events',
