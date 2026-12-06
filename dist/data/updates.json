@@ -2,6 +2,55 @@
   "schema_version": 1,
   "events": [
     {
+      "id": "f2793a4170513e2e",
+      "station": "beijing",
+      "at": "2026-12-06T07:24:40+00:00",
+      "local_date": "2026-12-06",
+      "round": "final",
+      "group": null,
+      "repechage": false,
+      "gender": "women",
+      "distance_m": 500,
+      "format": "individual",
+      "kind": "groups",
+      "heats": 2,
+      "china": [
+        "张楚桐",
+        "宋佳蕊"
+      ]
+    },
+    {
+      "id": "9d410583b274c3cd",
+      "station": "beijing",
+      "at": "2026-12-06T07:24:40+00:00",
+      "local_date": "2026-12-06",
+      "round": "semifinal",
+      "group": null,
+      "repechage": false,
+      "gender": "women",
+      "distance_m": 500,
+      "format": "individual",
+      "kind": "results",
+      "china": [
+        "张楚桐",
+        "宋佳蕊"
+      ],
+      "china_results": [
+        {
+          "name": "张楚桐",
+          "rank": 5,
+          "status": "final_b",
+          "name_latin": "Chutong ZHANG"
+        },
+        {
+          "name": "宋佳蕊",
+          "rank": 4,
+          "status": "final_b",
+          "name_latin": "Jiarui SONG"
+        }
+      ]
+    },
+    {
       "id": "e1543c368a356e12",
       "station": "beijing",
       "at": "2026-12-06T07:21:21+00:00",
@@ -3197,57 +3246,6 @@
           "status": "out"
         }
       ]
-    },
-    {
-      "id": "44f3a0875d32d61f",
-      "station": "shanghai",
-      "at": "2026-11-28T09:51:16+00:00",
-      "local_date": "2026-11-28",
-      "round": "final",
-      "group": null,
-      "repechage": false,
-      "gender": "women",
-      "distance_m": 3000,
-      "format": "relay",
-      "kind": "results",
-      "china": [
-        "People's Republic of China"
-      ],
-      "china_results": [
-        {
-          "name": "People's Republic of China",
-          "rank": 3,
-          "final_group": "A"
-        }
-      ],
-      "podium": [
-        {
-          "rank": 1,
-          "name": "加拿大队",
-          "country": "CAN",
-          "name_latin": "Canada"
-        },
-        {
-          "rank": 2,
-          "name": "韩国队",
-          "country": "KOR",
-          "name_latin": "Republic of Korea"
-        },
-        {
-          "rank": 3,
-          "name": "中国队",
-          "country": "CHN",
-          "name_latin": "People's Republic of China"
-        }
-      ]
-    },
-    {
-      "id": "a490faf5b87c1acf",
-      "station": "shanghai",
-      "kind": "entries",
-      "at": "2026-11-28T09:31:27+00:00",
-      "count": 222,
-      "changed": true
     }
   ]
 }
