@@ -74,6 +74,7 @@
     "beijing/round/2026-12-06/repechage/men/1000/heats/-/groups": "published",
     "beijing/round/2026-12-06/repechage/women/1500/quarterfinal/-/groups": "published",
     "beijing/round/2026-12-06/repechage/women/500/heats/-/groups": "published",
+    "beijing/round/2026-12-06/repechage/women/500/heats/-/results": "official",
     "beijing/round/2026-12-06/repechage/women/500/quarterfinal/-/groups": "published",
     "beijing/schedule": "published",
     "beijing/time/2026-12-04/qualifying/men/1000/heats/-": "2026-12-04 15:05",
@@ -831,25 +832,6 @@
     "vancouver/time/2026-10-25/repechage/women/500/semifinal/-": "2026-10-26 04:11"
   },
   "events": [
-    {
-      "id": "7f2401dd917f2438",
-      "station": "shanghai",
-      "at": "2026-11-28T04:51:13+00:00",
-      "local_date": "2026-11-28",
-      "round": "semifinal",
-      "group": null,
-      "repechage": false,
-      "gender": "men",
-      "distance_m": 1500,
-      "format": "individual",
-      "kind": "groups",
-      "heats": 3,
-      "china": [
-        "Bohao ZHANG",
-        "Tianyou WANG",
-        "Yuheng LI"
-      ]
-    },
     {
       "id": "64adb40bd2511d02",
       "station": "shanghai",
@@ -3994,6 +3976,21 @@
           "status": "advanced"
         }
       ]
+    },
+    {
+      "id": "66d095d04f9b34e6",
+      "station": "beijing",
+      "at": "2026-12-06T02:31:16+00:00",
+      "local_date": "2026-12-06",
+      "round": "heats",
+      "group": null,
+      "repechage": true,
+      "gender": "women",
+      "distance_m": 500,
+      "format": "individual",
+      "kind": "results",
+      "china": [],
+      "china_results": []
     }
   ]
 }
