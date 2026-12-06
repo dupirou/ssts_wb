@@ -2,6 +2,39 @@
   "schema_version": 1,
   "events": [
     {
+      "id": "3db24a3d5cfc77c2",
+      "station": "beijing",
+      "at": "2026-12-06T03:11:25+00:00",
+      "local_date": "2026-12-06",
+      "round": "quarterfinal",
+      "group": null,
+      "repechage": true,
+      "gender": "men",
+      "distance_m": 1000,
+      "format": "individual",
+      "kind": "groups",
+      "heats": 6,
+      "china": [
+        "张柏浩",
+        "张子夏"
+      ]
+    },
+    {
+      "id": "1a3bd4e97279fcd3",
+      "station": "beijing",
+      "at": "2026-12-06T03:11:25+00:00",
+      "local_date": "2026-12-06",
+      "round": "heats",
+      "group": null,
+      "repechage": true,
+      "gender": "men",
+      "distance_m": 1000,
+      "format": "individual",
+      "kind": "results",
+      "china": [],
+      "china_results": []
+    },
+    {
       "id": "66d095d04f9b34e6",
       "station": "beijing",
       "at": "2026-12-06T02:31:16+00:00",
@@ -1282,7 +1315,7 @@
         {
           "name": "张柏浩",
           "rank": 4,
-          "status": "out",
+          "status": "repechage",
           "name_latin": "Bohao ZHANG"
         },
         {
@@ -1300,7 +1333,7 @@
         {
           "name": "张子夏",
           "rank": 3,
-          "status": "out",
+          "status": "repechage",
           "name_latin": "Zixia ZHANG"
         }
       ]
@@ -3213,45 +3246,6 @@
       "heats": 2,
       "china": [
         "张子夏"
-      ]
-    },
-    {
-      "id": "598f124fbeef4fe7",
-      "station": "shanghai",
-      "at": "2026-11-28T05:21:12+00:00",
-      "local_date": "2026-11-29",
-      "round": "final",
-      "group": null,
-      "repechage": false,
-      "gender": "mixed",
-      "distance_m": 2000,
-      "format": "relay",
-      "kind": "groups",
-      "heats": 2,
-      "china": []
-    },
-    {
-      "id": "64adb40bd2511d02",
-      "station": "shanghai",
-      "at": "2026-11-28T05:11:16+00:00",
-      "local_date": "2026-11-28",
-      "round": "semifinal",
-      "group": null,
-      "repechage": false,
-      "gender": "mixed",
-      "distance_m": 2000,
-      "format": "relay",
-      "kind": "results",
-      "china": [
-        "People's Republic of China"
-      ],
-      "china_results": [
-        {
-          "name": "People's Republic of China",
-          "rank": null,
-          "penalty": "YC",
-          "status": "out"
-        }
       ]
     }
   ]

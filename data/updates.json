@@ -72,6 +72,8 @@
     "beijing/round/2026-12-05/repechage/women/1000/semifinal/-/results": "official",
     "beijing/round/2026-12-06/main/mixed/2000/final/-/groups": "published",
     "beijing/round/2026-12-06/repechage/men/1000/heats/-/groups": "published",
+    "beijing/round/2026-12-06/repechage/men/1000/heats/-/results": "official",
+    "beijing/round/2026-12-06/repechage/men/1000/quarterfinal/-/groups": "published",
     "beijing/round/2026-12-06/repechage/women/1500/quarterfinal/-/groups": "published",
     "beijing/round/2026-12-06/repechage/women/500/heats/-/groups": "published",
     "beijing/round/2026-12-06/repechage/women/500/heats/-/results": "official",
@@ -832,45 +834,6 @@
     "vancouver/time/2026-10-25/repechage/women/500/semifinal/-": "2026-10-26 04:11"
   },
   "events": [
-    {
-      "id": "64adb40bd2511d02",
-      "station": "shanghai",
-      "at": "2026-11-28T05:11:16+00:00",
-      "local_date": "2026-11-28",
-      "round": "semifinal",
-      "group": null,
-      "repechage": false,
-      "gender": "mixed",
-      "distance_m": 2000,
-      "format": "relay",
-      "kind": "results",
-      "china": [
-        "People's Republic of China"
-      ],
-      "china_results": [
-        {
-          "name": "People's Republic of China",
-          "rank": null,
-          "penalty": "YC",
-          "status": "out"
-        }
-      ]
-    },
-    {
-      "id": "598f124fbeef4fe7",
-      "station": "shanghai",
-      "at": "2026-11-28T05:21:12+00:00",
-      "local_date": "2026-11-29",
-      "round": "final",
-      "group": null,
-      "repechage": false,
-      "gender": "mixed",
-      "distance_m": 2000,
-      "format": "relay",
-      "kind": "groups",
-      "heats": 2,
-      "china": []
-    },
     {
       "id": "9dc880abefae0b1b",
       "station": "shanghai",
@@ -2743,7 +2706,7 @@
         {
           "name": "Bohao ZHANG",
           "rank": 4,
-          "status": "out"
+          "status": "repechage"
         },
         {
           "name": "Long SUN",
@@ -2758,7 +2721,7 @@
         {
           "name": "Zixia ZHANG",
           "rank": 3,
-          "status": "out"
+          "status": "repechage"
         }
       ]
     },
@@ -3991,6 +3954,39 @@
       "kind": "results",
       "china": [],
       "china_results": []
+    },
+    {
+      "id": "1a3bd4e97279fcd3",
+      "station": "beijing",
+      "at": "2026-12-06T03:11:25+00:00",
+      "local_date": "2026-12-06",
+      "round": "heats",
+      "group": null,
+      "repechage": true,
+      "gender": "men",
+      "distance_m": 1000,
+      "format": "individual",
+      "kind": "results",
+      "china": [],
+      "china_results": []
+    },
+    {
+      "id": "3db24a3d5cfc77c2",
+      "station": "beijing",
+      "at": "2026-12-06T03:11:25+00:00",
+      "local_date": "2026-12-06",
+      "round": "quarterfinal",
+      "group": null,
+      "repechage": true,
+      "gender": "men",
+      "distance_m": 1000,
+      "format": "individual",
+      "kind": "groups",
+      "heats": 6,
+      "china": [
+        "Bohao ZHANG",
+        "Zixia ZHANG"
+      ]
     }
   ]
 }
