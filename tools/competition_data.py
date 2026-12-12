@@ -157,10 +157,88 @@ def unique_final_heats(items):
     return unique
 
 
+def confirmed_heat(heat):
+    return heat.get('evidence') == 'official_results' and str(heat.get('result_status')).casefold() == 'official'
+
+
+def numbered_heat_slot(heat):
+    # Schedule identity distinguishes the repechage and main programme. The
+    # planned/actual clock time is mutable; do not use it as the race identity.
+    if (
+        not heat.get('id', '').startswith('isu-heat-')
+        or not heat.get('round_key')
+        or heat.get('format') != 'individual'
+        or type(heat.get('heat_number')) is not int
+        or not re.fullmatch(r'Heat\s+' + str(heat['heat_number']), heat.get('heat_label') or '', re.I)
+    ):
+        return None
+    return tuple(heat.get(k) for k in ('round_key', 'gender', 'distance_m', 'round', 'group', 'heat_number'))
+
+
+def heat_lineup(heat):
+    """An exact, order-independent lane draw backed by ISU competitor IDs."""
+    lineup = [
+        (p.get('starting_position'), p.get('official_skater_id'), p.get('country'))
+        for p in heat.get('participants', [])
+    ]
+    if not lineup or any(
+        type(lane) is not int or lane < 1 or not skater or not country for lane, skater, country in lineup
+    ):
+        return None
+    if len({p[0] for p in lineup}) != len(lineup) or len({p[1] for p in lineup}) != len(lineup):
+        return None
+    return tuple(sorted(lineup))
+
+
+def canonical_heats(items):
+    """Attach blank start-list aliases to the single confirmed race for a slot.
+
+    Never collapse two actual race results, moved lanes, or explicit re-skate
+    labels. Only publication aliases are removed from the projection; raw
+    source snapshots remain available for audit and replay.
+    """
+    official = {}
+    for heat in items:
+        if confirmed_heat(heat) and (slot := numbered_heat_slot(heat)):
+            official.setdefault(slot, []).append(heat)
+
+    aliases, replaced = {}, set()
+    for heat in items:
+        if (
+            heat.get('evidence') != 'official_start_list'
+            or str(heat.get('result_status')).casefold() != 'start list'
+            or any(
+                p.get(k) is not None
+                for p in heat.get('participants', [])
+                for k in ('rank', 'result', 'qualification', 'penalty', 'last_four_seconds')
+            )
+        ):
+            continue
+        candidates = official.get(numbered_heat_slot(heat), [])
+        lineup = heat_lineup(heat)
+        if len(candidates) != 1 or lineup is None:
+            continue
+        result = candidates[0]
+        if heat.get('source_url') == result.get('source_url') or lineup != heat_lineup(result):
+            continue
+        aliases.setdefault(result['id'], []).append(heat['id'])
+        replaced.add(heat['id'])
+
+    return unique_final_heats(
+        [
+            dict(heat, alias_ids=sorted(set(heat.get('alias_ids', [])) | set(aliases[heat['id']])))
+            if heat.get('id') in aliases
+            else heat
+            for heat in items
+            if heat.get('id') not in replaced
+        ]
+    )
+
+
 def display_snapshot(event_id):
     """The stored snapshot with every athlete under their display name, for publishing."""
     snapshot = load_snapshot(event_id)
-    snapshot['rounds']['items'] = unique_final_heats(snapshot['rounds']['items'])
+    snapshot['rounds']['items'] = canonical_heats(snapshot['rounds']['items'])
     names = display_names(snapshot, distance_entrants(event_id))
     people = [p for h in snapshot['rounds']['items'] for p in h['participants']]
     # Classification rows repeat the athlete under yet another spelling ('KERUI SONG'); rename them too.
@@ -245,11 +323,12 @@ def china_evidence(snapshot):
     return records, set(grouped)
 
 
-def export(out, venues, distances=lambda event_id: {}, season=None):
+def export(out, venues, distances=lambda event_id: {}, season=None, *, archived_events=()):
     """`distances(event_id)` maps athlete_id to the individual distances entered there."""
     directory = out / 'data/competitions'
     directory.mkdir(parents=True, exist_ok=True)
     events = []
+    archived_events = set(archived_events)
     for event in venues:
         event_id, city, city_en = event[:3]
         snapshot = display_snapshot(event_id)
@@ -257,9 +336,10 @@ def export(out, venues, distances=lambda event_id: {}, season=None):
         for person in snapshot['entries']['items']:
             if person['athlete_id'] in entered:
                 person['distances'] = entered[person['athlete_id']]
-        events.append(
-            dict(id=event_id, city=city, city_en=city_en, **{kind: snapshot[kind]['status'] for kind in KINDS})
-        )
+        event = dict(id=event_id, city=city, city_en=city_en, **{kind: snapshot[kind]['status'] for kind in KINDS})
+        if event_id in archived_events:
+            event['archived'] = True
+        events.append(event)
         (directory / f'{event_id}.json').write_text(
             json.dumps(snapshot, ensure_ascii=False, indent=2) + '\n', encoding='utf-8'
         )

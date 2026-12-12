@@ -108,8 +108,13 @@ async function acceptHeartbeat(request, env) {
   }
 }
 
-async function freshness(env, dataset) {
+async function freshness(env, dataset, archived = false) {
   const original = dataset.checked_at || null;
+  if (archived) return {
+    archived: true, checked_at: original, data_checked_at: original,
+    freshness_source: 'snapshot', freshness_degraded: false,
+    stale: dataset.update_status === 'error',
+  };
   let checked_at = original;
   let source = 'snapshot';
   let degraded = false;
@@ -156,7 +161,10 @@ async function dispatchSync(env, now) {
     method: 'POST',
     headers: {Authorization: 'Bearer ' + env.GITHUB_DISPATCH_TOKEN, Accept: 'application/vnd.github+json',
       'X-GitHub-Api-Version': '2022-11-28', 'User-Agent': 'stsswb-cron', 'Content-Type': 'application/json'},
-    body: JSON.stringify({ref: 'main', inputs: {sync_decision: decision}}),
+    body: JSON.stringify({ref: 'main', inputs: {
+      sync_decision: decision,
+      ...(decision === 'session' && Math.floor(now / TICK_MS) % 6 !== 0 ? {slow_sources: 'skip'} : {}),
+    }}),
   });
   if (response.status !== 204) {
     const code = [401, 403].includes(response.status) ? 'github_permission_denied' : 'github_dispatch_failed';
@@ -200,7 +208,7 @@ async function handleRequest(request, env, preparedRounds) {
     if (!filters.has(key) || !value || url.searchParams.getAll(key).length !== 1 || value.length > 160) {
       return json({error: 'invalid_filter', field: key}, 400, head);
     }
-    if ((key === 'country' && !/^[A-Z]{3}$/.test(value)) ||
+    if ((key === 'country' && !/^(?:[A-Z]{3}|AIN[0-9]+)$/.test(value)) ||
         (key === 'gender' && !['men','women','mixed'].includes(value)) ||
         (key === 'ranking_type' && !['event','world','world_tour'].includes(value)) ||
         (key === 'distance_m' && !['500','1000','1500','2000','3000','5000'].includes(value))) {
@@ -221,7 +229,8 @@ async function handleRequest(request, env, preparedRounds) {
       if (url.search) return json({error: 'filters_require_resource'}, 400, head);
       return json(index, 200, head);
     }
-    if (!index.events.some(e => e.id === eventId)) return json({error: 'event_not_found'}, 404, head);
+    const event = index.events.find(e => e.id === eventId);
+    if (!event) return json({error: 'event_not_found'}, 404, head);
     if (!resource) {
       if (url.search) return json({error: 'filters_require_resource'}, 400, head);
       return json({schema_version: 1, event_id: eventId,
@@ -253,7 +262,7 @@ async function handleRequest(request, env, preparedRounds) {
       meta.status = dataset.items.some(i => i.evidence === 'official_results') ? 'available' : 'not_published';
     }
     return json({schema_version: 1, event_id: eventId, resource, ...meta,
-      ...await freshness(env, dataset), total: items.length, items}, 200, head);
+      ...await freshness(env, dataset, event.archived === true), total: items.length, items}, 200, head);
   } catch (error) {
     console.error(JSON.stringify({event: 'api_error', message: String(error?.message || error), stack: error?.stack}));
     if (error instanceof SyntaxError) return json({error: 'data_unavailable'}, 503, head);

@@ -1,7 +1,12 @@
 import { execFileSync } from 'node:child_process';
-import { mkdir, rename, writeFile } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
+import { mkdir, readdir, readFile, rename, writeFile } from 'node:fs/promises';
 import { forecastRound, loadForecastData } from '../src/private-analysis.mjs';
-import { archivedRound } from '../src/forecast-archive.mjs';
+import {
+  appendForecastRevision, archiveRevisions, forecastHeatTime, forecastLineup, hasFullForecast,
+  isForecastResult as official, isForecastStartList as startList, lineupFingerprint,
+  matchForecastLineup, sameForecastObservation,
+} from '../src/forecast-archive.mjs';
 import { publicPrediction } from '../src/forecast-page.mjs';
 
 import { readOptional, readAsset, requiredAsset } from './forecast-data.mjs';
@@ -12,9 +17,6 @@ const contexts = new Map();
 
 const roundsPath = station => '/data/competitions/' + station.id + '/rounds.json';
 const schedulePath = station => '/data/' + station.id + '.json';
-const official = heat => heat.evidence === 'official_results' && heat.result_status?.toLowerCase() === 'official';
-const startList = heat => heat.evidence === 'official_start_list';
-const ids = heat => heat.participants.map(p => p.athlete_id).sort().join(',');
 
 function git(args) {
   return execFileSync('git', args, { cwd: new URL('../', import.meta.url), encoding: 'utf8', maxBuffer: 8 * 1024 * 1024 });
@@ -30,23 +32,13 @@ function history(path) {
     });
 }
 
-// ISU can use UTC syntax for venue wall time. Use the schedule's explicit offset when it
-// yields the closer match, and compare raw heat times within the same round only afterwards.
-function heatTime(heat, entry) {
-  const scheduled = Date.parse(entry?.utc_start);
-  const source = Date.parse(heat.source_start);
-  if (!Number.isFinite(source)) return scheduled;
-  if (!Number.isFinite(scheduled)) return source;
-  const local = Date.parse(entry.local_start?.slice(0, 19) + 'Z');
-  const adjusted = source - (local - scheduled);
-  return Math.abs(adjusted - scheduled) < Math.abs(source - scheduled) ? adjusted : source;
-}
-
 function asStartList(heat) {
   // Whitelist the input from the lineup. Even the results table's row order can leak rank.
   const participants = heat.participants.map(({
-    athlete_id, official_skater_id, name, name_latin, country, starting_position,
-  }) => ({ athlete_id, official_skater_id, name, name_latin, country, starting_position }))
+    athlete_id, official_skater_id, name, name_latin, country, starting_position, result,
+  }) => ({ athlete_id, official_skater_id, name, name_latin, country, starting_position,
+    ...(result === 'DNS' ? { result } : {}),
+  }))
     .sort((a, b) => (a.starting_position ?? Infinity) - (b.starting_position ?? Infinity) ||
       a.athlete_id.localeCompare(b.athlete_id));
   return { ...heat, evidence: 'official_start_list', result_status: null, participants };
@@ -54,6 +46,12 @@ function asStartList(heat) {
 
 const calendar = await readAsset('/data/calendar.json');
 const state = await readAsset('/data/prediction_state.json');
+const hash = body => createHash('sha256').update(body).digest('hex');
+const files = (await readdir(new URL('../src/prediction/', import.meta.url)))
+  .filter(file => file.endsWith('.mjs')).sort().map(file => 'prediction/' + file);
+const engineSource = hash(Buffer.concat(await Promise.all(['private-analysis.mjs', 'sprint-model.mjs', ...files]
+  .map(file => readFile(new URL('../src/' + file, import.meta.url))))));
+const baseState = hash(JSON.stringify(state ?? null));
 const dates = new Map();
 const changed = new Set();
 let savedCount = 0;
@@ -80,15 +78,13 @@ for (const station of calendar.stations) {
     const saved = dates.get(day);
     const entry = times.get(round);
     const complete = heats.every(official);
-    const existing = archivedRound(saved[round]);
-    if (complete && existing?.mode === 'pre_race') continue;
+    const existing = archiveRevisions(saved[round]);
+    // Preserve all previous forecasts and their original provenance. Post-race
+    // reconstruction fills a missing round; it must not mask a changed old draw.
+    if (complete && existing.length) continue;
     const lineup = heats.every(startList);
-    const cutoff = Math.min(...heats.map(heat => heatTime(heat, entry)));
+    const cutoff = Math.min(...heats.map(heat => forecastHeatTime(heat, entry)).filter(Number.isFinite));
     if (!Number.isFinite(cutoff)) continue;
-    if (complete && existing && heats.every(heat =>
-      existing.groups.some(group => group.id === heat.id &&
-        heat.participants.every(p => p.result === 'DNS' || group.people.some(q => p.athlete_id === q.id)),
-      ))) continue;
     if (!complete && (!lineup || now >= cutoff)) continue;
     if (!state?.through_timestamp_utc || Date.parse(state.through_timestamp_utc) >= cutoff) continue;
 
@@ -101,10 +97,14 @@ for (const station of calendar.stations) {
         if (!readSnapshots.has(candidate)) readSnapshots.set(candidate, candidate.read());
         const stored = readSnapshots.get(candidate);
         const pending = stored.items.filter(heat => heat.round_key === round && startList(heat));
-        if (pending.length === heats.length && heats.every(heat =>
-          pending.some(p => p.id === heat.id && ids(p) === ids(heat)),
-        )) {
-          previous = pending;
+        if (pending.length !== heats.length) continue;
+        const matched = heats.map(heat => {
+          const fingerprint = lineupFingerprint(forecastLineup(heat).roster);
+          return fingerprint && pending.find(p => (p.id === heat.id || heat.alias_ids?.includes(p.id)) &&
+            lineupFingerprint(forecastLineup(p).roster) === fingerprint);
+        });
+        if (matched.every(Boolean) && new Set(matched).size === heats.length) {
+          previous = matched.map((heat, index) => ({ ...heat, id: heats[index].id }));
           break;
         }
       }
@@ -113,7 +113,7 @@ for (const station of calendar.stations) {
       const before = [];
       for (const heat of snapshot.items) {
         if (heat.round_key === round || heat.format !== 'individual') continue;
-        const time = heatTime(heat, times.get(heat.round_key));
+        const time = forecastHeatTime(heat, times.get(heat.round_key));
         if (official(heat) && time < cutoff) {
           before.push({ ...heat, source_start: new Date(time).toISOString() });
         } else if (round.endsWith('/final/B') && heat.round_key === round.slice(0, -1) + 'A') {
@@ -131,16 +131,34 @@ for (const station of calendar.stations) {
     const context = contexts.get(day);
     const sets = context.stations.map((s, i) => s.id === station.id ? input : context.sets[i]);
     const [{ gender, distance_m }] = heats;
-    const groups = publicPrediction(await forecastRound({ ...context, sets }, gender, distance_m, round), complete);
-    if (groups.length !== heats.length || groups.some(group => !group.people.some(p => p.first != null))) {
+    const activeHeats = new Map(input.items.filter(heat => heat.round_key === round)
+      .map(heat => [heat.id, forecastLineup(heat)]));
+    const groups = publicPrediction(await forecastRound({ ...context, sets }, gender, distance_m, round), complete)
+      .map(group => {
+        const field = activeHeats.get(group.id);
+        // Use the actual modeled field, not a subset inferred from completed results.
+        const lineupFingerprintValue = lineupFingerprint(field && Object.hasOwn(field, 'active') ? field.active : field?.roster);
+        const recorded = { ...group, lineupFingerprint: lineupFingerprintValue };
+        return lineupFingerprintValue && matchForecastLineup(recorded, field) && hasFullForecast(recorded) ? recorded : null;
+      });
+    if (groups.length !== heats.length || groups.some(group => !group) ||
+        new Set(groups.map(group => group.id)).size !== heats.length) {
       throw new Error('Incomplete forecast for ' + station.id + ' ' + round);
     }
-    const mode = complete ? 'replay' : 'pre_race';
     const generatedAt = Date.now();
     if (!complete && generatedAt >= cutoff) continue;
-    if (existing?.mode === mode && existing.lineupSource === lineupSource &&
-        JSON.stringify(existing.groups) === JSON.stringify(groups)) continue;
-    saved[round] = { mode, generatedAt: new Date(generatedAt).toISOString(), lineupSource, groups };
+    const revision = {
+      mode: complete ? 'replay' : 'pre_race',
+      generatedAt: new Date(generatedAt).toISOString(),
+      cutoffAt: new Date(cutoff).toISOString(),
+      qualificationCode: entry?.qualification?.code ?? null,
+      lineupSource,
+      engineSource,
+      baseState,
+      groups,
+    };
+    if (sameForecastObservation(existing.at(-1), revision)) continue;
+    saved[round] = appendForecastRevision(saved[round], revision);
     changed.add(day);
     if (complete) replayCount++;
     else savedCount++;

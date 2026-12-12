@@ -1,21 +1,29 @@
 // Usage: node tools/score-forecast-archive.mjs [station-id]
 import { readFile } from 'node:fs/promises';
-import { archivedRound } from '../src/forecast-archive.mjs';
+import { archiveForHeat, buildForecastLineups, isForecastResult } from '../src/forecast-archive.mjs';
+import { readAsset } from './forecast-data.mjs';
 
 const load = async path => JSON.parse(await readFile(new URL('../' + path, import.meta.url), 'utf8'));
-const { stations } = await load('dist/data/calendar.json');
+const { stations } = await readAsset('/data/calendar.json');
 const selected = stations.filter(s => !process.argv[2] || s.id === process.argv[2]);
 if (!selected.length) throw new Error('Unknown station: ' + process.argv[2]);
 const dates = new Map();
 const rows = [];
+const probability = p => Number.isFinite(p) && p >= 0 && p <= 1;
+const qualifies = new Set(['Q', 'q', 'QA', 'qA', 'ADV', 'ADVA']);
+
 for (const station of selected) {
-  const scores = new Map(['pre_race', 'replay', 'unknown', 'missing'].map(mode => [
-    mode, { station: station.id, mode, heats: 0, advancement: [0, 0], medals: [0, 0], unscored: 0 },
+  const scores = new Map([
+    'pre_race', 'legacy_pre_race', 'replay', 'legacy_replay', 'lineup_changed', 'rule_changed', 'timing_unverified', 'missing',
+  ].map(mode => [
+    mode, { station: station.id, mode, heats: 0, advancement: [0, 0], medals: [0, 0], unscored: 0,
+      decisions: 0, brierSum: 0 },
   ]));
-  const { items } = await load('dist/data/competitions/' + station.id + '/rounds.json');
+  const { items } = await readAsset('/data/competitions/' + station.id + '/rounds.json');
+  const schedule = await readAsset('/data/' + station.id + '.json');
+  const lineups = buildForecastLineups(items, schedule?.entries);
   for (const heat of items) {
-    if (heat.format !== 'individual' || heat.evidence !== 'official_results' ||
-        heat.result_status?.toLowerCase() !== 'official' || !heat.round_key) continue;
+    if (heat.format !== 'individual' || !isForecastResult(heat) || !heat.round_key) continue;
     if (heat.round === 'final' && heat.group !== 'A') continue;
     const day = heat.round_key.slice(0, 10);
     if (!dates.has(day)) {
@@ -26,21 +34,33 @@ for (const station of selected) {
         dates.set(day, {});
       }
     }
-    const entry = archivedRound(dates.get(day)[heat.round_key]);
-    const group = entry?.groups.find(g => g.id === heat.id);
-    const row = scores.get(group ? entry.mode : 'missing');
+    const round = lineups[heat.round_key];
+    const lineup = round.heats.find(group => group.id === heat.id);
+    const saved = archiveForHeat(dates.get(day)[heat.round_key], lineup, round.cutoff, round.qualificationCode);
+    const mode = saved.group && !saved.lineupVerified ? 'legacy_' + saved.mode : saved.mode;
+    const row = scores.get(mode);
     row.heats++;
+    const starters = heat.participants.filter(p => p.result !== 'DNS');
+    const actualIds = new Set(starters.map(p => p.athlete_id));
     const final = heat.round === 'final';
-    const actual = new Set(heat.participants.filter(p => final
-      ? !p.penalty && p.rank >= 1 && p.rank <= 3 && !['DNS', 'DNF'].includes(p.result)
-      : ['Q', 'q', 'QA', 'qA', 'ADV', 'ADVA'].includes(p.qualification)
+    const actual = new Set(starters.filter(p => final
+      ? !p.penalty && p.rank >= 1 && p.rank <= 3 && p.result !== 'DNF'
+      : qualifies.has(p.qualification)
     ).map(p => p.athlete_id));
-    const candidates = (group?.people ?? []).map(p => ({
+    const candidates = (saved.group?.people ?? []).filter(p => actualIds.has(p.id)).map(p => ({
       id: p.id, probability: final
-        ? (p.medals?.length === 3 && p.medals.every(Number.isFinite) ? p.medals.reduce((a, b) => a + b) : null)
+        ? (p.medals?.length === 3 && p.medals.every(probability) ? p.medals.reduce((a, b) => a + b) : null)
         : p.totalAdvance,
     })).filter(p => Number.isFinite(p.probability)).sort((a, b) => b.probability - a.probability);
-    if (!actual.size || candidates.length < actual.size) {
+    if (!candidates.length || candidates.length !== actualIds.size) {
+      row.unscored++;
+      continue;
+    }
+    if (!final && candidates.every(p => probability(p.probability))) {
+      row.decisions += candidates.length;
+      row.brierSum += candidates.reduce((sum, p) => sum + (p.probability - Number(actual.has(p.id))) ** 2, 0);
+    }
+    if (!actual.size) {
       row.unscored++;
       continue;
     }
@@ -56,4 +76,5 @@ for (const station of selected) {
   rows.push(...scores.values());
 }
 const ratio = ([hits, total]) => total ? hits.toFixed(2) + '/' + total + ' (' + (100 * hits / total).toFixed(1) + '%)' : '—';
-console.table(rows.map(row => ({ ...row, advancement: ratio(row.advancement), medals: ratio(row.medals) })));
+console.table(rows.map(({ brierSum, ...row }) => ({ ...row, advancement: ratio(row.advancement),
+  medals: ratio(row.medals), brier: row.decisions ? (brierSum / row.decisions).toFixed(5) : '—' })));

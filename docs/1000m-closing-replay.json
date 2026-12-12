@@ -1,0 +1,427 @@
+{
+  "caveat": "Raw splits were retrieved after the event. Only instrumented on official results present in the pinned pre-race snapshot, and after verifying heat, lane, time, and ISU skater ID. Historical split availability itself not verified.",
+  "stages": "Main 1000 m quarterfinal / semifinal; Q/q/ADV in quarterfinal, official A-final membership in semifinal.",
+  "stations": {
+    "shanghai": {
+      "predictions": 60,
+      "heats": 12,
+      "slots": 31,
+      "total": {
+        "brier": 0.18919813854166667,
+        "topK": 23
+      },
+      "last3": {
+        "brier": 0.18985149062499998,
+        "topK": 22
+      },
+      "blend": {
+        "brier": 0.18987683020833332,
+        "topK": 22
+      }
+    },
+    "beijing": {
+      "predictions": 60,
+      "heats": 12,
+      "slots": 30,
+      "total": {
+        "brier": 0.21368293854166664,
+        "topK": 22
+      },
+      "last3": {
+        "brier": 0.21185754166666668,
+        "topK": 23
+      },
+      "blend": {
+        "brier": 0.21288027187500003,
+        "topK": 23
+      }
+    }
+  },
+  "rounds": [
+    {
+      "station": "shanghai",
+      "round": "2026-11-28/main/women/1000/quarterfinal/-",
+      "commit": "92784349b08ce4c905c356b802cee4392ed5c457",
+      "observed": "2026-11-28T06:13:01Z",
+      "cutoff": "2026-11-28T06:18:00.000Z",
+      "firstHeatStart": "2026-11-28T06:27:24.000Z",
+      "priorSplits": {
+        "withSplit": 108,
+        "validPriorTimes": 108,
+        "excludedByClock": 0
+      },
+      "originalArchive": "none; candidate replay",
+      "predictions": 19,
+      "heats": 4,
+      "slots": 10,
+      "total": {
+        "squareLoss": 3.602834125,
+        "hits": 8
+      },
+      "last3": {
+        "squareLoss": 3.6180903749999995,
+        "hits": 7
+      },
+      "blend": {
+        "squareLoss": 3.616493,
+        "hits": 7
+      }
+    },
+    {
+      "station": "shanghai",
+      "round": "2026-11-28/main/women/1000/semifinal/-",
+      "commit": "ed0f7eeccd5ea690f3e97a1d969e89636903c3b6",
+      "observed": "2026-11-28T06:53:52Z",
+      "cutoff": "2026-11-28T06:59:00.000Z",
+      "firstHeatStart": "2026-11-28T07:10:22.000Z",
+      "priorSplits": {
+        "withSplit": 124,
+        "validPriorTimes": 124,
+        "excludedByClock": 0
+      },
+      "originalArchive": "none; candidate replay",
+      "predictions": 10,
+      "heats": 2,
+      "slots": 6,
+      "total": {
+        "squareLoss": 1.6551668750000001,
+        "hits": 5
+      },
+      "last3": {
+        "squareLoss": 1.7146398749999998,
+        "hits": 5
+      },
+      "blend": {
+        "squareLoss": 1.6937281249999998,
+        "hits": 5
+      }
+    },
+    {
+      "station": "shanghai",
+      "round": "2026-11-29/main/men/1000/quarterfinal/-",
+      "commit": "2a355f3f481e57df84f49db1c239c5413e7702f5",
+      "observed": "2026-11-29T06:52:36Z",
+      "cutoff": "2026-11-29T06:54:28.000Z",
+      "firstHeatStart": "2026-11-29T06:54:28.000Z",
+      "priorSplits": {
+        "withSplit": 156,
+        "validPriorTimes": 156,
+        "excludedByClock": 0
+      },
+      "originalArchive": "none; candidate replay",
+      "predictions": 21,
+      "heats": 4,
+      "slots": 10,
+      "total": {
+        "squareLoss": 4.6264795625,
+        "hits": 6
+      },
+      "last3": {
+        "squareLoss": 4.6049266875,
+        "hits": 6
+      },
+      "blend": {
+        "squareLoss": 4.618675437499999,
+        "hits": 6
+      }
+    },
+    {
+      "station": "shanghai",
+      "round": "2026-11-29/main/men/1000/semifinal/-",
+      "commit": "f8580a0e3d424d73d4b20ba0d6a41efe011e6880",
+      "observed": "2026-11-29T07:32:32Z",
+      "cutoff": "2026-11-29T07:36:00.000Z",
+      "firstHeatStart": "2026-11-29T07:36:10.000Z",
+      "priorSplits": {
+        "withSplit": 177,
+        "validPriorTimes": 177,
+        "excludedByClock": 0
+      },
+      "originalArchive": "none; candidate replay",
+      "predictions": 10,
+      "heats": 2,
+      "slots": 5,
+      "total": {
+        "squareLoss": 1.46740775,
+        "hits": 4
+      },
+      "last3": {
+        "squareLoss": 1.4534325,
+        "hits": 4
+      },
+      "blend": {
+        "squareLoss": 1.46371325,
+        "hits": 4
+      }
+    },
+    {
+      "station": "beijing",
+      "round": "2026-12-05/main/women/1000/quarterfinal/-",
+      "commit": "5e585dd48fae15e559f247ed37889d13b24739bb",
+      "observed": "2026-12-05T04:22:45Z",
+      "cutoff": "2026-12-05T06:18:00.000Z",
+      "firstHeatStart": "2026-12-05T06:19:49.000Z",
+      "priorSplits": {
+        "withSplit": 113,
+        "validPriorTimes": 113,
+        "excludedByClock": 0
+      },
+      "originalArchive": "reproduced",
+      "predictions": 20,
+      "heats": 4,
+      "slots": 10,
+      "total": {
+        "squareLoss": 3.9996543749999995,
+        "hits": 8
+      },
+      "last3": {
+        "squareLoss": 3.8987955,
+        "hits": 8
+      },
+      "blend": {
+        "squareLoss": 3.952752125,
+        "hits": 8
+      }
+    },
+    {
+      "station": "beijing",
+      "round": "2026-12-05/main/women/1000/semifinal/-",
+      "commit": "285c57aa0035ab07e8ea2795a7a369bdcb1d4629",
+      "observed": "2026-12-05T06:42:43Z",
+      "cutoff": "2026-12-05T06:59:00.000Z",
+      "firstHeatStart": "2026-12-05T07:00:46.000Z",
+      "priorSplits": {
+        "withSplit": 133,
+        "validPriorTimes": 133,
+        "excludedByClock": 0
+      },
+      "originalArchive": "reproduced",
+      "predictions": 10,
+      "heats": 2,
+      "slots": 5,
+      "total": {
+        "squareLoss": 2.567103,
+        "hits": 3
+      },
+      "last3": {
+        "squareLoss": 2.51504125,
+        "hits": 4
+      },
+      "blend": {
+        "squareLoss": 2.5411487500000005,
+        "hits": 4
+      }
+    },
+    {
+      "station": "beijing",
+      "round": "2026-12-06/main/men/1000/quarterfinal/-",
+      "commit": "a60898549a1769ed46200a512bf4e5064192cdd6",
+      "observed": "2026-12-06T05:12:19Z",
+      "cutoff": "2026-12-06T06:56:00.000Z",
+      "firstHeatStart": "2026-12-06T06:57:50.000Z",
+      "priorSplits": {
+        "withSplit": 156,
+        "validPriorTimes": 156,
+        "excludedByClock": 0
+      },
+      "originalArchive": "reproduced",
+      "predictions": 20,
+      "heats": 4,
+      "slots": 10,
+      "total": {
+        "squareLoss": 4.8362101875,
+        "hits": 7
+      },
+      "last3": {
+        "squareLoss": 4.877819,
+        "hits": 7
+      },
+      "blend": {
+        "squareLoss": 4.8600091875,
+        "hits": 7
+      }
+    },
+    {
+      "station": "beijing",
+      "round": "2026-12-06/main/men/1000/semifinal/-",
+      "commit": "2d2b664ecdf4c6b099455cc4d65f98c5bade0cc0",
+      "observed": "2026-12-06T07:22:42Z",
+      "cutoff": "2026-12-06T07:36:00.000Z",
+      "firstHeatStart": "2026-12-06T07:36:29.000Z",
+      "priorSplits": {
+        "withSplit": 175,
+        "validPriorTimes": 175,
+        "excludedByClock": 0
+      },
+      "originalArchive": "reproduced",
+      "predictions": 10,
+      "heats": 2,
+      "slots": 5,
+      "total": {
+        "squareLoss": 1.4180087499999998,
+        "hits": 4
+      },
+      "last3": {
+        "squareLoss": 1.41979675,
+        "hits": 4
+      },
+      "blend": {
+        "squareLoss": 1.41890625,
+        "hits": 4
+      }
+    }
+  ],
+  "excluded": [],
+  "combined": {
+    "predictions": 120,
+    "heats": 24,
+    "slots": 61,
+    "total": {
+      "brier": 0.20144053854166666,
+      "topK": 45
+    },
+    "last3": {
+      "brier": 0.2008545161458333,
+      "topK": 45
+    },
+    "blend": {
+      "brier": 0.20137855104166666,
+      "topK": 45
+    }
+  },
+  "complete": true,
+  "rawSources": [
+    {
+      "sha256": "78a03cadccbb315a8845ad516c97da1119ae09650de7df513cc4b901a57ab4e4",
+      "station": "beijing",
+      "event": "16443",
+      "round": "23789"
+    },
+    {
+      "sha256": "b800618e0e17bfdbe9c3a48e6570bac92e49b0444e2c1eb932d125afca20be1d",
+      "station": "beijing",
+      "event": "16443",
+      "round": "23790"
+    },
+    {
+      "sha256": "b7d86ed9ef01872f05c38dd6cafe355e2b7a06fb74100ebeb3a01864dcb3b87f",
+      "station": "beijing",
+      "event": "16443",
+      "round": "23791"
+    },
+    {
+      "sha256": "911f9c9006f2a0f329c97e2a4bfd7453ed607e120d4682c933b164219ece7ab1",
+      "station": "beijing",
+      "event": "16443",
+      "round": "23792"
+    },
+    {
+      "sha256": "f7399e4de4dbd3f529bcf6c2417b6265e23771e245d05d47753fde34323a29a8",
+      "station": "beijing",
+      "event": "16443",
+      "round": "23793"
+    },
+    {
+      "sha256": "02d0dcf21610c8ce762f41dac3fbc4caee5288594afe8f1663cf80baadfc6c69",
+      "station": "beijing",
+      "event": "16445",
+      "round": "23776"
+    },
+    {
+      "sha256": "1a9a1935dedf84fb82aae759d8b78c35708b0b78def5d72b88d38d8341c2d738",
+      "station": "beijing",
+      "event": "16445",
+      "round": "23777"
+    },
+    {
+      "sha256": "52ad7d694f16bf9995bfc46966bb1e59ec166b965ef86722d01936cc57fed30b",
+      "station": "beijing",
+      "event": "16445",
+      "round": "23778"
+    },
+    {
+      "sha256": "883822c290b0fc0c553d34c1697e43bf4e1605f7a6598f10b6a9c529e1b46523",
+      "station": "beijing",
+      "event": "16445",
+      "round": "23779"
+    },
+    {
+      "sha256": "bf5b19c691baacdad2d743aa717f0a4dc9ee1b6952f1370ebfab9128bf4261ff",
+      "station": "beijing",
+      "event": "16445",
+      "round": "23780"
+    },
+    {
+      "sha256": "4aa8411636b1437b42b9a18862e7eba813624392e65124dcd9b5df69f3e0cfbf",
+      "station": "beijing",
+      "event": "16445",
+      "round": "23781"
+    },
+    {
+      "sha256": "fb5654b8800e34ac20f4f739f16bdf82fdd1520b4fb6aab55bf8bedfbaf29c45",
+      "station": "shanghai",
+      "event": "16430",
+      "round": "23620"
+    },
+    {
+      "sha256": "8dbbcb35c44d43194008b8c1df50c02b38af5864598396d1598c00b9d5777615",
+      "station": "shanghai",
+      "event": "16430",
+      "round": "23621"
+    },
+    {
+      "sha256": "7cea546d4e9f3fac733c65fe4e49ed1f912109389c3b3a5826433a6fb4460f3d",
+      "station": "shanghai",
+      "event": "16430",
+      "round": "23622"
+    },
+    {
+      "sha256": "5ec9cac83125f6e1bbaafab084b7f99588d5fbdf3df7a58f92c95b1c37ae52b2",
+      "station": "shanghai",
+      "event": "16430",
+      "round": "23623"
+    },
+    {
+      "sha256": "fac260028bd448af5e0c3ff844d49f3f85f8004cab20b951ebb2b4cfae02e221",
+      "station": "shanghai",
+      "event": "16430",
+      "round": "23624"
+    },
+    {
+      "sha256": "bd398081b4004d305c211bcbfb0e42c6a1200b1517b7642f9d8c4c2c69e23f63",
+      "station": "shanghai",
+      "event": "16430",
+      "round": "23625"
+    },
+    {
+      "sha256": "3fea90bd982ab68d0cebaa131359abaabdce0e300e25ad5a66a482098f6ce0e0",
+      "station": "shanghai",
+      "event": "16433",
+      "round": "23639"
+    },
+    {
+      "sha256": "f5997a62ed5ba040a3fde90972a5f785e72591a6f7f7c4de10a5862ae98222c6",
+      "station": "shanghai",
+      "event": "16433",
+      "round": "23640"
+    },
+    {
+      "sha256": "30efe9dc268297d0d5df750c904e26eb94e0ecd8d3db4ed90d704e61bad788e5",
+      "station": "shanghai",
+      "event": "16433",
+      "round": "23641"
+    },
+    {
+      "sha256": "4911604b97ded83eb41c4d86b441f07a6641eb98d6f6ecea97b81d1f26162956",
+      "station": "shanghai",
+      "event": "16433",
+      "round": "23642"
+    },
+    {
+      "sha256": "9100d1239bdecee9457dbfa576368441735362d0aefa31f36892e597f92b61e5",
+      "station": "shanghai",
+      "event": "16433",
+      "round": "23643"
+    }
+  ]
+}

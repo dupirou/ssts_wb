@@ -69,6 +69,8 @@
 
 统一响应字段：`schema_version`、`event_id`、`resource`、`status`、`update_status`、`checked_at`（最近成功的同步链路心跳，KV 不可用时为原快照时间）、`data_checked_at`（原始数据校验时间）、`updated_at`（内容变化）、`freshness_source`、`freshness_degraded`、`source_urls`、`stale`、`total`、`items`。`status=not_published` 加空数组表示尚未公布，不等于没人参赛。比赛 session 心跳超过 30 分钟、其他时段超过 36 小时或该资源校验失败时 `stale=true`；KV 故障时使用原快照的 36 小时判定并标记降级。
 
+`archived: true` 表示已经核验并固定的赛事。此时保留赛事原始校验时间，不因没有新心跳而变成「待更新」。自动同步只有近期校验时间、榜单取数时间或同一拼写的大小写变动时，不必提交新版本；旧快照超过 24 小时且有新的校验时间时仍允许发布一次，给没有心跳的场景留出兜底。计时、分组、排名、判罚、来源、归档及状态变化照常发布。赛时每 10 分钟仍检查赛程及分组成绩，但只在整点及非赛时同步中刷新累计判罚、独立积分榜及名额。
+
 ## 新动态
 
 `tools/updates.py` 在每次构建时对比 `data/updates.json` 已记录的里程碑，把新出现的数据写成通知，前端读取 `dist/data/updates.json`。

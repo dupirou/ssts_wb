@@ -18,6 +18,7 @@ from urllib.parse import urljoin, urlsplit
 from bs4 import BeautifulSoup
 from pypdf import PdfReader
 import competition_data as data
+import relay_protocol
 import stations
 import isu_transport
 
@@ -128,8 +129,8 @@ def penalty(value, infringement=None):
 def parse_reports(body, config, source_url):
     """Read published C74A/C98B ranking columns, including wrapped names.
 
-    Heat results come exclusively from the verified JSON adapter. PDF print
-    dates are not treated as race dates, nor are finishing ranks reconstructed.
+    The API supplies ordinary heat data; independently reviewed local C73B
+    relay records are reconciled separately. PDF print dates are not race times.
     """
     pages = pdf_pages(body, layout=True)
     assert_identity('\n'.join(pages), config)
@@ -362,6 +363,10 @@ REPORT_CACHE_VERSION = 1
 def merge_source_rows(kind, previous, proposed):
     replaced_sources = {row['source_url'] for row in proposed}
     merged = {row['id']: row for row in previous if row['source_url'] not in replaced_sources}
+    if kind == 'rounds':
+        # ISU sometimes returns a partial round or downgrades a previously
+        # official race to Live. Only another official result may replace it.
+        merged.update((row['id'], row) for row in previous if data.confirmed_heat(row))
 
     def protocol_rank(row):
         return row['ranking_type'] == 'event' and urlsplit(row['source_url']).path.lower().endswith('.pdf')
@@ -369,6 +374,8 @@ def merge_source_rows(kind, previous, proposed):
     for row in proposed:
         old = merged.get(row['id'])
         if kind == 'rankings' and old and protocol_rank(old) and not protocol_rank(row):
+            continue
+        if kind == 'rounds' and old and data.confirmed_heat(old) and not data.confirmed_heat(row):
             continue
         merged[row['id']] = row
     return sorted(merged.values(), key=lambda row: row['id'])
@@ -453,10 +460,19 @@ def sync_event(event_id, config, fetcher=fetch, now=None, directory=data.DATA, a
         errors.append(('rejected: ' if isinstance(exc, ValueError) else 'unexpected: ') + 'results: ' + str(exc))
     for kind, proposed in [('rounds', proposed_rounds), ('rankings', proposed_rankings)]:
         if proposed:
-            # Replace full source reports, not individual rows: corrections/removals
-            # are authoritative within a successfully parsed report.
+            # Only ranking tables treat a successful source response as a full
+            # replacement; incomplete race feeds cannot erase official results.
             items = merge_source_rows(kind, snapshot[kind]['items'], proposed)
-            update_dataset(snapshot[kind], items, [p['source_url'] for p in items], now)
+            urls = [p['source_url'] for p in items]
+            if kind == 'rounds':
+                problems = []
+                items = relay_protocol.apply_reviewed_results(event_id, items, problems)
+                for problem in problems:
+                    print(
+                        f'::warning::{event_id} results: reviewed relay result not applied: {problem}', file=sys.stderr
+                    )
+                urls += [p['result_protocol']['source_url'] for p in items if p.get('result_protocol')]
+            update_dataset(snapshot[kind], items, urls, now)
         elif snapshot[kind]['items']:
             snapshot[kind].update(
                 update_status='error', error='Previously published data absent; retained last snapshot'

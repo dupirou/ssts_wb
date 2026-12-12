@@ -1,6 +1,6 @@
 import {roundForecast} from './private-analysis.mjs';
 
-import { archivedRound } from './forecast-archive.mjs';
+import {archiveForHeat, hasFullForecast, matchForecastLineup} from './forecast-archive.mjs';
 
 export const forecastHost = 'forecast.fusu.uk';
 
@@ -25,14 +25,37 @@ export async function serveRoundForecast(request, env, preparedRounds) {
   }
   const roundKey = url.searchParams.get('round');
   const match = roundPattern.exec(roundKey || '');
-  if (!match || url.searchParams.getAll('round').length !== 1) return Response.json({error: 'invalid_round'}, {status: 400, headers});
+  if (!match || url.searchParams.getAll('round').length !== 1) {
+    return head ? new Response(null, {status: 400, headers}) : Response.json({error: 'invalid_round'}, {status: 400, headers});
+  }
   try {
-    const saved = archivedRound(preparedRounds?.archive?.[roundKey]);
-    const predictions = saved?.groups ?? publicPrediction(
-      await roundForecast(env, preparedRounds, match[1], Number(match[2]), roundKey),
-    );
     const responseHeaders = {...headers, 'Cache-Control': 'public, max-age=60'};
-    return head ? new Response(null, {headers: responseHeaders}) : Response.json(predictions, {headers: responseHeaders});
+    if (head) return new Response(null, {headers: responseHeaders});
+    const lineups = preparedRounds?.forecastLineups?.[roundKey];
+    const archive = preparedRounds?.archive?.[roundKey];
+    let predictions = [];
+    if (lineups && archive) {
+      predictions = lineups.heats.flatMap(heat => {
+        const saved = archiveForHeat(archive, heat, lineups.cutoff, lineups.qualificationCode);
+        if (['lineup_changed', 'rule_changed', 'timing_unverified'].includes(saved.mode)) {
+          return [{id: heat.id, mode: saved.mode, people: []}];
+        }
+        if (!saved.group) return [];
+        const [group] = publicPrediction([{...saved.group, id: heat.id}], saved.mode === 'replay');
+        return [{
+          ...group, mode: saved.mode, lineup_verified: saved.lineupVerified,
+          ...(saved.recordedAt ? {recorded_at: saved.recordedAt} : {}),
+        }];
+      });
+    } else if (lineups && Date.now() < lineups.cutoff) {
+      const current = publicPrediction(await roundForecast(env, preparedRounds, match[1], Number(match[2]), roundKey));
+      predictions = lineups.heats.flatMap(heat => {
+        const group = current.find(entry => entry.id === heat.id);
+        const lineup = matchForecastLineup(group, heat);
+        return lineup && hasFullForecast(group) ? [{...group, mode: 'live', lineup_verified: lineup.lanesKnown}] : [];
+      });
+    }
+    return Response.json(predictions, {headers: responseHeaders});
   } catch {
     return Response.json({error: 'forecast_unavailable'}, {status: 503, headers});
   }

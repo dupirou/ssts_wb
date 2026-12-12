@@ -7,7 +7,8 @@ const file = name => readFile(new URL('../' + name, import.meta.url), 'utf8');
 const html = await file('web/index.html');
 const resultData = JSON.parse(await file('dist/data/results.json'));
 const currentEvents = resultData.events.filter(e=>e.season==='2026/27');
-const currentCount = currentEvents.reduce((n,e)=>n+e.results.length,0);
+const resultCount = events => events.reduce((n,e)=>n+e.results.length,0);
+const firstPageEvents = currentEvents.slice(0,4);
 const scripts = (await Promise.all(['ui', 'navigation', 'results-model', 'results-store', 'results-compare', 'results', 'portal', 'app'].map(name => file('web/' + name + '.js')))).join('\n');
 async function settled(dom,predicate=()=>!dom.window.document.querySelector('.results-table[aria-busy]')) {
   for(let i=0;i<200;i++){if(predicate())return;await new Promise(r=>setTimeout(r,5));}
@@ -325,11 +326,29 @@ test('event browser retains current and archived scores and legacy result links'
     t.after(() => dom.window.close());
     const d = dom.window.document;
     assert.ok(!dom.requests.includes('/data/results.json'));
-    assert.equal(d.querySelectorAll('.results-table tbody').length, currentEvents.length);
-    assert.equal(d.querySelectorAll('.result-row').length, currentCount);
-    const relay = [...d.querySelectorAll('tbody[data-event*="vancouver"] .result-row')].find(r => r.textContent.includes('女子 3000m'));
-    assert.match(relay.querySelector('.result-place').textContent, /第 5 名/);
-    assert.equal(relay.querySelector('.is-medal'), null);
+    assert.equal(d.querySelectorAll('.results-table tbody').length, firstPageEvents.length);
+    assert.equal(d.querySelectorAll('.result-row').length, resultCount(firstPageEvents));
+    const seen = [];
+    let count = 0;
+    let relayChecked = false;
+    for (let p = 0; p < Math.ceil(currentEvents.length/4); p++) {
+      seen.push(...[...d.querySelectorAll('.results-table tbody')].map(x=>x.dataset.event));
+      count += d.querySelectorAll('.result-row').length;
+      const relay = [...d.querySelectorAll('tbody[data-event*="vancouver"] .result-row')].find(r => r.textContent.includes('女子 3000m'));
+      if (relay) {
+        assert.match(relay.querySelector('.result-place').textContent, /第 5 名/);
+        assert.equal(relay.querySelector('.is-medal'), null);
+        relayChecked = true;
+      }
+      const next = d.querySelector('.results-pager button:last-child');
+      if (!next || next.disabled) break;
+      next.click();
+      await settled(dom);
+      assert.equal(new URL(dom.window.location.href).searchParams.get('page'), String(p+2));
+    }
+    assert.deepEqual(seen, currentEvents.map(e=>e.id));
+    assert.equal(count, resultCount(currentEvents));
+    assert.ok(relayChecked, 'Vancouver is reachable through pagination');
   }
   const detail = await page('/results/events/2025-26-worlds-montreal/');
   t.after(() => detail.window.close());
@@ -366,7 +385,7 @@ test('unified filters share selected season, discipline, event and actual relay 
   assert.match(d.querySelector('.results-count').textContent, /没有匹配的赛事/);
   d.querySelector('.results-reset').click();
   await settled(dom);
-  assert.equal(d.querySelectorAll('.result-row').length, currentCount);
+  assert.equal(d.querySelectorAll('.result-row').length, resultCount(firstPageEvents));
   const season=d.querySelector('select[name="season"]');season.value='2024/25';season.dispatchEvent(new dom.window.Event('change',{bubbles:true}));
   await settled(dom);
   const event = d.querySelector('select[name="event"]'); event.value = '2024-25-worlds-beijing';

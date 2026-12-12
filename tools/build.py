@@ -458,7 +458,13 @@ def _compile(now, out, prior, source_log):
         .replace('__BUILD_VERSION__', hashlib.sha256(shell).hexdigest()[:12]),
         encoding='utf-8',
     )
-    competition_data.export(out, venues, competition_data.entered_distances, config['season'])
+    competition_data.export(
+        out,
+        venues,
+        competition_data.entered_distances,
+        config['season'],
+        archived_events={station['id'] for station in config['stations'] if station.get('results_archived')},
+    )
     penalty_protocol.export(out, config)
     site_catalog.export(out, season)
     history_data.export(out, calendar=season)

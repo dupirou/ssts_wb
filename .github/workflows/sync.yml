@@ -14,6 +14,11 @@ on:
         type: choice
         options: [manual, hourly, session]
         default: manual
+      slow_sources:
+        description: "Poll standings and penalty protocols (first racing tick per hour; always for other runs)"
+        type: choice
+        options: [refresh, skip]
+        default: refresh
 permissions:
   contents: write
   actions: read
@@ -28,6 +33,7 @@ jobs:
     env:
       # Human-triggered checks and source pushes run the full suite.
       FULL_CHECKS: ${{ github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.sync_decision == 'manual') }}
+      POLL_SLOW: ${{ github.event_name != 'workflow_dispatch' || inputs.sync_decision != 'session' || inputs.slow_sources != 'skip' }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
@@ -58,6 +64,7 @@ jobs:
         run: bash tools/ci_run.sh competitions
       - name: Verify World Tour penalty protocol and referee decisions
         id: sync_penalties
+        if: env.POLL_SLOW == 'true'
         continue-on-error: true
         run: bash tools/ci_run.sh penalties
       - name: Collect confirmed China heats from published ISU results
@@ -70,6 +77,7 @@ jobs:
         run: bash tools/ci_run.sh entries
       - name: Refresh official World Tour season distance rankings
         id: sync_standings
+        if: env.POLL_SLOW == 'true'
         continue-on-error: true
         run: bash tools/ci_run.sh standings
       - name: Summarize each sync outcome
@@ -126,8 +134,18 @@ jobs:
             if [ -d data/quota_roster ]; then git add data/quota_roster; fi
             git add data/stations.json data/schedules data/sync_meta.json data/china_auto.json
           }
+          needs_publish() {
+            if git diff --cached --quiet; then return 1; fi
+            if [ "$FULL_CHECKS" = true ]; then return 0; fi
+            local decision
+            if decision="$(python tools/publish_changes.py)" && [ "$decision" = metadata-only ]; then
+              echo "Validated poll changed only fresh timestamps or equivalent name casing; no deploy"
+              return 1
+            fi
+            return 0
+          }
           stage_updates
-          if ! git diff --cached --quiet; then
+          if needs_publish; then
             git commit -m "build: publish verified static schedule"
             # Never rebase generated JSON; rebuild against the latest trusted main.
             for attempt in 1 2 3; do
@@ -146,7 +164,7 @@ jobs:
                 PLAYWRIGHT_CHROMIUM_EXECUTABLE="$(command -v google-chrome)" node tools/verify_results_ui.mjs
               fi
               stage_updates
-              if git diff --cached --quiet; then
+              if ! needs_publish; then
                 echo "Latest main already contains all accepted data; no push required"
                 exit 0
               fi
@@ -161,9 +179,9 @@ jobs:
           ${{ steps.sync_schedule.outcome == 'success' &&
               steps.sync_china.outcome == 'success' &&
               steps.sync_competitions.outcome == 'success' &&
-              steps.sync_penalties.outcome == 'success' &&
+              (steps.sync_penalties.outcome == 'success' || (env.POLL_SLOW != 'true' && steps.sync_penalties.outcome == 'skipped')) &&
               steps.sync_entries.outcome == 'success' &&
-              steps.sync_standings.outcome == 'success' &&
+              (steps.sync_standings.outcome == 'success' || (env.POLL_SLOW != 'true' && steps.sync_standings.outcome == 'skipped')) &&
               steps.build_site.outcome == 'success' &&
               (steps.test_site.outcome == 'success' || (env.FULL_CHECKS != 'true' && steps.test_site.outcome == 'skipped')) &&
               steps.publish.outcome == 'success' }}
@@ -195,7 +213,9 @@ jobs:
           ENTRIES: ${{ steps.sync_entries.outcome }}
           STANDINGS: ${{ steps.sync_standings.outcome }}
         run: |
-          for outcome in "$SCHEDULE" "$CHINA" "$COMPETITIONS" "$PENALTIES" "$ENTRIES" "$STANDINGS"; do
+          outcomes=("$SCHEDULE" "$CHINA" "$COMPETITIONS" "$ENTRIES")
+          if [ "$POLL_SLOW" = true ]; then outcomes+=("$PENALTIES" "$STANDINGS"); fi
+          for outcome in "${outcomes[@]}"; do
             if [ "$outcome" != success ]; then
               echo "::error::Unexpected sync failure: at least one script did not complete successfully"
               exit 1

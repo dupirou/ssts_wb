@@ -12,6 +12,7 @@
   const BJ = 'Asia/Shanghai';
   const DAY = 86400000;
   const publicForecast = window.SSTS.navigation.publicForecast;
+  const { roundLocation, roundHref } = window.SSTS.navigation;
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* ---------- DOM helpers ---------- */
@@ -31,6 +32,10 @@
       .flatMap((x, i) => [i ? '\u00a0· ' : null, h('span', { class: 'nowrap' }, x)]);
 
   const ICONS = {
+    copy: [
+      ['rect', { x: 8, y: 8, width: 12, height: 12, rx: 2 }],
+      ['path', { d: 'M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2' }]
+    ],
     home: [['path', { d: 'M3 11l9-8 9 8M5 10v11h5v-7h4v7h5V10' }]],
     history: [['path', { d: 'M4 10a8 8 0 1 1 1 8M4 4v6h6M12 7v5l3 2' }]],
     people: [
@@ -529,6 +534,9 @@
   /* ---------- athlete entries and official competition details ---------- */
   const officialHeats = new Map();
   let scheduleEntries = [];
+  let roundHandle = null;
+  let openingRound = null;
+  let restoreRoundFocus = null;
   function competitionPanel(station) {
     const athletes = h('div', { class: 'athlete-data' });
     const status = h('div', { class: 'competition-status', hidden: true });
@@ -578,18 +586,21 @@
             throw new Error('数据格式异常');
           }
           if (resource === 'rounds') {
-            officialHeats.clear();
+            const next = new Map();
             for (const heat of value.items) {
               if (!heat.round_key) continue;
-              if (!officialHeats.has(heat.round_key)) officialHeats.set(heat.round_key, []);
-              officialHeats.get(heat.round_key).push(heat);
+              if (!next.has(heat.round_key)) next.set(heat.round_key, []);
+              next.get(heat.round_key).push(heat);
             }
+            officialHeats.clear();
+            for (const [key, heats] of next) officialHeats.set(key, heats);
             fill(
               slot,
               value.stale ? h('p', { class: 'faint tiny', text: '分组与成绩待更新' }) : null
             );
             status.hidden = !value.stale;
             view.refreshHeats?.();
+            updateOpenRound();
           } else {
             const previous = slot.querySelector('details');
             const panel = athleteList(value, labels[resource], resource === 'rankings');
@@ -669,7 +680,7 @@
         const url = new URL(location.href);
         if (name === 'schedule') url.searchParams.delete('view');
         else url.searchParams.set('view', name);
-        history.replaceState(null, '', url);
+        history.replaceState(history.state, '', url);
         competition.show(name);
       }
     }
@@ -950,24 +961,85 @@
     return pendingScripts.get(name);
   }
 
-  async function showCompetition(button, r, heats) {
-    button.disabled = true;
+  function updateOpenRound() {
+    if (!roundHandle?.dialog.open) return;
+    const updated = scheduleEntries.find((entry) => entry.round_key === roundHandle.key);
+    if (updated) roundHandle.update(updated, officialHeats.get(updated.round_key) || []);
+  }
+  async function showCompetition(button, r, fromHistory = false) {
+    if (
+      (roundHandle?.dialog.open && roundHandle.dialog.isConnected) ||
+      openingRound === r.round_key
+    )
+      return;
+    openingRound = r.round_key;
+    if (button) button.disabled = true;
     try {
       await loadModule('roundDetail', '/round-detail.js', '比赛详情');
-      if (button.isConnected && !document.querySelector('.competition-dialog[open]'))
-        window.SSTS.roundDetail.showCompetition(r, heats, {
+      if (
+        openingRound !== r.round_key ||
+        (roundHandle?.dialog.open && roundHandle.dialog.isConnected)
+      )
+        return;
+      const existing = roundLocation();
+      if (fromHistory && existing?.key !== r.round_key) return;
+      const selection = existing?.key === r.round_key ? existing : { key: r.round_key };
+      if (!fromHistory && existing?.key !== r.round_key)
+        history.pushState({ ...history.state, sstsRoundEntry: true }, '', roundHref(selection));
+      restoreRoundFocus = button || null;
+      roundHandle = window.SSTS.roundDetail.showCompetition(
+        r,
+        officialHeats.get(r.round_key) || [],
+        {
           icon,
           eventName,
           roundName,
           external,
           phrases,
-          cls
-        });
+          cls,
+          selection,
+          onSelection: (next) => history.replaceState(history.state, '', roundHref(next)),
+          onClose: (handle) => {
+            if (roundHandle !== handle) return;
+            roundHandle = null;
+            if (!handle.skipHistory) {
+              if (history.state?.sstsRoundEntry && roundLocation()?.key === handle.key)
+                history.back();
+              else history.replaceState(history.state, '', roundHref(null));
+            }
+            const focus = restoreRoundFocus?.isConnected
+              ? restoreRoundFocus
+              : document.getElementById('r-' + r.id)?.querySelector('.competition-open');
+            focus?.focus({ preventScroll: true });
+            restoreRoundFocus = null;
+          }
+        }
+      );
     } catch {
-      button.textContent = '加载失败，点击重试';
+      const label = button?.querySelector('.co-label');
+      if (label) label.textContent = '重试';
+      else if (button) button.textContent = '加载失败，点击重试';
     } finally {
-      button.disabled = false;
+      if (openingRound === r.round_key) openingRound = null;
+      if (button) button.disabled = false;
     }
+  }
+  function restoreRoundLocation() {
+    const selection = roundLocation();
+    if (roundHandle?.dialog.open) {
+      if (selection?.key === roundHandle.key) {
+        roundHandle.applyLocation(selection);
+        return;
+      }
+      roundHandle.skipHistory = true;
+      roundHandle.dialog.close();
+    }
+    if (!selection) {
+      openingRound = null;
+      return;
+    }
+    const entry = scheduleEntries.find((r) => r.round_key === selection.key);
+    if (entry) showCompetition(null, entry, true);
   }
 
   /* ---------- season page ---------- */
@@ -1527,7 +1599,6 @@
     ]);
     const win = stationWindow(station, data);
     const entries = data ? data.entries : [];
-    const chinaCount = entries.filter(isChina).length;
 
     const copy = h(
       'div',
@@ -1540,18 +1611,19 @@
       eventMeta(station, win, false, Boolean(data && data.status === 'provisional')),
       eventResultsLink(station)
     );
-    if (data) {
-      copy.append(
-        h(
-          'dl',
-          { class: 'stats' },
-          stat(Object.keys(data.day_counts).length, '比赛日'),
-          stat(entries.length, '个轮次'),
-          stat(entries.filter(isMedal).length, '场奖牌赛', 'stat-gold'),
-          stat(chinaCount || '—', 'CHN 已确认', chinaCount ? 'stat-red' : 'stat-dim')
-        )
+    const statValue = h('dl', { class: 'stats station-stats' });
+    function updateStats() {
+      fill(
+        statValue,
+        stat(Object.keys(data.day_counts).length, '比赛日'),
+        stat(entries.length, '个轮次'),
+        stat(entries.filter(isMedal).length, '场奖牌赛', 'stat-gold'),
+        stat(entries.filter(isChina).length || '—', 'CHN 已确认', entries.some(isChina) ? 'stat-red' : 'stat-dim')
       );
-      copy.append(syncLine(data));
+    }
+    if (data) {
+      updateStats();
+      copy.append(statValue, syncLine(data));
     }
     const waiting = data ? null : pendingCard(station);
     root.replaceChildren(
@@ -1582,17 +1654,42 @@
     }
     root.append(...stationTabs(schedule, competition, Boolean(data)));
     if (data) {
-      const sessions = raceDays(data.entries).map(({ items }) => ({
-        start: items[0].t - 2 * 3600000,
-        end: items.at(-1).t + 2 * 3600000
-      }));
-      const refresh = () => {
+      let lastRefresh = Date.now();
+      let refreshing = false;
+      let entriesVersion = JSON.stringify(entries);
+      const refresh = async () => {
         const time = now();
-        if (!document.hidden && sessions.some(({ start, end }) => time >= start && time <= end))
-          competition.load('rounds');
+        const inWindow = raceDays(entries).some(({ first, last }) =>
+          time >= first.t - 2 * 3600000 && time <= last.t + 2 * 3600000
+        );
+        if (document.hidden || !inWindow || refreshing || Date.now() - lastRefresh < 60000) return;
+        lastRefresh = Date.now();
+        refreshing = true;
+        const rounds = competition.load('rounds');
+        try {
+          const fresh = prepare(await fetchData(station.id + '.json'));
+          if (!fresh.entries.length || fresh.entries.some((entry) => !Number.isFinite(entry.t))) return;
+          const newVersion = JSON.stringify(fresh.entries);
+          Object.assign(data, fresh, { entries });
+          if (newVersion !== entriesVersion) {
+            entriesVersion = newVersion;
+            entries.splice(0, entries.length, ...fresh.entries);
+            updateStats();
+            view.refreshSchedule?.();
+            updateOpenRound();
+          }
+        } catch (_) {
+          // Keep showing the last verified schedule alongside the independently refreshed groups.
+        } finally {
+          await rounds;
+          refreshing = false;
+        }
       };
-      setInterval(refresh, 10 * 60000);
+      setInterval(refresh, 5 * 60000);
       document.addEventListener('visibilitychange', refresh);
+      addEventListener('online', refresh);
+      addEventListener('popstate', restoreRoundLocation);
+      restoreRoundLocation();
     }
   }
 
@@ -1605,29 +1702,33 @@
     );
 
   function syncLine(data) {
-    const at = data.sync && data.sync.last_successful_schedule_check_utc;
-    if (!at || data.build_state === 'retained')
-      return h(
-        'p',
-        { class: 'sync sync-bad' },
-        icon('alert'),
-        data.build_state === 'retained'
-          ? '本次更新未通过校验，显示上次赛程'
-          : '官方赛程核对尚未成功，当前显示上次可信快照'
-      );
-    const t = Date.parse(at);
-    const rel = h('span');
-    const p = parts(BJ, t);
+    const element = h('p', { class: 'sync' });
+    let last = '';
     tick(() => {
-      rel.textContent = ago(t);
+      const t = Date.parse(data.sync?.last_successful_schedule_check_utc);
+      const retained = data.build_state === 'retained';
+      const stale = retained || !Number.isFinite(t);
+      const relative = stale ? '' : ago(t);
+      const key = [retained, t, relative].join('|');
+      if (key === last) return;
+      last = key;
+      element.classList.toggle('sync-bad', stale);
+      if (stale) {
+        element.removeAttribute('title');
+        fill(
+          element,
+          icon('alert'),
+          retained
+            ? '本次更新未通过校验，显示上次赛程'
+            : '官方赛程核对尚未成功，当前显示上次可信快照'
+        );
+      } else {
+        const p = parts(BJ, t);
+        element.title = '北京时间 ' + md(p.date) + ' ' + p.hm;
+        fill(element, h('i', { class: 'dot-ok' }), '赛程已核对 · ' + relative);
+      }
     });
-    return h(
-      'p',
-      { class: 'sync', title: '北京时间 ' + md(p.date) + ' ' + p.hm },
-      h('i', { class: 'dot-ok' }),
-      '赛程已核对 · ',
-      rel
-    );
+    return element;
   }
 
   // An event date does not establish an official first-round starting time.
@@ -1652,76 +1753,100 @@
 
   function liveCard(data, station) {
     const e = data.entries;
-    const label = h('p', { class: 'live-label' });
-    const cd = countdown('cd-lg');
-    const title = h('p', { class: 'live-event' });
-    const times = h('p', { class: 'live-times' });
+    const overview = h('div', { class: 'race-glance-rows' });
     const jump = h(
       'button',
-      { type: 'button', class: 'btn btn-ghost', onclick: () => scrollToRow(e[liveIndex(e)]) },
-      icon('down'),
-      '定位到赛程'
+      { type: 'button', class: 'race-glance-jump', onclick: () => scrollToRow(focusRound) },
+      '定位赛程'
     );
     const card = h(
       'aside',
-      { class: 'live-card', 'aria-label': '下一项' },
-      label,
-      cd,
-      title,
-      times,
+      { class: 'live-card race-glance', 'aria-label': '赛场速览' },
+      overview,
       jump,
       chinaLine(e)
     );
-    let last = -1;
+    let last = '';
+    let focusRound = null;
+    const officialResult = (r) =>
+      officialHeats.get(r.round_key)?.some((heat) => heat.evidence === 'official_results');
     tick(() => {
       const i = liveIndex(e);
-      if (i >= e.length) {
-        if (last !== i) {
-          label.textContent =
-            now() < e[e.length - 1].t + 45 * 60000 ? '最后一项已按计划开赛' : '本站赛程已全部完成';
-          cd.hidden = true;
-          jump.hidden = true;
-          title.textContent = e.length + ' 个轮次 · 详见下方赛程';
-          times.textContent = '';
-        }
-      } else {
-        if (last !== i) {
-          const r = e[i];
-          label.textContent = i === 0 ? '距首项开赛还有' : '距下一项开赛还有';
-          fill(
-            title,
-            h('b', { text: eventName(r) }),
-            ' ' + roundName(r),
-            isMedal(r)
-              ? h('span', { class: 'pill pill-gold' }, icon('medal', 'ico ico-xs'), '奖牌赛')
-              : null,
-            isChina(r) ? h('span', { class: 'chn-tag' }, icon('star', 'ico ico-xs'), 'CHN') : null
-          );
-          fill(
-            times,
+      const previous = e[i - 1];
+      const next = e[i];
+      const newestResult = e.slice(0, i).findLast(officialResult);
+      const labels = [];
+      if (previous && now() - previous.t < 45 * 60000 && !officialResult(previous))
+        labels.push(['按赛程已开赛', previous]);
+      if (next) labels.push([i === 0 ? '首项' : '下一项', next]);
+      if (newestResult)
+        labels.push([next || labels.length ? '最近成绩' : '本站最新成绩', newestResult]);
+      if (!labels.length && previous) labels.push(['本站最后一项', previous]);
+      focusRound = labels[0]?.[1] || null;
+      const zone = storedZone();
+      const key = JSON.stringify([
+        zone,
+        labels.map(([tag, r]) => [
+          tag,
+          r.round_key,
+          r.t,
+          isChina(r),
+          Boolean(officialHeats.get(r.round_key)?.length),
+          officialResult(r)
+        ])
+      ]);
+      if (key === last) return;
+      last = key;
+      fill(
+        overview,
+        labels.map(([tag, r]) => {
+          const local = zone === 'local';
+          const time = local ? r.local_time : r.beijing_time;
+          const date = local ? r.local_date : r.beijing_date;
+          const hasHeats = officialHeats.get(r.round_key)?.length;
+          const hasResults = officialResult(r);
+          return h(
+            'div',
+            { class: 'race-glance-row' },
             h(
-              'span',
-              { class: 'bj' },
-              '北京 ' +
-                md(r.beijing_date) +
-                ' ' +
-                wk(r.beijing_date) +
-                ' ' +
-                dayPart(r.beijing_time) +
-                ' ',
-              h('b', { class: 'num', text: r.beijing_time })
+              'div',
+              { class: 'race-glance-copy' },
+              h(
+                'p',
+                { class: 'live-label' },
+                tag,
+                ' · ',
+                local ? station.city + '时间' : '北京时间'
+              ),
+              h(
+                'p',
+                { class: 'race-glance-title' },
+                h('span', { class: 'num' }, md(date) + ' ' + time),
+                h('b', { text: eventName(r) + ' ' + roundName(r) }),
+                isChina(r) ? h('span', { class: 'chn-tag', text: 'CHN' }) : null
+              )
             ),
-            h(
-              'span',
-              {},
-              station.city + ' ' + md(r.local_date) + ' ' + wk(r.local_date) + ' ',
-              h('span', { class: 'num', text: r.local_time })
-            )
+            hasHeats
+              ? h(
+                  'button',
+                  {
+                    class: 'race-glance-open',
+                    type: 'button',
+                    'aria-label':
+                      (hasResults ? '查看成绩：' : '查看分组：') +
+                      eventName(r) +
+                      ' ' +
+                      roundName(r),
+                    onclick: (event) => showCompetition(event.currentTarget, r)
+                  },
+                  hasResults ? '成绩' : '分组',
+                  icon('arrow', 'ico ico-xs')
+                )
+              : null
           );
-        }
-        cd.set(e[i].t - now());
-      }
-      last = i;
+        })
+      );
+      jump.hidden = !focusRound;
     });
     return card;
   }
@@ -1730,7 +1855,7 @@
     const box = h('div', { class: 'china-line' });
     tick(() => {
       const r = entries.find((x) => isChina(x) && x.t > now());
-      const key = r ? r.id : 'none';
+      const key = r ? JSON.stringify([r.id, r.t, r.china.heats]) : 'none';
       if (box.dataset.key === key) return;
       box.dataset.key = key;
       box.hidden = !entries.some(isChina);
@@ -1791,11 +1916,18 @@
   function scheduleView(data, station, host, competitionStatus) {
     const entries = data.entries;
     scheduleEntries = entries;
-    const days = raceDays(entries);
+    let days = raceDays(entries);
     const blank = { day: 'all', gender: 'all', stage: 'all', china: false };
     const state = { ...blank, zone: storedZone() };
-    if (days.some((d) => d.local === params.get('day'))) state.day = params.get('day');
-    const chinaCount = entries.filter(isChina).length;
+    const mobile = matchMedia('(max-width: 680px)').matches;
+    const automaticDay = () => {
+      if (!mobile) return 'all';
+      const today = parts(station.timezone, now()).date;
+      return (days.find((d) => d.local >= today) || days.at(-1))?.local || 'all';
+    };
+    const linkedDay = params.get('day');
+    let manualDay = linkedDay === 'all' || days.some((d) => d.local === linkedDay);
+    state.day = manualDay ? linkedDay : automaticDay();
     const genderOpts = [
       ['all', '全部'],
       ['women', '女子'],
@@ -1833,15 +1965,30 @@
       Object.assign(state, patch);
       redraw();
     };
+    const setDay = (day) => {
+      manualDay = true;
+      const url = new URL(location.href);
+      url.searchParams.set('day', day);
+      history.replaceState(history.state, '', url);
+      set({ day });
+    };
     view.reset = () => {
       Object.assign(state, blank);
-      redraw();
+      setDay('all');
     };
     view.refreshHeats = () => {
       for (const r of entries) {
         const note = document.getElementById('r-' + r.id)?.querySelector('.notes-cell');
         if (note) updateHeatButton(note, r);
       }
+      heartbeat();
+    };
+    view.refreshSchedule = () => {
+      days = raceDays(entries);
+      if (!manualDay || (state.day !== 'all' && !days.some((d) => d.local === state.day))) {
+        state.day = automaticDay();
+      }
+      redrawKeepingPosition();
     };
 
     /* Sticky bar: day tabs, a filter button with a panel, and the time-zone switch. */
@@ -1864,17 +2011,17 @@
     );
     const genderSeg = h('div', { class: 'chips-row', role: 'group', 'aria-label': '项目' });
     const stageSeg = h('div', { class: 'chips-row', role: 'group', 'aria-label': '轮次' });
+    const chinaCount = h('small');
     const chinaBtn = h(
       'button',
       {
         type: 'button',
         class: 'toggle-chn',
-        disabled: chinaCount ? null : true,
         onclick: () => set({ china: !state.china })
       },
       icon('star', 'ico ico-sm'),
       '只看 CHN',
-      h('small', { text: chinaCount ? chinaCount + ' 轮' : '分组公布后可用' })
+      chinaCount
     );
     const panel = h(
       'div',
@@ -1973,11 +2120,28 @@
     let lastLive = -1;
     tick(() => {
       const i = liveIndex(entries);
-      if (i !== lastLive) {
+      const defaultDay = manualDay ? state.day : automaticDay();
+      if (i !== lastLive || defaultDay !== state.day) {
         lastLive = i;
-        redraw();
+        state.day = defaultDay;
+        redrawKeepingPosition();
       }
     });
+    function redrawKeepingPosition() {
+      const anchor = [...container.querySelectorAll('tr[id]')].find(
+        (row) => row.getBoundingClientRect().bottom > 96
+      );
+      const top = anchor?.getBoundingClientRect().top;
+      const focused = document.activeElement?.closest('tr[id]')?.id;
+      redraw();
+      if (anchor) {
+        const row = document.getElementById(anchor.id);
+        if (row && Number.isFinite(top) && scrollY > 0)
+          scrollBy(0, row.getBoundingClientRect().top - top);
+      }
+      if (focused)
+        document.getElementById(focused)?.querySelector('button')?.focus({ preventScroll: true });
+    }
 
     function redraw() {
       const bjFirst = state.zone === 'beijing';
@@ -1993,7 +2157,7 @@
               type: 'button',
               class: 'fb-day',
               'aria-pressed': String(state.day === d.local),
-              onclick: () => set({ day: d.local })
+              onclick: () => setDay(d.local)
             },
             date
               ? [h('b', { text: wk(date) }), h('small', { class: 'num', text: md(date) })]
@@ -2029,6 +2193,9 @@
       );
       choices(genderSeg, 'gender', genderOpts);
       choices(stageSeg, 'stage', stageOpts);
+      const count = entries.filter(isChina).length;
+      chinaCount.textContent = count ? count + ' 轮' : '分组公布后可用';
+      chinaBtn.disabled = !count;
       chinaBtn.setAttribute('aria-pressed', String(state.china));
       const active = (state.gender !== 'all') + (state.stage !== 'all') + state.china;
       badge.textContent = active || '';
@@ -2349,13 +2516,17 @@
         officialHeats.has(x.round_key)
     );
   function updateHeatButton(note, r, entries = scheduleEntries) {
-    note.querySelector('.competition-open')?.remove();
-    note.querySelector('.round-skipped')?.remove();
     const heats = officialHeats.get(r.round_key) || [];
     const skipped = roundSkipped(r, entries);
+    const button = note.querySelector('.competition-open');
+    const skipBadge = note.querySelector('.round-skipped');
     note.classList.toggle('is-empty', !isChina(r) && !heats.length && !skipped);
-    if (skipped) note.append(h('span', { class: 'round-skipped', text: '未举行' }));
-    if (heats.length)
+    if (skipped && !skipBadge) note.append(h('span', { class: 'round-skipped', text: '未举行' }));
+    if (!skipped) skipBadge?.remove();
+    const label = heats.some((x) => x.evidence === 'official_results') ? '成绩' : '分组';
+    if (!heats.length) button?.remove();
+    else if (button) button.querySelector('.co-label').textContent = label;
+    else
       note.append(
         h(
           'button',
@@ -2363,14 +2534,14 @@
             type: 'button',
             class: 'competition-open',
             'aria-label': '查看' + eventName(r) + roundName(r) + '分组与成绩',
-            onclick: (event) => showCompetition(event.currentTarget, r, heats)
+            onclick: (event) => showCompetition(event.currentTarget, r)
           },
           // A finished round folds to one line on small screens, where the verb is dropped.
           h(
             'span',
             {},
             h('span', { class: 'co-verb', text: '查看' }),
-            heats.some((x) => x.evidence === 'official_results') ? '成绩' : '分组'
+            h('span', { class: 'co-label', text: label })
           ),
           icon('arrow', 'ico ico-xs')
         )

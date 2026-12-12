@@ -24,6 +24,7 @@
     "beijing/round/2026-12-04/qualifying/women/1000/preliminaries/-/groups": "published",
     "beijing/round/2026-12-04/qualifying/women/1000/preliminaries/-/results": "official",
     "beijing/round/2026-12-04/qualifying/women/1500/quarterfinal/-/groups": "published",
+    "beijing/round/2026-12-04/qualifying/women/1500/quarterfinal/-/results": "official",
     "beijing/round/2026-12-04/qualifying/women/3000/quarterfinal/-/groups": "published",
     "beijing/round/2026-12-04/qualifying/women/3000/quarterfinal/-/results": "official",
     "beijing/round/2026-12-04/qualifying/women/500/heats/-/groups": "published",
@@ -77,6 +78,7 @@
     "beijing/round/2026-12-06/main/men/1000/semifinal/-/groups": "published",
     "beijing/round/2026-12-06/main/men/1000/semifinal/-/results": "official",
     "beijing/round/2026-12-06/main/men/5000/final/-/groups": "published",
+    "beijing/round/2026-12-06/main/men/5000/final/-/results": "official",
     "beijing/round/2026-12-06/main/mixed/2000/final/-/groups": "published",
     "beijing/round/2026-12-06/main/mixed/2000/final/-/results": "official",
     "beijing/round/2026-12-06/main/women/1500/final/-/groups": "published",
@@ -862,43 +864,6 @@
   },
   "events": [
     {
-      "id": "b096d9fb4b9c33b2",
-      "station": "shanghai",
-      "at": "2026-11-29T03:51:12+00:00",
-      "local_date": "2026-11-29",
-      "round": "quarterfinal",
-      "group": null,
-      "repechage": false,
-      "gender": "women",
-      "distance_m": 500,
-      "format": "individual",
-      "kind": "groups",
-      "heats": 4,
-      "china": [
-        "Jianing ZHANG",
-        "Jiarui SONG",
-        "Li GONG",
-        "Xinran WANG"
-      ]
-    },
-    {
-      "id": "cd55273b08d463c3",
-      "station": "shanghai",
-      "at": "2026-11-29T04:31:29+00:00",
-      "local_date": "2026-11-29",
-      "round": "semifinal",
-      "group": null,
-      "repechage": true,
-      "gender": "women",
-      "distance_m": 1500,
-      "format": "individual",
-      "kind": "groups",
-      "heats": 2,
-      "china": [
-        "Jiayan NAN"
-      ]
-    },
-    {
       "id": "f95a350015e8d549",
       "station": "shanghai",
       "at": "2026-11-29T04:31:29+00:00",
@@ -1525,7 +1490,7 @@
       "distance_m": 1500,
       "format": "individual",
       "kind": "groups",
-      "heats": 16,
+      "heats": 8,
       "china": [
         "Chutong ZHANG",
         "Jianing ZHANG",
@@ -4084,6 +4049,87 @@
       "kind": "rankings",
       "at": "2026-12-06T15:01:22+00:00",
       "changed": true
+    },
+    {
+      "id": "9072b124cd760162",
+      "station": "beijing",
+      "at": "2026-12-11T05:49:12+00:00",
+      "local_date": "2026-12-04",
+      "round": "quarterfinal",
+      "group": null,
+      "repechage": false,
+      "gender": "women",
+      "distance_m": 1500,
+      "format": "individual",
+      "kind": "results",
+      "china": [
+        "Chutong ZHANG",
+        "Jianing ZHANG",
+        "Li GONG",
+        "Yan ZHANG"
+      ],
+      "china_results": [
+        {
+          "name": "Chutong ZHANG",
+          "rank": 2,
+          "status": "advanced"
+        },
+        {
+          "name": "Jianing ZHANG",
+          "rank": 1,
+          "status": "advanced"
+        },
+        {
+          "name": "Li GONG",
+          "rank": 1,
+          "status": "advanced"
+        },
+        {
+          "name": "Yan ZHANG",
+          "rank": 2,
+          "status": "advanced"
+        }
+      ]
+    },
+    {
+      "id": "c1c82b69406ea7a2",
+      "station": "beijing",
+      "at": "2026-12-11T05:49:12+00:00",
+      "local_date": "2026-12-06",
+      "round": "final",
+      "group": null,
+      "repechage": false,
+      "gender": "men",
+      "distance_m": 5000,
+      "format": "relay",
+      "kind": "results",
+      "china": [
+        "People's Republic of China"
+      ],
+      "china_results": [
+        {
+          "name": "People's Republic of China",
+          "rank": 3,
+          "final_group": "A"
+        }
+      ],
+      "podium": [
+        {
+          "rank": 1,
+          "name": "Republic of Korea",
+          "country": "KOR"
+        },
+        {
+          "rank": 2,
+          "name": "Canada",
+          "country": "CAN"
+        },
+        {
+          "rank": 3,
+          "name": "People's Republic of China",
+          "country": "CHN"
+        }
+      ]
     }
   ]
 }

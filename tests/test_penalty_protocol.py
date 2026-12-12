@@ -387,6 +387,27 @@ class PenaltyProtocolTests(unittest.TestCase):
                 },
             )
 
+    def test_verified_later_counts_survive_an_earlier_missing_report(self):
+        ids = ('vancouver', 'montreal', 'seoul', 'shanghai', 'beijing')
+        config = {'season': '2026/27', 'stations': [{'id': event_id} for event_id in ids]}
+        fixtures = Path(__file__).resolve().parents[1] / 'data' / 'penalties'
+        with tempfile.TemporaryDirectory() as temp:
+            source = Path(temp) / 'source'
+            source.mkdir()
+            for event_id in ('vancouver', 'montreal', 'seoul', 'beijing'):
+                path = fixtures / f'{event_id}.json'
+                (source / path.name).write_bytes(path.read_bytes())
+            summary = penalty_protocol.export(Path(temp) / 'out', config, source)
+        self.assertEqual(summary['through_event_id'], 'beijing')
+        self.assertEqual(summary['completed_events'], 5)
+        self.assertEqual(summary['detail_missing_event_ids'], ['shanghai'])
+        official = json.loads((fixtures / 'beijing.json').read_text())
+        self.assertEqual(
+            {row['athlete_id']: row['station_counts'] for row in summary['items']},
+            {row['athlete_id']: row['station_counts'][:5] for row in official['official']},
+        )
+        self.assertFalse(any(detail['event_id'] == 'shanghai' for row in summary['items'] for detail in row['details']))
+
     def test_restriction_distance_ranking_and_ambiguity(self):
         with tempfile.TemporaryDirectory() as temp:
             out = Path(temp)

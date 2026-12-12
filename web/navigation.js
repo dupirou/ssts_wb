@@ -53,6 +53,30 @@
       '/events/' + encodeURIComponent(season.replace('/', '-')) + '/' + encodeURIComponent(id) + '/'
     );
   }
+  // Round selection is URL state on this host only. A main-site link never unlocks analysis.
+  function roundLocation(href = location.href) {
+    const query = new URL(href, location.origin).searchParams;
+    const key = query.get('round');
+    if (!key) return null;
+    return {
+      key,
+      heat: query.get('heat') || null,
+      tab:
+        publicForecast && ['results', 'forecast'].includes(query.get('tab'))
+          ? query.get('tab')
+          : null
+    };
+  }
+  function roundHref(selection, href = location.href) {
+    const url = new URL(href, location.origin);
+    for (const field of ['round', 'heat', 'tab']) url.searchParams.delete(field);
+    if (selection) {
+      url.searchParams.set('round', selection.key);
+      if (selection.heat) url.searchParams.set('heat', selection.heat);
+      if (publicForecast && selection.tab) url.searchParams.set('tab', selection.tab);
+    }
+    return url;
+  }
   function render(h, icon, route) {
     const nav = document.getElementById('site-nav');
     nav.replaceChildren(
@@ -70,5 +94,13 @@
       )
     );
   }
-  site.navigation = { sections, resolve, eventHref, render, publicForecast };
+  site.navigation = {
+    sections,
+    resolve,
+    eventHref,
+    roundLocation,
+    roundHref,
+    render,
+    publicForecast
+  };
 })();

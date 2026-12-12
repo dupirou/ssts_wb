@@ -12,6 +12,7 @@ sys.path.insert(0, str(ROOT / 'tools'))
 import build
 import competition_data as data
 import isu_results as api
+import relay_protocol
 import sync_competitions as sync
 
 CONFIG = {
@@ -64,6 +65,76 @@ class CompetitionTests(unittest.TestCase):
         published = data.unique_final_heats(raw)
         ids = {'isu-heat-21348', 'isu-heat-21360'}
         self.assertEqual(len([h for h in published if h['id'] in ids]), 1)
+
+    def test_beijing_numbered_start_list_aliases_resolve_to_eight_official_heats(self):
+        raw = data.load_snapshot('beijing')['rounds']['items']
+        round_key = '2026-12-04/qualifying/women/1500/quarterfinal/-'
+        source = [heat for heat in raw if heat['round_key'] == round_key]
+        published = [
+            heat for heat in data.display_snapshot('beijing')['rounds']['items'] if heat['round_key'] == round_key
+        ]
+        self.assertEqual(len(source), 16)
+        self.assertEqual(len(published), 8)
+        for n, heat in enumerate(published):
+            self.assertTrue(data.confirmed_heat(heat))
+            self.assertEqual(heat['id'], f'isu-heat-{21838 + n}')
+            self.assertEqual(heat['alias_ids'], [f'isu-heat-{21690 + n}'])
+
+        start = next(r for r in source if r['id'] == 'isu-heat-21690')
+        official = next(r for r in source if r['id'] == 'isu-heat-21838')
+        self.assertEqual(len(data.canonical_heats([start, official])), 1)
+        swapped = dict(
+            start, participants=[dict(p, starting_position=8 - p['starting_position']) for p in start['participants']]
+        )
+        rerun = dict(official, id='isu-heat-21899', source_start='2026-12-04T16:30:00.000Z')
+        named_rerun = dict(rerun, heat_label='Heat 1 Re-skate')
+        self.assertEqual(data.canonical_heats([swapped, official]), [swapped, official])
+        self.assertEqual(data.canonical_heats([start, official, rerun]), [start, official, rerun])
+        self.assertEqual(data.canonical_heats([start, named_rerun]), [start, named_rerun])
+
+    def test_confirmed_heats_do_not_disappear_when_source_returns_a_partial_live_update(self):
+        a = dict(id='A', source_url=SOURCE, evidence='official_results', result_status='Official')
+        b = dict(a, id='B')
+        live = dict(a, evidence='official_start_list', result_status='Live')
+        on_deck = dict(live, id='C', result_status='Start List')
+        self.assertEqual(sync.merge_source_rows('rounds', [a, b], [live, on_deck]), [a, b, on_deck])
+        correction = dict(a, participants=[dict(result='6:50.000')])
+        self.assertEqual(sync.merge_source_rows('rounds', [a, b], [correction]), [correction, b])
+
+    def test_beijing_c73b_result_upgrades_only_the_exact_final_a_lineup(self):
+        raw = data.load_snapshot('beijing')['rounds']['items']
+        a, b = (next(heat for heat in raw if heat['id'] == id) for id in ('isu-heat-21868', 'isu-heat-21869'))
+        times = ['6:47.160', '6:47.250', '6:47.850', '6:54.460']
+        before = {k: v for k, v in a.items() if k != 'result_protocol'}
+        before.update(
+            evidence='official_start_list',
+            result_status='Live',
+            participants=[dict(p, result=time) for p, time in zip(a['participants'], times)],
+        )
+        problems = []
+        promoted, unchanged = relay_protocol.apply_reviewed_results('beijing', [before, b], problems)
+        self.assertEqual(problems, [])
+        self.assertEqual(promoted, a)
+        self.assertIs(unchanged, b)
+        self.assertEqual(
+            (promoted['result_protocol']['source_page'], promoted['result_protocol']['race_number']), (104, 219)
+        )
+        self.assertEqual(
+            [(p['country'], p['rank'], p['result']) for p in promoted['participants']],
+            [('KOR', 1, '6:47.157'), ('CAN', 2, '6:47.232'), ('CHN', 3, '6:47.834'), ('ITA', 4, '6:54.442')],
+        )
+        self.assertEqual(promoted['source_start'], before['source_start'])
+        self.assertEqual(promoted['source_url'], before['source_url'])
+        self.assertFalse(any('splits' in p for p in promoted['participants']))
+        for change in (dict(group='B'), dict(round_key='unknown')):
+            changed = dict(before, **change)
+            self.assertEqual(relay_protocol.apply_reviewed_results('beijing', [changed], problems), [changed])
+        for change in (dict(starting_position=9), dict(members=[])):
+            changed = dict(
+                before, participants=[dict(before['participants'][0], **change), *before['participants'][1:]]
+            )
+            self.assertEqual(relay_protocol.apply_reviewed_results('beijing', [changed], problems), [changed])
+        self.assertEqual(len(problems), 4)
 
     def test_relay_event_classification_is_distinct_from_world_tour(self):
         page = """Vancouver 2026

@@ -277,6 +277,15 @@
                   penaltyIndex.completed_events +
                   ' 站'
               }),
+              penaltyIndex.detail_missing_event_ids?.length
+                ? h('p', {
+                    class: 'faint tiny',
+                    text:
+                      penaltyIndex.detail_missing_event_ids
+                        .map((id) => calendar.stations.find((st) => st.id === id)?.city || id)
+                        .join('、') + '站裁判明细待补，累计以正式报告为准。'
+                  })
+                : null,
               calendar.stations.filter((st) => Date.parse(st.date_end + 'T23:59:59Z') < Date.now())
                 .length > penaltyIndex.completed_events
                 ? h('p', {

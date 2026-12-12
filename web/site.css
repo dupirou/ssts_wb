@@ -1785,6 +1785,66 @@ h3 {
   align-self: flex-start;
   margin-top: 4px;
 }
+.race-glance {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-content: center;
+  gap: 6px 12px;
+}
+.race-glance-rows,
+.race-glance .china-line {
+  grid-column: 1 / -1;
+}
+.race-glance-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.race-glance-row + .race-glance-row {
+  border-top: 1px solid var(--border-soft);
+  margin-top: 6px;
+  padding-top: 6px;
+}
+.race-glance .live-label {
+  font-size: 0.74rem;
+  color: var(--muted);
+}
+.race-glance-title {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1px 7px;
+  color: var(--text);
+  font-size: 0.9rem;
+}
+.race-glance-title .num {
+  color: var(--accent-text);
+  white-space: nowrap;
+}
+.race-glance-open,
+.race-glance-jump {
+  align-self: center;
+  display: inline-flex;
+  gap: 4px;
+  align-items: center;
+  min-height: 36px;
+  padding: 3px 8px;
+  border: 1px solid var(--border-soft);
+  border-radius: 8px;
+  color: var(--accent-text);
+  background: var(--well);
+  font-size: 0.81rem;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.race-glance-jump {
+  grid-column: 2;
+  justify-self: end;
+  min-height: 32px;
+  border: 0;
+  background: transparent;
+}
 .china-line {
   display: flex;
   gap: 10px;
@@ -3137,9 +3197,65 @@ td.time {
 .competition-head button {
   flex: 0 0 40px;
 }
+.competition-actions {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+.competition-toolbar {
+  flex: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  min-width: 0;
+  gap: 5px 10px;
+  padding: 6px 12px;
+  border-bottom: 1px solid var(--border-soft);
+}
+.competition-view {
+  flex: none;
+}
+.competition-heat-nav {
+  display: flex;
+  flex: 1 1 140px;
+  gap: 5px;
+  overflow-x: auto;
+  min-width: 0;
+  scrollbar-width: thin;
+}
+.heat-jump {
+  flex: none;
+  min-height: 34px;
+  padding: 3px 9px;
+  border: 1px solid var(--border-soft);
+  border-radius: 8px;
+  color: var(--text-2);
+  background: var(--well);
+  white-space: nowrap;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+.heat-jump[aria-pressed='true'] {
+  color: var(--accent-text);
+  border-color: var(--sel-border);
+  background: var(--sel-bg);
+}
+.competition-link {
+  flex: 1 1 100%;
+  min-width: 0;
+  color: var(--text);
+  background: var(--well);
+}
+.analysis-forecast-blocked {
+  color: var(--red-text);
+}
 .competition-heat {
   content-visibility: auto;
   contain-intrinsic-size: auto 260px;
+}
+/* A heat jump or live refresh needs actual heights, not estimates for off-screen groups. */
+.is-heat-anchored .competition-heat {
+  content-visibility: visible;
 }
 .competition-heat + .competition-heat {
   margin-top: 18px;
@@ -3786,6 +3902,18 @@ td.time {
   .live-card {
     padding: 14px;
     gap: 8px;
+  }
+  .station-stats {
+    display: none;
+  }
+  .race-glance {
+    padding: 10px 12px;
+    gap: 4px 8px;
+  }
+  .race-glance .china-line {
+    gap: 4px;
+    padding-top: 6px;
+    margin-top: 1px;
   }
   .cd-lg {
     font-size: 1.8rem;

@@ -7,6 +7,7 @@ import tempfile
 import unittest
 from datetime import datetime, timezone
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tools'))
@@ -132,6 +133,61 @@ class ScheduleSyncTests(unittest.TestCase):
         )
         with self.assertRaisesRegex(ValueError, 'Partial'):
             sync_schedule.validate([first, final], station)
+
+    def test_dynamic_schedule_during_racing_only_moves_matching_future_rows(self):
+        station = stations.get('beijing')
+        path = stations.schedule_path(station['id'], self.dir)
+        course = sync_schedule.read(stations.schedule_path(station['id']))
+        detailed = [
+            *course[:-1],
+            dict(course[-1], group='B'),
+            dict(course[-1], group='A', time='17:24'),
+        ]
+        sync_schedule.write(detailed, path)
+        changed = {
+            ('2026-12-06', '10:24'): '10:36',  # already started
+            ('2026-12-06', '10:44'): '10:48',  # safely in the future
+            ('2026-12-06', '11:17'): '10:39',  # would be moved into the past
+            ('2026-12-06', '17:19'): '17:26',  # combined Finals: no exact A/B match
+        }
+        times, payload = [], []
+        for row in course:
+            date, time = row['date'], changed.get((row['date'], row['time']), row['time'])
+            local = datetime.fromisoformat(f'{date}T{time}').replace(tzinfo=ZoneInfo(station['timezone']))
+            times.append(local.astimezone(timezone.utc).isoformat())
+            gender = GENDERS[row['gender']]
+            title = f'{gender} {row["distance"]} m' + (' Relay' if row['kind'] == 'R' else '')
+            stage = 'Finals' if row['round'] == 'F' else ROUNDS[row['round']]
+            if row['session'] == 'R':
+                stage = 'Rep. ' + stage
+            payload.append(dict(start_time=times[-1], event_schedule_title=title, round_information=stage))
+        payload.sort(key=lambda item: item['start_time'])
+        now = datetime(2026, 12, 6, 2, 40, tzinfo=timezone.utc)
+        html = '<p>Beijing / CHN</p><p>04.12-06.12, 2026</p><a href="?tab=schedule_16202">Schedule</a><p>loading_schedule</p>'
+        api_url = 'https://front-api.isu.org/events/getschedule/isu-short-track-world-tour-5-beijing'
+        requests = []
+
+        def fetch(url):
+            requests.append(url)
+            return (
+                json.dumps(dict(data=dict(discipline=dict(discipline_id=3), value=payload))) if url == api_url else html
+            )
+
+        meta = {}
+        action, changes = sync_schedule.sync_station(station, fetch, now, self.dir, meta)
+        self.assertEqual(requests, [stations.page_url(station, 'schedule'), api_url])
+        self.assertEqual(action, 'times')
+        self.assertEqual([change[1:] for change in changes], [('10:44', '10:48')])
+        self.assertEqual(
+            sync_schedule.read(path),
+            [dict(r, time='10:48') if (r['date'], r['time']) == ('2026-12-06', '10:44') else r for r in detailed],
+        )
+        self.assertIn('future round', meta['beijing']['notes'])
+        stored = path.read_text(encoding='utf-8')
+        payload.pop()
+        with self.assertRaisesRegex(ValueError, 'Partial'):
+            sync_schedule.sync_station(station, fetch, now, self.dir, meta)
+        self.assertEqual(path.read_text(encoding='utf-8'), stored)
 
     def test_shanghai_schedule_keeps_beijing_clock_on_last_evening(self):
         item = dict(

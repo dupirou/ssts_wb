@@ -366,7 +366,9 @@ def export(out, config, source=None):
     for ordinal, station in enumerate(config['stations'], 1):
         path = source / (station['id'] + '.json')
         if not path.exists():
-            break
+            # An accepted later C98P carries every earlier station column.
+            # Missing referee decisions are a detail gap, not a season-total gap.
+            continue
         value = json.loads(path.read_text(encoding='utf-8'))
         if (
             value.get('schema_version') != 1
@@ -442,6 +444,7 @@ def export(out, config, source=None):
                     details=details,
                 )
             )
+    covered_events = {event_id for event_id, _ in verified_stations}
     summary = dict(
         schema_version=1,
         season=config['season'],
@@ -449,6 +452,11 @@ def export(out, config, source=None):
         completed_events=latest['completed_events'] if latest else 0,
         source_url=latest['source_url'] if latest else None,
         excluded_codes=latest['excluded_codes'] if latest else [],
+        detail_missing_event_ids=[
+            station['id']
+            for station in config['stations'][: latest['completed_events'] if latest else 0]
+            if station['id'] not in covered_events
+        ],
         items=sorted(entries, key=lambda row: (-row['total'], row['country'], row['name'])),
     )
     (folder / 'index.json').write_text(

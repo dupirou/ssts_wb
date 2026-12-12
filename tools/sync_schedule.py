@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""Conservative ISU HTML schedule checker for every station: reject partial or garbled programmes.
+"""Conservative ISU schedule checker for every station: reject partial or garbled programmes.
 
 A station's programme is recorded the first time ISU publishes a complete one (every World Tour
 discipline reaches its Final A, all on the station's own dates, in time order). Before racing
 starts ISU may still restructure the tentative programme and the new one replaces it whole; once
 racing has started only time changes are accepted, and more than ten at once need manual review.
+A dynamic API refresh may update exact future round matches without replacing the detailed programme.
 """
 
 import argparse
@@ -14,7 +15,7 @@ import json
 import re
 import sys
 import traceback
-from datetime import datetime
+from datetime import datetime, timezone
 from zoneinfo import ZoneInfo
 from pathlib import Path
 from urllib.parse import urljoin
@@ -168,6 +169,41 @@ def merge(found, old, station, now):
     return 'times', [{**b, 'time': a['time']} for a, b in zip(found, old)], changes
 
 
+def merge_future_api_times(found, old, station, now):
+    """Overlay only future exact row matches onto the accepted programme.
+
+    A combined Finals row cannot move individual Final A/B rows. A start time
+    already passed on either side is not a safe future change; retrospective
+    results and manually verified actual times are a separate concern.
+    """
+
+    def key(row):
+        return tuple(row[k] for k in IDENTITY)
+
+    tz = ZoneInfo(station['timezone'])
+    utc_now = now.astimezone(timezone.utc)
+
+    def is_future(row):
+        start = datetime.fromisoformat(f'{row["date"]}T{row["time"]}').replace(tzinfo=tz)
+        # At a DST fold both interpretations must still be future.
+        return start.astimezone(timezone.utc) > utc_now and start.replace(fold=1).astimezone(timezone.utc) > utc_now
+
+    by_key = {key(r): r for r in found}
+    rows, changes = [], []
+    for n, before in enumerate(old, 1):
+        after = by_key.get(key(before))
+        if after and before['time'] != after['time'] and is_future(before) and is_future(after):
+            changes.append((n, before['time'], after['time']))
+            rows.append(dict(before, time=after['time']))
+        else:
+            rows.append(before)
+    if not changes:
+        return 'unchanged', None, []
+    if len(changes) > MAX_TIME_CHANGES:
+        raise ValueError('Large change requires manual approval')
+    return 'times', validate(rows, station), changes
+
+
 def write(rows, path):
     buffer = io.StringIO(newline='')
     writer = csv.DictWriter(buffer, fieldnames=FIELDS, lineterminator='\n')
@@ -256,13 +292,13 @@ def sync_station(station, fetcher=fetch, now=None, directory=stations.SCHEDULES,
         raise ValueError("ISU page is not labelled with the station's city and dates")
     found = parse_text(text, station)
     path = stations.schedule_path(station['id'], directory)
+    previous = read(path)
     source = 'official_isu_schedule_html'
     if not found and 'loading_schedule' in text:
-        previous = read(path)
-        # Do not replace a more detailed timetable or retrospectively move raced rounds.
-        if previous and (
-            now >= stations.local_start(station)
-            or (meta.get(station['id']) or {}).get('source') != 'official_isu_schedule_api'
+        if (
+            previous
+            and now < stations.local_start(station)
+            and (meta.get(station['id']) or {}).get('source') != 'official_isu_schedule_api'
         ):
             return 'live', []
         if re.search(rf'[?&]tab=schedule_{station["isu"]["event_id"]}\b', html):
@@ -275,7 +311,12 @@ def sync_station(station, fetcher=fetch, now=None, directory=stations.SCHEDULES,
         if re.search(rf'[?&]tab=schedule_{station["isu"]["event_id"]}\b', fetcher(stations.page_url(station))):
             raise ValueError('Schedule tab is published but no programme rows could be read')
         return 'not_published', []
-    action, rows, changes = merge(validate(found, station), read(path), station, now)
+    found = validate(found, station)
+    during_race_api = source == 'official_isu_schedule_api' and previous and now >= stations.local_start(station)
+    if during_race_api:
+        action, rows, changes = merge_future_api_times(found, previous, station, now)
+    else:
+        action, rows, changes = merge(found, previous, station, now)
     if rows is not None:
         write(rows, path)
     stamp = now.isoformat()
@@ -286,7 +327,11 @@ def sync_station(station, fetcher=fetch, now=None, directory=stations.SCHEDULES,
             'last_successful_schedule_check_utc': stamp,
             'source': source,
             'source_url': url,
-            'notes': "Full programme verification passed: every discipline reaches its finals on the station's dates.",
+            'notes': (
+                'Official live programme checked; only exact future round times may change.'
+                if during_race_api
+                else "Full programme verification passed: every discipline reaches its finals on the station's dates."
+            ),
         }
     return action, changes
 

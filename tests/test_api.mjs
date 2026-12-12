@@ -13,10 +13,10 @@ const snapshot = {entries:dataset([entry]), rankings:dataset([]), rounds:dataset
   heat('1','official_results',[person('CHN',{code:'PEN', infringement_code:null}), person('HKG')]),
   heat('2','official_start_list',[person('CHN')]),
 ])};
-function envFor(obj = snapshot) {
+function envFor(obj = snapshot, archived = false) {
   return {ASSETS:{async fetch(request) {
     const path = new URL(typeof request === 'string' ? request : request.url || request).pathname;
-    if (path.endsWith('/index.json')) return Response.json({schema_version:1, events:[{id:'vancouver'}]});
+    if (path.endsWith('/index.json')) return Response.json({schema_version:1, events:[{id:'vancouver', archived}]});
     for (const kind of ['entries','rounds','rankings']) {
       if (path === `/data/competitions/vancouver/${kind}.json`) return Response.json(obj[kind]);
     }
@@ -38,6 +38,17 @@ test('round filter selects matching heats and retains opponents', async () => {
   const result = await (await request('/api/v1/events/vancouver/rounds?country=HKG')).json();
   assert.equal(result.total,1);
   assert.equal(result.items[0].participants.length,2);
+});
+test('AIN2 is a valid ISU code for filtering races and results', async () => {
+  const obj = structuredClone(snapshot);
+  obj.rounds.items[0].participants.push(person('AIN2'));
+  const rounds = await (await request('/api/v1/events/vancouver/rounds?country=AIN2',envFor(obj))).json();
+  assert.equal(rounds.total,1);
+  assert.equal(rounds.items[0].participants.length,3);
+  const results = await (await request('/api/v1/events/vancouver/results?country=AIN2',envFor(obj))).json();
+  assert.equal(results.total,1);
+  assert.equal(results.items[0].country,'AIN2');
+  assert.equal((await request('/api/v1/events/vancouver/results?country=CN2',envFor(obj))).status,400);
 });
 test('results exclude start lists; penalties exclude nonpenalized opponents', async () => {
   const result = await (await request('/api/v1/events/vancouver/results')).json();
@@ -69,6 +80,19 @@ test('upstream failure serves previous snapshot with stale flag', async () => {
   assert.equal(result.total,1);
   const broken = {ASSETS:{fetch:async()=>new Response('missing',{status:404})}};
   assert.equal((await request('/api/v1/events',broken)).status,503);
+});
+test('a verified archived event is not stale by age and uses its own check date', async () => {
+  const obj = structuredClone(snapshot);
+  obj.rounds.checked_at = '2026-10-31T00:00:00Z';
+  const env = envFor(obj, true);
+  let reads = 0;
+  env.SYNC_HEALTH_KV = {get:async () => {reads++;return {checked_at:new Date().toISOString()};}};
+  const result = await (await request('/api/v1/events/vancouver/rounds',env)).json();
+  assert.equal(result.archived,true);
+  assert.equal(result.checked_at,obj.rounds.checked_at);
+  assert.equal(result.stale,false);
+  assert.equal(result.freshness_degraded,false);
+  assert.equal(reads,0);
 });
 test('built real snapshot and unconfigured event empty states are served', async () => {
   const realEnv = {ASSETS:{async fetch(request) {
@@ -133,14 +157,16 @@ test('race-window cron: 10-min syncs around sessions, hourly between them, none 
   };
   try {
     await run('t0k', '2026-10-24T18:00:00Z');
+    await run('t0k', '2026-10-24T18:10:00Z');
     await run('t0k', '2026-10-24T13:10:00Z');
     await run('t0k', '2026-11-10T18:00:00Z');
     await run(undefined, '2026-10-24T18:00:00Z');
   } finally { globalThis.fetch = realFetch; }
-  assert.equal(calls.length, 1);
+  assert.equal(calls.length, 2);
   assert.equal(calls[0].url, 'https://api.github.com/repos/dupirou/ssts_wb/actions/workflows/sync.yml/dispatches');
   assert.equal(calls[0].init.headers.Authorization, 'Bearer t0k');
   assert.deepEqual(JSON.parse(calls[0].init.body), {ref:'main', inputs:{sync_decision:'session'}});
+  assert.deepEqual(JSON.parse(calls[1].init.body), {ref:'main', inputs:{sync_decision:'session', slow_sources:'skip'}});
 });
 
 
