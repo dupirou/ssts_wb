@@ -48,6 +48,10 @@ test('generated coefficients and prior are aligned with their named inputs and d
   assert.equal(checkpointBefore(date).through, parameters.baseThrough);
   assert.equal(checkpointBefore('2026-10-30').through, '2026-10-25');
   assert.equal(checkpointBefore('2026-11-20').through, '2026-11-14');
+  assert.equal(checkpointBefore('2026-11-27').through, '2026-11-22');
+  assert.equal(checkpointBefore('2026-12-04').through, '2026-11-29');
+  // Future dates may gain additional checkpoints as new events finish.
+  assert.equal(checkpointBefore('2026-12-07').through, '2026-12-06');
 });
 
 test('official-only splits, ID and time validation, isolated seasons and checkpoint copy-on-write', () => {

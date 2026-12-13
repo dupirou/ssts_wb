@@ -45,25 +45,35 @@ if (values.json || values.details) {
   console.log(JSON.stringify(scores, null, 2));
 } else {
   const show = s => s.slots ? s.hits + '/' + s.slots + ' (' + (100 * s.accuracy).toFixed(2) + '%)' : '—';
+  // Use the same K throughout the station, development and China tables.
+  // --audit-draws prioritizes the plan recorded before the draw was raced.
+  const primary = scores.draws?.lastKnownRule ?? scores;
   const rows = [];
-  for (const scope of [...Object.keys(through), 'development', 'evaluation', 'overall']) {
-    const [old, next] = [scores.v2, scores.current].map(v => v[scope] ?? v.stations[scope]);
-    if (!next.all.slots) continue;
+  const row = (scope, old, next) => {
+    if (!next.all.slots) return;
     rows.push({ scope, directV2: show(old.direct), direct: show(next.direct), podiumV2: show(old.podium),
       podium: show(next.podium), combinedV2: show(old.all), combined: show(next.all) });
+  };
+  console.log(scores.draws ? 'Last known pre-race K with schedule fallback' : 'Stored schedule K');
+  for (const scope of [...Object.keys(through), 'development', 'evaluation', 'overall']) {
+    row(scope, ...[primary.v2, primary.current].map(v => v[scope] ?? v.stations[scope]));
   }
   if (scores.draws) {
-    for (const scope of ['lastKnownRule','verified']) {
-      const { v2, current } = scores.draws[scope];
-      rows.push({ scope, directV2: show(v2.overall.direct), direct: show(current.overall.direct),
-        podiumV2: show(v2.overall.podium), podium: show(current.overall.podium),
-        combinedV2: show(v2.overall.all), combined: show(current.overall.all) });
-    }
+    row('storedSchedule', scores.v2.overall, scores.current.overall);
+    const { v2, current } = scores.draws.verified;
+    row('verifiedDraws', v2.overall, current.overall);
+    row('verifiedEvaluation', v2.evaluation, current.evaluation);
   }
   console.table(rows);
-  console.table([scores.v2, scores.current].map((data, i) => {
-    const c = data.overall.china.direct;
-    return { model: i ? 'current' : 'V2', startsCHN: c.starts, actual: c.actual, picked: c.picked,
-      hits: c.hits, missed: c.missed, falsePicks: c.falsePicks, brier: c.brier?.toFixed(4) };
-  }));
+  const china = [];
+  for (const scope of ['overall', 'evaluation']) {
+    for (const [model, data] of [['V2', primary.v2], ['current', primary.current]]) {
+      const direct = data[scope].china.direct;
+      for (const [sample, c] of [['all',direct], ['newToDistance',direct.newToDistance], ['returning',direct.returning]]) {
+        if (c.starts) china.push({ scope, model, sample, startsCHN: c.starts, actual: c.actual,
+          picked: c.picked, hits: c.hits, missed: c.missed, falsePicks: c.falsePicks, brier: c.brier.toFixed(4) });
+      }
+    }
+  }
+  console.table(china);
 }

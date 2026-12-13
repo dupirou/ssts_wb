@@ -2,8 +2,8 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 
 import { forecastRound, roundForecast } from '../src/private-analysis.mjs';
-import { requiredAsset } from '../tools/forecast-data.mjs';
-import { seasonRounds, scoreRound } from '../tools/prediction/replay.mjs';
+import { readAsset, requiredAsset } from '../tools/forecast-data.mjs';
+import { seasonRounds, scoreRound, startList } from '../tools/prediction/replay.mjs';
 import { paired, summary } from '../tools/prediction/report.mjs';
 import parameters from '../src/prediction/slot-parameters.mjs';
 
@@ -104,4 +104,44 @@ test('the private fallback revalidates a changed lineup, a new schedule and a ne
   assert.equal(updated.people[0].wins, 1);
   assert.notEqual(updated.people[0].direct, redraw.people[0].direct);
   assert.deepEqual(await predict(), updated);
+});
+
+test('a new meet uses the completed Beijing fit and keeps direct and medal probabilities independent of list order', async () => {
+  const calendar = await requiredAsset('/data/calendar.json');
+  const state = await requiredAsset('/data/prediction_state.json');
+  const previous = calendar.stations.filter(s => s.date_end <= '2026-12-06');
+  const sets = await Promise.all(previous.map(s => requiredAsset('/data/competitions/' + s.id + '/rounds.json')));
+  const beijing = sets[previous.findIndex(s => s.id === 'beijing')];
+  // Reuse a real field in a synthetic later meet. No result, split or rank travels with it.
+  const source = beijing.items.find(h => h.format === 'individual' && h.group === 'A' &&
+    h.distance_m === 1500 && h.gender === 'women');
+  const today = '2026-12-08';
+  const station = { id: 'test-next', date_start: today, date_end: today };
+  const stations = [...previous, station];
+  const heat = startList(source, Date.parse(today + 'T15:00:00Z'));
+  const stale = { ...parameters, checkpoints: parameters.checkpoints.filter(c => c.through < '2026-12-06') };
+  for (const final of [false, true]) {
+    const round = final ? 'final' : 'heats';
+    const key = today + (final ? '/main/women/1500/final/-' : '/qualifying/women/1500/heats/-');
+    const entry = { round_key: key, qualification: final ? null : { code: '4Q' } };
+    const optional = path => path === '/data/test-next.json' ? { entries: [entry] } : readAsset(path);
+    async function predict(participants, slotModel) {
+      const next = { ...heat, participants, id: 'next', local_date: today, round_key: key, round,
+        round_label: final ? 'Finals' : 'Heats', group: final ? 'A' : null };
+      const context = { calendar, state, stations, sets: [...sets, { items: [next] }], optional,
+        read: requiredAsset, today, slotModel };
+      const [group] = await forecastRound(context, 'women', 1500, key);
+      assert.ok(group.people.every(p => p.starts > 0));
+      return new Map(group.people.map(p => [p.id, final ? p.medals.reduce((a,b) => a+b,0) : p.direct]));
+    }
+    const live = await predict(heat.participants);
+    const reversed = await predict(heat.participants.slice().reverse());
+    const old = await predict(heat.participants, stale);
+    assert.equal(live.size, heat.participants.length);
+    assert.ok([...live].some(([id, p]) => Math.abs(p - old.get(id)) > 1e-6));
+    for (const [id, p] of live) {
+      assert.ok(p > 0 && p <= 1);
+      assert.ok(Math.abs(p - reversed.get(id)) < 1e-12);
+    }
+  }
 });
