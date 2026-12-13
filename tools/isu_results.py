@@ -48,18 +48,25 @@ def integer(value):
     return int(value)
 
 
-def last_four_seconds(person):
+def verified_laps(person, distance_m):
+    """Keep only complete, ordered individual splits matching the official finish."""
     total = parse_time_seconds(person.get('final_result'))
     laps = person.get('lap') or []
-    if not total or not isinstance(laps, list) or len(laps) != 14:
+    count = {500: 5, 1000: 9, 1500: 14}.get(distance_m)
+    if not total or not isinstance(laps, list) or len(laps) != count:
         return None
     numbers = {str(row.get('LapNumber')) for row in laps if isinstance(row, dict)}
-    if numbers != {str(i) for i in range(1, 15)}:
+    if numbers != {str(i) for i in range(1, count + 1)}:
         return None
     _, times = extract_laps(laps)
     if not times or min(times) <= 0 or abs(sum(times) - total) >= 0.25:
         return None
-    return round(sum(times[-4:]), 3)
+    return times
+
+
+def last_four_seconds(person):
+    times = verified_laps(person, 1500)
+    return round(sum(times[-4:]), 3) if times else None
 
 
 def heat_items(heats, event, round_meta, source_url, schedule=()):
@@ -118,8 +125,13 @@ def heat_items(heats, event, round_meta, source_url, schedule=()):
                     **({'members': team_members(person, country, disc['gender'])} if relay else {}),
                 )
             )
-            if not relay and disc['distance_m'] == 1500:
-                members[-1]['last_four_seconds'] = last_four_seconds(person)
+            if not relay:
+                official = (heat.get('result_status') or '').lower() == 'official'
+                splits = verified_laps(person, disc['distance_m']) if official else None
+                if splits:
+                    members[-1]['lap_times_s'] = splits
+                if disc['distance_m'] == 1500:
+                    members[-1]['last_four_seconds'] = round(sum(splits[-4:]), 3) if splits else None
         if len({m['athlete_id'] for m in members}) != len(members):
             raise ValueError('Duplicate competitor in official heat')
         label = heat.get('name', '')

@@ -13,7 +13,7 @@
  * - Strict probability conservation and <200ms latency at N=10,000
  */
 
-import { predictHeat } from './plackett-luce.mjs';
+import { finishDistribution, predictHeat } from './plackett-luce.mjs';
 
 const LUT_SIZE = 65536;
 const LUT_MASK = LUT_SIZE - 1;
@@ -127,6 +127,7 @@ export function simulateRound(roundInput, options = {}) {
     iterations = 10000,
     seed = 20261119,
     includeWhatIfClean = true,
+    exactPlaces = false,
   } = options;
 
   const allHeats = roundInput.heats || [];
@@ -419,7 +420,51 @@ export function simulateRound(roundInput, options = {}) {
     };
   }
 
-  const mainRes = runPass(true, iterations, seed);
+  // Cross-heat time qualification still needs simulation. Finish positions
+  // and direct slots are independent of that comparison and its random seed.
+  const exact = new Map();
+  if (exactPlaces) {
+    for (const { active, outHeatIdx, bigQ } of pendingHeats) {
+      if (!active.length || active.length > 12) continue;
+      const base = outStart[outHeatIdx];
+      exact.set(outHeatIdx, finishDistribution(
+        active.map((_, i) => pScores[base + i]),
+        active.map((_, i) => pInc[base + i]),
+        Math.max(3, bigQ, smallQFromPlace)
+      ));
+    }
+  }
+  const simulate = needSmallQ || exact.size !== numPending;
+  const mainRes = runPass(true, simulate ? iterations : 0, seed);
+  function boundTimeSlots(result, draws, clean) {
+    // The estimated q mass cannot exceed the exact chance of occupying the
+    // eligible position. Redistribute only sampling overflow, up to capacity.
+    let excess = 0, room = 0;
+    const capacity = new Float64Array(totalOutSkaters);
+    for (const [h, distribution] of exact) {
+      const { ranked } = clean ? finishDistribution(
+        outHeatMeta[h].active.map(p => p.s_score ?? 0),
+        new Array(outLen[h]).fill(0),
+        smallQFromPlace
+      ) : distribution;
+      ranked.forEach((ranks, i) => {
+        const slot = outStart[h] + i;
+        const maxCount = (ranks[smallQFromPlace - 1] ?? 0) * draws;
+        const overflow = result.outSmallQ[slot] - maxCount;
+        if (overflow > 0) {
+          excess += overflow;
+          result.outSmallQ[slot] = maxCount;
+        } else {
+          capacity[slot] = -overflow;
+          room -= overflow;
+        }
+      });
+    }
+    if (excess && room) {
+      const share = Math.min(1, excess / room);
+      for (let i = 0; i < capacity.length; i++) result.outSmallQ[i] += share * capacity[i];
+    }
+  }
 
   // For What-If clean race: exact analytical Plackett-Luce for 1st/Big-Q/expected_place
   // plus a fast clean Small-q pass when Small-q is active.
@@ -428,6 +473,11 @@ export function simulateRound(roundInput, options = {}) {
     includeWhatIfClean && needSmallQ
       ? runPass(false, cleanSmallQIters, seed ^ 0x9e3779b9)
       : null;
+
+  if (needSmallQ && exact.size) {
+    boundTimeSlots(mainRes, iterations, false);
+    if (cleanRes) boundTimeSlots(cleanRes, cleanSmallQIters, true);
+  }
 
   const analyticalCleanByHeat = new Map();
   if (includeWhatIfClean) {
@@ -496,16 +546,21 @@ export function simulateRound(roundInput, options = {}) {
       if (delta > pace.sigmaHeat / 2) paceLabel = 'slow';
     }
     const cleanPL = analyticalCleanByHeat.get(hIdx) || null;
+    const distribution = exact.get(hIdx);
 
     const people = meta.active.map((p, i) => {
       const sl = base + i;
-      const pFirst = mainRes.outFirst[sl] / wTrials;
-      const pBigQ = mainRes.outBigQ[sl] / iterations;
+      const ranks = distribution?.ranked[i];
+      const pFirst = ranks ? Math.min(1, ranks[0] / distribution.anyFinisher) : mainRes.outFirst[sl] / wTrials;
+      const pBigQ = ranks
+        ? Math.min(1, ranks.slice(0, meta.heat.big_q ?? bigQDefault).reduce((a, b) => a + b, 0))
+        : mainRes.outBigQ[sl] / iterations;
       const pSmallQ = mainRes.outSmallQ[sl] / iterations;
-      const pPenVal = mainRes.outPen[sl] / iterations;
-      const pDnfVal = mainRes.outDnf[sl] / iterations;
+      const pPenVal = ranks ? Math.min(pInc[sl], pPen[sl]) : mainRes.outPen[sl] / iterations;
+      const pDnfVal = ranks ? pInc[sl] - pPenVal : mainRes.outDnf[sl] / iterations;
       const pIncVal = pPenVal + pDnfVal;
-      const expPlace = mainRes.outRankCnt[sl] > 0 ? mainRes.outRankSum[sl] / mainRes.outRankCnt[sl] : n;
+      const expPlace = distribution?.expected[i] ??
+        (mainRes.outRankCnt[sl] > 0 ? mainRes.outRankSum[sl] / mainRes.outRankCnt[sl] : n);
 
       let whatIfClean = null;
       if (cleanPL) {
@@ -524,7 +579,8 @@ export function simulateRound(roundInput, options = {}) {
       return {
         athlete_id: p.athlete_id,
         p_first: pFirst,
-        podium: [mainRes.outFirst[sl], mainRes.outSecond[sl], mainRes.outThird[sl]].map(count => count / iterations),
+        podium: ranks ? [ranks[0], ranks[1] ?? 0, ranks[2] ?? 0]
+          : [mainRes.outFirst[sl], mainRes.outSecond[sl], mainRes.outThird[sl]].map(count => count / iterations),
         p_big_q: pBigQ,
         p_small_q: pSmallQ,
         p_total_advance: pBigQ + pSmallQ,

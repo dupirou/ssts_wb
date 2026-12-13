@@ -109,9 +109,13 @@ export function conservativeSkill(mu, sigma, c = DEFAULT_RATING_CONFIG.conservat
 // An unqualified AIN code alone does not identify a federation.
 const russianNeutralIds = new Set(['skr-4639', 'skr-20498', 'skr-20499', 'skr-20500', 'skr-20501']);
 
-function federationKey(country, athleteId, gender, distanceM) {
+export function federationCode(country, athleteId) {
   const russian = country === 'AIN2' || (country === 'AIN' && russianNeutralIds.has(athleteId));
-  return `${russian ? 'RUS' : country}:${gender}:${distanceM}`;
+  return russian ? 'RUS' : country;
+}
+
+function federationKey(country, athleteId, gender, distanceM) {
+  return `${federationCode(country, athleteId)}:${gender}:${distanceM}`;
 }
 
 export class DynamicRatingEngine {

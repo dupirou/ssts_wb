@@ -146,6 +146,43 @@ class ReuseTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'Duplicate competitor'):
             api.heat_items([heat], event, meta, CONFIG['results_url'] + '&type=11&round=21')
 
+    def test_lap_supplement_only_uses_verified_complete_official_splits(self):
+        for distance, count, total in [(500, 5, '45.000'), (1000, 9, '1:21.000'), (1500, 14, '2:06.000')]:
+            laps = [dict(LapNumber=str(i), LapTime='9.000') for i in range(count, 0, -1)]
+            skater = dict(person('Ann TEST', 1, 101), final_rank='1', final_result=total, lap=laps)
+            with self.subTest(distance=distance):
+                self.assertEqual(api.verified_laps(skater, distance), [9.0] * count)
+                for invalid in [
+                    laps[:-1],
+                    laps[:1] * count,
+                    [None] + laps[1:],
+                    [dict(laps[0], LapTime='0.000')] + laps[1:],
+                    [dict(laps[0], LapTime='bad')] + laps[1:],
+                    [dict(laps[0], LapTime='9.250')] + laps[1:],
+                ]:
+                    self.assertIsNone(api.verified_laps(dict(skater, lap=invalid), distance))
+                self.assertIsNone(api.verified_laps(dict(skater, final_result='DNF'), distance))
+                heat = dict(
+                    event_result_id=11,
+                    event_result_round_id=21,
+                    event_result_round_heats_id=210,
+                    name='Heat 1',
+                    result_status='Official',
+                    event_result_round_heats_competitors=[skater],
+                )
+                event = dict(EVENT, name=f'Women {distance} m')
+                meta = dict(event_result_round_id=21, name='Heats')
+                result = api.heat_items([heat], event, meta, SOURCE)[0]['participants'][0]
+                self.assertEqual(result['lap_times_s'], [9.0] * count)
+                if distance == 1500:
+                    self.assertEqual(result['last_four_seconds'], 36.0)
+                # Even a full set of splits cannot turn a start list into a result.
+                heat['result_status'] = 'Start List'
+                skater['final_rank'] = None
+                pending = api.heat_items([heat], event, meta, SOURCE)[0]['participants'][0]
+                self.assertNotIn('lap_times_s', pending)
+                self.assertIsNone(pending.get('last_four_seconds'))
+
     def test_1500_closing_split_is_validated_and_old_round_is_refetched_once(self):
         skater = dict(person('Ann TEST', 1, 101), final_rank='1', final_result='2:16.000')
         skater['lap'] = [dict(LapNumber=str(i), LapTime='9.000' if i > 10 else '10.000') for i in range(14, 0, -1)]

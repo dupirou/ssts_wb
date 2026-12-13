@@ -1,0 +1,107 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+
+import { forecastRound, roundForecast } from '../src/private-analysis.mjs';
+import { requiredAsset } from '../tools/forecast-data.mjs';
+import { seasonRounds, scoreRound } from '../tools/prediction/replay.mjs';
+import { paired, summary } from '../tools/prediction/report.mjs';
+import parameters from '../src/prediction/slot-parameters.mjs';
+
+const key = '2026-10-31/main/men/500/quarterfinal/-';
+
+test('a real replay is invariant to later results, target results and checkpoints unavailable at the draw', async () => {
+  let trial;
+  for await (const round of seasonRounds({ until: '2026-10-31' })) {
+    if (round.key === key) { trial = round; break; }
+  }
+  assert.ok(trial);
+  const { context, cutoff, results } = trial;
+  const predict = data => forecastRound(data, 'men', 500, key);
+  const clean = await predict(context);
+  const scores = scoreRound(trial, clean);
+  assert.equal(scores.length, 4);
+  assert.equal(summary(scores, context.state).direct.slots, 8);
+  assert.equal(summary(scores, context.state).auxiliary.plannedSmallQ, 2);
+
+  const station = structuredClone(context.sets.at(-1));
+  const pending = station.items.filter(h => h.round_key === key);
+  assert.equal(pending.length, results.length);
+  for (const h of station.items) {
+    if (h.round_key !== key) {
+      assert.ok(Date.parse(h.source_start) < cutoff);
+      continue;
+    }
+    for (const p of h.participants) {
+      assert.equal(p.rank, undefined);
+      assert.equal(p.result, undefined);
+      assert.equal(p.qualification, undefined);
+      Object.assign(p, { rank: 1, result: '00.001', qualification: 'ADV', penalty: { code: 'YC' },
+        lap_times_s: [1,1,1,1,1], last_four_seconds: 4, opening_split_seconds: 1 });
+    }
+  }
+  const original = await requiredAsset('/data/competitions/montreal/rounds.json');
+  const future = original.items.filter(h => h.local_date > '2026-10-31' &&
+    h.gender === 'men' && h.format === 'individual');
+  assert.ok(future.length);
+  station.items.push(...future);
+  const slotModel = { ...parameters,
+    checkpoints: parameters.checkpoints.map(c => c.through < '2026-10-30' ? c : { through: c.through }) };
+  const changed = await predict({ ...context, sets: [...context.sets.slice(0,-1),station], slotModel });
+  assert.deepEqual(changed, clean);
+  const comparison = paired(scores, scoreRound(trial, changed), 50);
+  assert.deepEqual(comparison, { gains: 0, losses: 0, delta: 0, interval95: [0,0] });
+  const mismatched = structuredClone(scores);
+  mismatched[0].rows[0].id += '-swapped';
+  assert.throws(() => paired(scores, mismatched), /Unpaired/);
+});
+
+test('the private fallback revalidates a changed lineup, a new schedule and a newly official race', async () => {
+  const today = '2026-10-23';
+  const roundKey = today + '/qualifying/women/500/heats/-';
+  const now = Date.parse(today + 'T12:00:00Z');
+  const station = { id: 'vancouver', date_start: today, date_end: '2026-10-25' };
+  const participants = ['Alpha','Bravo','Charlie','Delta','Echo'].map((name,i) => ({
+    name, country: 'CHN', athlete_id: name, starting_position: i + 1,
+  }));
+  const heat = {
+    id: 'demo', round_key: roundKey, local_date: today, source_start: today + 'T19:30:00Z',
+    round: 'heats', round_label: 'Heats', format: 'individual', heat_number: 1,
+    evidence: 'official_start_list', participants, gender: 'women', distance_m: 500,
+  };
+  const items = [heat];
+  const files = {
+    '/data/calendar.json': { season: '2026/27', stations: [station] },
+    '/data/prediction_state.json': { through_timestamp_utc: parameters.baseThrough + 'T00:00:00Z' },
+    '/data/competitions/vancouver/rounds.json': { items },
+  };
+  const env = { ASSETS: { fetch: async url => files[url.pathname] ? Response.json(files[url.pathname]) :
+    new Response('', { status: 404 }) } };
+  const predict = async () => (await roundForecast(env, null, 'women', 500, roundKey, now))[0];
+  const unknown = await predict();
+  assert.equal(unknown.people[0].direct, null);
+  assert.deepEqual(await predict(), unknown);
+  files['/data/vancouver.json'] = { entries: [{ round_key: roundKey, qualification: { code: '4Q' } }] };
+  const published = await predict();
+  assert.equal(published.qualificationRule.big_q, 4);
+  assert.ok(published.people[0].direct > 0);
+  assert.deepEqual(await predict(), published);
+  const [first, last] = [participants[0], participants.at(-1)];
+  [first.starting_position, last.starting_position] = [last.starting_position, first.starting_position];
+  const redraw = await predict();
+  assert.equal(redraw.people[0].lane, 5);
+  assert.notEqual(redraw.people[0].direct, published.people[0].direct);
+  const earlier = {
+    ...heat, round: 'preliminaries', round_label: 'Preliminaries', id: 'earlier',
+    round_key: today + '/qualifying/women/500/preliminaries/-', source_start: today + 'T17:00:00Z',
+    evidence: 'official_results', result_status: 'Provisional',
+    participants: participants.map((p,i) => ({ ...p, rank: i+1, result: (43+i) + '.000', qualification: i ? '' : 'Q' })),
+  };
+  items.push(earlier);
+  assert.deepEqual(await predict(), redraw);
+  earlier.result_status = 'Official';
+  const updated = await predict();
+  assert.equal(updated.people[0].starts, 1);
+  assert.equal(updated.people[0].wins, 1);
+  assert.notEqual(updated.people[0].direct, redraw.people[0].direct);
+  assert.deepEqual(await predict(), updated);
+});

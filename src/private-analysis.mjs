@@ -2,7 +2,7 @@ import historical from './historical-heats.mjs';
 import women1000 from './historical-women-1000.mjs';
 import chinaHistory from './china-history.mjs';
 import { sprintModel } from './sprint-model.mjs';
-import openingSplitsMap from './opening-splits.mjs';
+import { athlete, key, normalizeLiveHeatRows, parseQualificationRule } from './prediction/live-heat.mjs';
 import { DynamicRatingEngine, V15_RATING_CONFIG } from './prediction/rating.mjs';
 import {
   OpeningSplitTracker,
@@ -13,25 +13,14 @@ import { PaceTracker } from './prediction/pace-model.mjs';
 import { IncidentRiskModel } from './prediction/incident-model.mjs';
 import { previousRoundForm, withinHeatForm, advanceFormWeight } from './prediction/advance-form.mjs';
 import { simulateRound } from './prediction/monte-carlo.mjs';
+import { slotContext } from './prediction/slot-context.mjs';
+import { slotScores } from './prediction/slot-features.mjs';
 import {
   explainHeat,
   recordCleanHeatH2H,
 } from './prediction/explainer.mjs';
 
-export const key = (name, country) =>
-  country +
-  ':' +
-  name
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .toUpperCase()
-    .replace(/['’]/g, '')
-    .split(/[^A-Z]+/)
-    .filter(Boolean)
-    .sort()
-    .join('-');
-
-const athlete = (p) => key(p.name_latin || p.name, p.country);
+export { key };
 
 // Regularized Plackett–Luce scores over ordered finishers. An unseen skater starts at zero.
 export function ratings(races, standings = []) {
@@ -128,137 +117,6 @@ function hashSeed(text) {
   return h >>> 0 || 20261119;
 }
 
-function parseTimeSeconds(raw) {
-  if (typeof raw !== 'string') return null;
-  const s = raw.trim();
-  if (!s || /^(no\s*time|pen|yc|rc|dnf|dns|dq)/i.test(s)) return null;
-  if (s.includes(':')) {
-    const parts = s.split(':');
-    const mins = Number(parts[0]);
-    const secs = Number(parts[1]);
-    return Number.isFinite(mins) && Number.isFinite(secs) ? mins * 60 + secs : null;
-  }
-  const n = Number(s);
-  return Number.isFinite(n) && n > 0 ? n : null;
-}
-
-function parseLiveRoundContext(roundLabel, roundEnum) {
-  const lbl = String(roundLabel || '');
-  const isRep = /^rep\./i.test(lbl) || lbl.toLowerCase().includes('repechage');
-  const lower = lbl.toLowerCase();
-  let rnd = roundEnum || 'heats';
-  let tier = 1;
-  if (lower.includes('final') && !lower.includes('quarter') && !lower.includes('semi')) {
-    rnd = 'final';
-    tier = 5;
-  } else if (lower.includes('semifinal')) {
-    rnd = 'semifinal';
-    tier = 3;
-  } else if (lower.includes('quarterfinal')) {
-    rnd = 'quarterfinal';
-    tier = 2;
-  } else if (lower.includes('prelim')) {
-    rnd = 'preliminaries';
-    tier = 0;
-  }
-  const session_type = isRep ? 'REPECHAGE' : rnd === 'preliminaries' || rnd === 'heats' ? 'PRELIM' : 'MAIN';
-  return { session_type, round: rnd, round_tier: tier };
-}
-
-function normalizeLiveQualification(qualRaw, sessionType, round) {
-  if (!qualRaw) return { qual_type: round === 'final' ? null : 'OUT', qual_target: null };
-  const q = String(qualRaw).trim();
-  if (q === 'p') return { qual_type: 'p', qual_target: null };
-  if (q === 'Q' || q === 'QA') return { qual_type: 'Q', qual_target: round === 'semifinal' && sessionType === 'MAIN' ? 'FA' : 'NEXT' };
-  if (q === 'q' || q === 'qA') return { qual_type: 'q', qual_target: round === 'semifinal' && sessionType === 'MAIN' ? 'FA' : 'NEXT' };
-  if (q === 'QB' || q === 'qB') return { qual_type: q, qual_target: 'FB' };
-  if (q.toUpperCase().startsWith('ADV')) {
-    const u = q.toUpperCase();
-    return { qual_type: 'ADV', qual_target: u === 'ADVB' ? 'FB' : u === 'ADVA' ? 'FA' : 'NEXT' };
-  }
-  return { qual_type: 'OUT', qual_target: null };
-}
-
-function liveAthleteId(p, state) {
-  const oid = p.official_skater_id;
-  return state.crosswalk?.[p.athlete_id] ||
-    (Number.isInteger(oid) && oid > 0 ? state.official_ids?.[oid] || `skr-${oid}` : null) ||
-    state.name_lookup?.[athlete(p)] || p.athlete_id;
-}
-
-function normalizeLiveHeatRows(heat, station, state, season) {
-  const { session_type, round, round_tier } = parseLiveRoundContext(heat.round_label, heat.round);
-  const activeCount = (heat.participants || []).filter((p) => p.result !== 'DNS').length;
-  const startUtc = heat.source_start || (heat.local_date ? `${heat.local_date}T00:00:00Z` : null);
-  const city = station.city_en || station.city || station.id;
-
-  const rows = (heat.participants || []).map((p) => {
-    const cid = liveAthleteId(p, state);
-    const time_s = parseTimeSeconds(p.result);
-    const { qual_type, qual_target } = normalizeLiveQualification(p.qualification, session_type, round);
-    let status = 'NO_TIME';
-    if (p.result === 'DNS') status = 'DNS';
-    else if (p.penalty?.code === 'YC') status = 'YC';
-    else if (p.penalty?.code === 'RC') status = 'RC';
-    else if (p.penalty || p.result === 'PEN' || p.result === 'DQ') status = 'PEN';
-    else if (p.result === 'DNF') status = 'DNF';
-    else if (qual_type === 'ADV') status = 'ADV';
-    else if (time_s != null) status = 'OK';
-
-    const openingSplit =
-      typeof p.opening_split_seconds === 'number'
-        ? p.opening_split_seconds
-        : openingSplitsMap[`${heat.id}/${p.athlete_id}`] ?? null;
-
-    return {
-      athlete_id: cid,
-      raw_athlete_id: p.athlete_id,
-      name: p.name_latin || p.name,
-      country: p.country,
-      starting_position: Number.isInteger(p.starting_position) && p.starting_position > 0 ? p.starting_position : null,
-      heat_size: activeCount || (heat.participants || []).length,
-      rank: Number.isInteger(p.rank) && p.rank > 0 ? p.rank : null,
-      time_s,
-      status,
-      is_incident: status === 'PEN' || status === 'YC' || status === 'RC' || status === 'DNF',
-      incident_type: status === 'DNF' ? 'DNF' : status === 'PEN' || status === 'YC' || status === 'RC' ? 'PEN' : null,
-      qual_type,
-      qual_target,
-      is_repechage_qualifier: false,
-      opening_split_s: openingSplit,
-      lap_times_s: null,
-      last_four_seconds: p.last_four_seconds ?? null,
-      season,
-      city,
-      gender: heat.gender,
-      distance_m: heat.distance_m,
-      session_type,
-      round,
-      round_tier,
-      round_key: heat.round_key,
-      local_date: heat.local_date || (startUtc ? startUtc.slice(0, 10) : ''),
-      start_time_utc: startUtc,
-      heat_id: heat.id,
-      heat_number: heat.heat_number ?? 0,
-    };
-  });
-
-  return { rows, session_type, round, round_tier, startUtc, city };
-}
-
-function parseQualificationRule(codeStr) {
-  const m = /^(\d+)Q(?:\+(\d+)q)?/.exec(String(codeStr || '').trim());
-  if (!m) return { code: codeStr || null, big_q: 0, small_q_planned: 0, small_q_from_place: 0 };
-  const big_q = Number(m[1]);
-  const small_q_planned = m[2] ? Number(m[2]) : 0;
-  return {
-    code: m[0],
-    big_q,
-    small_q_planned,
-    small_q_from_place: small_q_planned > 0 ? big_q + 1 : 0,
-  };
-}
-
 function finalAFieldSize(sets, roundKey) {
   if (!/\/final\/[B-]$/.test(roundKey)) return null;
   const key = roundKey.slice(0, -1) + 'A';
@@ -269,7 +127,7 @@ function finalAFieldSize(sets, roundKey) {
   return null;
 }
 
-async function reportV2({ optional, calendar, stations, sets, gender, distance, roundKey, selected, hasForecast, stats, china, state }) {
+async function reportV2({ optional, calendar, stations, sets, gender, distance, roundKey, selected, hasForecast, stats, china, state, today, variant, slotModel, supplement }) {
   const season = calendar.season || '2026/27';
   const pendingItems = selected.filter(hasForecast);
   const completedInRound = selected.filter(
@@ -298,8 +156,11 @@ async function reportV2({ optional, calendar, stations, sets, gender, distance, 
     .sort()[0] || null;
   const throughTs = state.through_timestamp_utc || '';
 
-  const incrementalHeats = [];
-  for (const [i, set] of sets.entries()) {
+  const slot = pendingItems.length && variant !== 'v2' ? await slotContext({
+    stations, sets, optional, state, selected, roundKey, season, today, model: slotModel, supplement,
+  }) : null;
+  const incrementalHeats = slot?.past ?? [];
+  if (!slot) for (const [i, set] of sets.entries()) {
     const station = stations[i];
     for (const heat of set.items || []) {
       if (heat.evidence !== 'official_results' || heat.result_status?.toLowerCase() !== 'official') continue;
@@ -319,11 +180,24 @@ async function reportV2({ optional, calendar, stations, sets, gender, distance, 
     const snapshot = await optional('/data/quota_roster/debut/' + station.id + '.json');
     return [station.id, snapshot?.as_of_date < station.date_start ? snapshot.ratings : null];
   })));
-  const useForm = /\/main\/.*\/(?:quarterfinal|semifinal)\//.test(roundKey) && [500, 1000, 1500].includes(distance);
+  const useForm = !slot && /\/main\/.*\/(?:quarterfinal|semifinal)\//.test(roundKey) && [500, 1000, 1500].includes(distance);
   const stationHeats = [];
   const roundStart = selected.map(({ heat }) => heat.source_start || heat.local_date).filter(Boolean).sort()[0];
-  for (const { heat, station } of incrementalHeats) {
-    const { rows } = normalizeLiveHeatRows(heat, station, state, season);
+  if (slot) stats.clear();
+  const repQualIds = new Set();
+  for (const { heat, station, ts } of incrementalHeats) {
+    const { rows } = normalizeLiveHeatRows(slot ? { ...heat, source_start: ts } : heat, station, state, season);
+    if (slot) {
+      slot.collect(heat, station, ts, rows);
+      if (heat.distance_m === distance) recordStats(stats, heat);
+    }
+    if (station.id === firstStation?.id && heat.distance_m === distance) {
+      for (const r of rows) {
+        if (r.session_type === 'REPECHAGE' && r.round === 'semifinal' && ['Q', 'q', 'ADV'].includes(r.qual_type)) {
+          repQualIds.add(r.athlete_id);
+        }
+      }
+    }
     const active = rows.filter((r) => r.status !== 'DNS');
     if (active.length < 2) continue;
 
@@ -348,14 +222,15 @@ async function reportV2({ optional, calendar, stations, sets, gender, distance, 
       recordCleanHeatH2H(incH2HMap, active);
     }
   }
+  const slotHistory = slot?.prepare();
 
   // Parse qualification rule from verified station schedule if available.
   const form = previousRoundForm(stationHeats, distance);
   if (form.size) scaledTheta.push(advanceFormWeight[distance]);
   let qRule = { code: null, big_q: 0, small_q_planned: 0, small_q_from_place: 0 };
   if (firstStation) {
-    const schedule = await optional('/data/' + firstStation.id + '.json');
-    const ruleCode = schedule?.entries?.find((e) => e.round_key === roundKey)?.qualification?.code;
+    const schedule = slot ? null : await optional('/data/' + firstStation.id + '.json');
+    const ruleCode = (slot?.entry ?? schedule?.entries?.find((e) => e.round_key === roundKey))?.qualification?.code;
     if (ruleCode) qRule = parseQualificationRule(ruleCode);
   }
 
@@ -392,23 +267,6 @@ async function reportV2({ optional, calendar, stations, sets, gender, distance, 
     });
   }
 
-  // Track Repechage qualifiers from earlier Rep. Semifinal rounds of the SAME event/discipline if visible in sets.
-  const repQualIds = new Set();
-  for (const [i, set] of sets.entries()) {
-    if (stations[i].id !== firstStation?.id) continue;
-    for (const h of set.items || []) {
-      if (h.distance_m !== distance) continue;
-      if (/^rep\.\s*semi/i.test(String(h.round_label || ''))) {
-        for (const p of h.participants || []) {
-          if (p.qualification === 'Q' || p.qualification === 'q' || String(p.qualification || '').startsWith('ADV')) {
-            const cid = liveAthleteId(p, state);
-            repQualIds.add(cid);
-          }
-        }
-      }
-    }
-  }
-
   // Build completedHeats & pending heat feature bundles for simulateRound.
   const completedSet = new Set(completedInRound.map((x) => x.heat.id));
   const completedHeatsInput = [];
@@ -417,7 +275,8 @@ async function reportV2({ optional, calendar, stations, sets, gender, distance, 
 
   for (const item of selected) {
     const { heat, station } = item;
-    const { rows } = normalizeLiveHeatRows(heat, station, state, season);
+    const pending = slot && hasForecast(item) ? { ...heat, source_start: slot.start } : heat;
+    const { rows } = normalizeLiveHeatRows(pending, station, state, season);
     const active = rows.filter((r) => r.status !== 'DNS');
     for (const r of active) {
       if (r.session_type === 'MAIN' && repQualIds.has(r.athlete_id)) r.is_repechage_qualifier = true;
@@ -452,12 +311,15 @@ async function reportV2({ optional, calendar, stations, sets, gender, distance, 
     if (form.size) {
       withinHeatForm(active, form).forEach((value, i) => features[i].push(value));
     }
-    const scores = scoreHeatFeatures(features, scaledTheta);
+    const adjusted = slot && slotScores(active, {
+      number: heat.heat_number, count: selected.length, group: heat.group,
+    }, slotHistory, slot.checkpoint);
+    const scores = adjusted?.scores ?? scoreHeatFeatures(features, scaledTheta);
     const activeWithMu = active.map((r, idx) => ({ ...r, mu_tilde: features[idx][0] }));
     const incProbs = incidentModel.predictHeat(activeWithMu);
     const heatPace = paceTracker.predictHeatPace(active, scores);
 
-    pendingMeta.set(heat.id, { active, features, scores, heatPace });
+    pendingMeta.set(heat.id, { active, features: adjusted?.features ?? features, scores, heatPace });
     mcHeatsInput.push({
       id: heat.id,
       big_q: qRule.big_q,
@@ -488,6 +350,7 @@ async function reportV2({ optional, calendar, stations, sets, gender, distance, 
     },
     {
       iterations: 4000,
+      exactPlaces: !!slot,
       seed: hashSeed(`${roundKey}:${gender}:${distance}`),
       includeWhatIfClean: true,
     }
@@ -543,7 +406,7 @@ async function reportV2({ optional, calendar, stations, sets, gender, distance, 
       })),
       features: meta.features,
       scores: meta.scores,
-      scaledTheta,
+      scaledTheta: slot ? new Array(8).fill(1) : scaledTheta,
       mcHeat: mcH,
       h2hStore: state.h2h,
       h2hOverlay: incH2HMap,
@@ -595,13 +458,14 @@ function individualHeats(set, gender) {
   if (!index) {
     index = new Map();
     for (const heat of set.items) {
-      if (heat.format !== 'individual') continue;
-      if (!index.has(heat.gender)) index.set(heat.gender, []);
-      index.get(heat.gender).push(heat);
+      if (heat.format !== 'individual' && heat.format !== 'relay') continue;
+      const key = heat.format === 'relay' ? 'relay' : heat.gender;
+      if (!index.has(key)) index.set(key, []);
+      index.get(key).push(heat);
     }
     genderIndexes.set(set, index);
   }
-  return { items: index.get(gender) ?? [] };
+  return { items: index.get(gender) ?? [], relays: index.get('relay') ?? [] };
 }
 
 export async function loadForecastData(read, optional, today) {
@@ -617,7 +481,17 @@ export function report(env, gender, distance, roundKey, today = new Date().toISO
     .then(data => forecastRound(data, gender, distance, roundKey));
 }
 
-export async function forecastRound({ calendar, state, stations, sets: snapshots, read, optional, today }, gender, distance, roundKey) {
+function recordStats(stats, heat) {
+  for (const p of heat.participants.filter((p) => p.result !== 'DNS')) {
+    const id = athlete(p);
+    const row = stats.get(id) || { name: p.name, country: p.country, starts: 0, wins: 0 };
+    row.starts++;
+    if (p.rank === 1 && !p.penalty) row.wins++;
+    stats.set(id, row);
+  }
+}
+
+export async function forecastRound({ calendar, state, stations, sets: snapshots, read, optional, today, variant, slotModel, supplement }, gender, distance, roundKey) {
   const sets = snapshots.map(set => individualHeats(set, gender));
   const { china, standings } = chinaResults(gender, distance);
   const stats = new Map(),
@@ -631,13 +505,7 @@ export async function forecastRound({ calendar, state, stations, sets: snapshots
       if (heat.evidence !== 'official_results' || heat.result_status?.toLowerCase() !== 'official')
         continue;
       finished.push(heat);
-      for (const p of heat.participants.filter((p) => p.result !== 'DNS')) {
-        const id = athlete(p);
-        const row = stats.get(id) || { name: p.name, country: p.country, starts: 0, wins: 0 };
-        row.starts++;
-        if (p.rank === 1 && !p.penalty) row.wins++;
-        stats.set(id, row);
-      }
+      recordStats(stats, heat);
     }
   }
   const hasForecast = ({ station, heat }) =>
@@ -659,6 +527,7 @@ export async function forecastRound({ calendar, state, stations, sets: snapshots
       stats,
       china,
       state,
+      today, variant, slotModel, supplement,
     });
   }
 
@@ -758,11 +627,62 @@ async function signingKey(secret) {
   );
 }
 
+// A new draw can arrive between builds. Reuse only the last fallback
+// calculation per asset binding, rechecking every source it actually read
+// (including previously missing optional assets) before returning it.
+const lastFallback = new WeakMap();
+
 export async function roundForecast(env, preparedRounds, gender, distance, roundKey, now = Date.now()) {
   const today = new Date(now).toISOString().slice(0, 10);
   const key = JSON.stringify([gender, distance, roundKey]);
   const prepared = preparedRounds?.day === today ? preparedRounds.rounds[key] : null;
-  return prepared ?? await report(env, gender, distance, roundKey);
+  if (prepared) return prepared;
+  const cached = lastFallback.get(env.ASSETS);
+  const inputs = new Map(), reads = new Map();
+  // Keep raw text for this one request. A warm hit avoids parsing and
+  // re-serializing several MB of historical data on every Worker call.
+  async function source(path) {
+    if (inputs.has(path)) return inputs.get(path);
+    let text = null;
+    try {
+      const response = await env.ASSETS.fetch(new URL(path, 'https://assets.local'));
+      if (response?.ok) {
+        // Some asset bindings expose only a decoded JSON response.
+        text = typeof response.text === 'function' ?
+          await response.text() : JSON.stringify(await response.json());
+      }
+    } catch {
+      // Missing optional files are checked again on the next request.
+    }
+    inputs.set(path, text);
+    return text;
+  }
+  if (cached?.today === today && cached.key === key) {
+    await Promise.all([...cached.inputs.keys()].map(source));
+    if ([...inputs].every(([path, bytes]) => cached.inputs.get(path) === bytes)) return cached.groups;
+    // A new calendar may also remove a station. Only keep dependencies of
+    // the new forecast, not everything read by a previous calendar.
+  }
+  function optional(path) {
+    if (!reads.has(path)) reads.set(path, source(path).then(text => {
+      try {
+        return text === null ? null : JSON.parse(text);
+      } catch {
+        return null;
+      }
+    }));
+    return reads.get(path);
+  }
+  const read = async path => {
+    const value = await optional(path);
+    if (value == null) throw new Error('Missing race data');
+    return value;
+  };
+  const data = await loadForecastData(read, optional, today);
+  const groups = await forecastRound(data, gender, distance, roundKey);
+  for (const path of inputs.keys()) if (!reads.has(path)) inputs.delete(path);
+  lastFallback.set(env.ASSETS, { today, key, inputs, groups });
+  return groups;
 }
 
 export async function privateAnalysis(request, env, preparedRounds) {
