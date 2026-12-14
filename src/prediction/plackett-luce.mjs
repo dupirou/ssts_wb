@@ -144,3 +144,48 @@ export function predictHeat(scores, bigQ = 0) {
   const expectedPlace = expectedPlaces(weights);
   return { weights, pFirst, pBigQ, expectedPlace };
 }
+
+// Each skater first survives independently, then the finishers are drawn
+// without replacement. A state is the set of skaters still eligible for
+// the next place. Paths to the same set can be merged, including paths
+// starting with different incidents. O(places * n * 2^n) for small fields.
+export function finishDistribution(scores, incident, places) {
+  const n = scores.length;
+  if (!n || n > 12 || n !== incident.length || !Number.isInteger(places) || places < 1 ||
+      incident.some(p => !Number.isFinite(p) || p < 0 || p > 1)) {
+    throw new RangeError('Invalid heat for exact finish probabilities');
+  }
+  const weights = scoresToWeights(scores);
+  const size = 1 << n;
+  const total = new Float64Array(size);
+  let mass = new Float64Array(size);
+  mass[0] = 1;
+  for (let i = 0; i < n; i++) {
+    const bit = 1 << i;
+    for (let mask = 0; mask < bit; mask++) {
+      total[mask | bit] = total[mask] + weights[i];
+      mass[mask | bit] = mass[mask] * (1 - incident[i]);
+      mass[mask] *= incident[i];
+    }
+  }
+  const ranked = scores.map(() => Array(Math.min(n, places)).fill(0));
+  const anyFinisher = 1 - mass[0];
+  for (let place = 0; place < Math.min(n, places); place++) {
+    const next = new Float64Array(size);
+    for (let mask = 1; mask < size; mask++) {
+      if (!mass[mask]) continue;
+      for (let remaining = mask; remaining; remaining &= remaining - 1) {
+        const bit = remaining & -remaining;
+        const i = 31 - Math.clz32(bit);
+        const probability = mass[mask] * (weights[i] / total[mask]);
+        ranked[i][place] += probability;
+        next[mask ^ bit] += probability;
+      }
+    }
+    mass = next;
+  }
+  // Like the simulation, expected place is conditional on finishing.
+  const expected = weights.map((wi, i) => weights.reduce((rank, wj, j) =>
+    rank + (i === j ? 0 : (1 - incident[j]) * wj / (wi + wj)), 1));
+  return { ranked, expected, anyFinisher };
+}
