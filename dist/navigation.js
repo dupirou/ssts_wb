@@ -42,6 +42,7 @@
       };
     if (path === '/results/compare')
       return { page: 'results', section: 'results', view: 'compare' };
+    if (path === '/athletes/wu-dajing') return { page: 'career', section: 'athletes' };
     const section = sections.find((s) => s.href.replace(/\/$/, '') === path);
     if (section) return { page: section.id, section: section.id };
     const event = path.match(/^\/events\/(\d{4}-\d{2})\/([a-z0-9-]+)$/);

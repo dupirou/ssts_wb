@@ -115,6 +115,13 @@
         country.value = params.get('country');
       if (['women', 'men'].includes(params.get('gender'))) sex.value = params.get('gender');
       const count = h('p', { class: 'directory-count faint', role: 'status' });
+      // A retired skater's archive is separate from the current season's roster and count.
+      const career = h(
+        'a',
+        { class: 'directory-career', href: '/athletes/wu-dajing/' },
+        h('span', {}, '生涯档案', h('strong', { text: '武大靖' })),
+        h('span', { text: '三届冬奥会 · 分项成绩与逐轮分析 →' })
+      );
       const list = h('ul', { class: 'directory-grid' });
       const numberOf = (p) =>
         Number.isInteger(p.helmet_number) && p.helmet_number > 0
@@ -122,6 +129,12 @@
           : Number.POSITIVE_INFINITY;
       const draw = () => {
         const query = q.value.trim().toLocaleLowerCase();
+        career.hidden =
+          !['all', 'CHN'].includes(country.value) ||
+          !['all', 'men'].includes(sex.value) ||
+          !query
+            .split(/\s+/)
+            .every((token) => '武大靖 wu dajing wudajing dajingwu chn 中国 主教练'.includes(token));
         const people = index.items
           .filter(
             (p) =>
@@ -196,7 +209,7 @@
             )
           )
         );
-        if (!people.length)
+        if (!people.length && career.hidden)
           list.append(h('li', { class: 'panel empty-state', text: '没有符合条件的运动员' }));
       };
       const update = () => {
@@ -367,6 +380,7 @@
         header(h, '运动员', calendar.season),
         penaltySlot,
         form,
+        career,
         index.items.some((p) => p.season_rankings?.length)
           ? h(
               'div',

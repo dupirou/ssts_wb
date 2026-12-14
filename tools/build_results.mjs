@@ -1,10 +1,12 @@
 /* Compile browser projections with the exact same pure model used by every results page. */
 import {readFile,writeFile,mkdir,rm} from 'node:fs/promises';
 import {resolve} from 'node:path';
+import {buildCareer} from './build_career.mjs';
 import '../web/results-model.js';
 const model = globalThis.SSTS.resultsModel;
 const out = resolve(process.argv[2] || 'dist');
 const catalog = JSON.parse(await readFile(resolve(out,'data/results.json'),'utf8'));
+await buildCareer(out, catalog);
 const target = resolve(out,'data/results');
 await rm(target,{recursive:true,force:true});
 await mkdir(resolve(target,'events'),{recursive:true});

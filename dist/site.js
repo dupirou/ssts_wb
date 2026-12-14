@@ -168,6 +168,7 @@
       };
     if (path === '/results/compare')
       return { page: 'results', section: 'results', view: 'compare' };
+    if (path === '/athletes/wu-dajing') return { page: 'career', section: 'athletes' };
     const section = sections.find((s) => s.href.replace(/\/$/, '') === path);
     if (section) return { page: section.id, section: section.id };
     const event = path.match(/^\/events\/(\d{4}-\d{2})\/([a-z0-9-]+)$/);
@@ -348,6 +349,13 @@
         country.value = params.get('country');
       if (['women', 'men'].includes(params.get('gender'))) sex.value = params.get('gender');
       const count = h('p', { class: 'directory-count faint', role: 'status' });
+      // A retired skater's archive is separate from the current season's roster and count.
+      const career = h(
+        'a',
+        { class: 'directory-career', href: '/athletes/wu-dajing/' },
+        h('span', {}, '生涯档案', h('strong', { text: '武大靖' })),
+        h('span', { text: '三届冬奥会 · 分项成绩与逐轮分析 →' })
+      );
       const list = h('ul', { class: 'directory-grid' });
       const numberOf = (p) =>
         Number.isInteger(p.helmet_number) && p.helmet_number > 0
@@ -355,6 +363,12 @@
           : Number.POSITIVE_INFINITY;
       const draw = () => {
         const query = q.value.trim().toLocaleLowerCase();
+        career.hidden =
+          !['all', 'CHN'].includes(country.value) ||
+          !['all', 'men'].includes(sex.value) ||
+          !query
+            .split(/\s+/)
+            .every((token) => '武大靖 wu dajing wudajing dajingwu chn 中国 主教练'.includes(token));
         const people = index.items
           .filter(
             (p) =>
@@ -429,7 +443,7 @@
             )
           )
         );
-        if (!people.length)
+        if (!people.length && career.hidden)
           list.append(h('li', { class: 'panel empty-state', text: '没有符合条件的运动员' }));
       };
       const update = () => {
@@ -600,6 +614,7 @@
         header(h, '运动员', calendar.season),
         penaltySlot,
         form,
+        career,
         index.items.some((p) => p.season_rankings?.length)
           ? h(
               'div',
@@ -3606,7 +3621,10 @@
     resultIndex?.catch(() => {});
     const quotaData = rosterPage ? fetchData('quota_roster/quotas_2026_27.json') : null;
     quotaData?.catch(() => {});
-    const calendar = resultsPage || rosterPage ? null : await fetchData('calendar.json');
+    const calendar =
+      resultsPage || rosterPage || route.page === 'career'
+        ? null
+        : await fetchData('calendar.json');
     calendarSeason = calendar?.season;
     const requested = route.page === 'event' ? route.event : null;
     const detailFor = (st) =>
@@ -3667,6 +3685,13 @@
         return fetchData(file);
       });
       await window.SSTS.results.render(context, null, route);
+    } else if (route.page === 'career') {
+      document.title = '武大靖 · 运动员生涯｜短道速滑';
+      // Offline navigation may have restored another route's cached shell.
+      if (!document.querySelector('link[href="/career.css"]'))
+        document.head.append(h('link', { rel: 'stylesheet', href: '/career.css' }));
+      await loadModule('career', '/career-page.js', '运动员生涯');
+      await window.SSTS.career.render(context);
     } else if (route.page === 'athletes') {
       document.title = '运动员｜短道速滑';
       await window.SSTS.portal.athletes(context, calendar);

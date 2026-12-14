@@ -2952,7 +2952,10 @@
     resultIndex?.catch(() => {});
     const quotaData = rosterPage ? fetchData('quota_roster/quotas_2026_27.json') : null;
     quotaData?.catch(() => {});
-    const calendar = resultsPage || rosterPage ? null : await fetchData('calendar.json');
+    const calendar =
+      resultsPage || rosterPage || route.page === 'career'
+        ? null
+        : await fetchData('calendar.json');
     calendarSeason = calendar?.season;
     const requested = route.page === 'event' ? route.event : null;
     const detailFor = (st) =>
@@ -3013,6 +3016,13 @@
         return fetchData(file);
       });
       await window.SSTS.results.render(context, null, route);
+    } else if (route.page === 'career') {
+      document.title = '武大靖 · 运动员生涯｜短道速滑';
+      // Offline navigation may have restored another route's cached shell.
+      if (!document.querySelector('link[href="/career.css"]'))
+        document.head.append(h('link', { rel: 'stylesheet', href: '/career.css' }));
+      await loadModule('career', '/career-page.js', '运动员生涯');
+      await window.SSTS.career.render(context);
     } else if (route.page === 'athletes') {
       document.title = '运动员｜短道速滑';
       await window.SSTS.portal.athletes(context, calendar);

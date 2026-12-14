@@ -6784,3 +6784,28 @@ td.time {
     margin-left: 0;
   }
 }
+
+/* Athlete career. Only the directory link shares the current-season list. */
+.directory-career {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  margin-top: 14px;
+  padding: 13px 16px;
+  gap: 6px 14px;
+  color: var(--accent-text);
+  background: rgb(var(--cyan-rgb) / 0.06);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  font-size: 0.86rem;
+  text-decoration: none;
+}
+.directory-career strong {
+  margin-left: 14px;
+  font-size: 1rem;
+  color: var(--text);
+}
+.directory-career:hover {
+  border-color: var(--accent);
+}
