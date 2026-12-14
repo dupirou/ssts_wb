@@ -3,8 +3,8 @@ import test from 'node:test';
 
 import { forecastRound, roundForecast } from '../src/private-analysis.mjs';
 import { readAsset, requiredAsset } from '../tools/forecast-data.mjs';
-import { seasonRounds, scoreRound, startList } from '../tools/prediction/replay.mjs';
-import { paired, summary } from '../tools/prediction/report.mjs';
+import { replayInputs, seasonRounds, scoreRound, startList } from '../tools/prediction/replay.mjs';
+import { paired, reliability, summary } from '../tools/prediction/report.mjs';
 import parameters from '../src/prediction/slot-parameters.mjs';
 
 const key = '2026-10-31/main/men/500/quarterfinal/-';
@@ -144,4 +144,43 @@ test('a new meet uses the completed Beijing fit and keeps direct and medal proba
       assert.ok(Math.abs(p - reversed.get(id)) < 1e-12);
     }
   }
+});
+
+test('season ablations retain the current draw, earlier heats here and the original published seat count', async () => {
+  const older = { id: 'previous' }, station = { id: 'this-meet' };
+  const schedule = { entries: [{ round_key: 'today', qualification: { code: '3Q' } }, { round_key: 'other' }] };
+  const sets = [{ items: ['previous'] }, { items: ['earlier', 'draw'] }];
+  const context = { sets, stations: [older, station], optional: async () => schedule };
+  const round = { station, key: 'today', rule: '3Q', context };
+  const planned = new Map([['today', '2Q']]);
+  for (const resetHistory of [true, false]) {
+    const variant = replayInputs(round, { resetHistory, publishedRules: planned });
+    assert.equal(variant.rule, '2Q');
+    assert.deepEqual(variant.context.sets, resetHistory ? sets.slice(-1) : sets);
+    assert.deepEqual(variant.context.stations, resetHistory ? [station] : [older, station]);
+    const revised = await variant.context.optional('/data/this-meet.json');
+    assert.equal(revised.entries[0].qualification.code, '2Q');
+    assert.equal(revised.entries[1], schedule.entries[1]);
+    assert.equal(await variant.context.optional('/data/previous.json'), schedule);
+  }
+  assert.deepEqual(replayInputs(round), round);
+  assert.equal(schedule.entries[0].qualification.code, '3Q');
+  assert.equal(context.sets.length, 2);
+});
+
+test('expected hit bands use picks alone, and sorting by total probability still scores only direct Q', () => {
+  const high = { k: 1, hits: 0, rows: [
+    { p: 0.8, pSmall: 0.02, y: false, pick: 1 }, { p: 0.2, pSmall: 0.7, y: true, pick: 0 },
+  ] };
+  const low = { k: 2, hits: 2, rows: [
+    { p: 0.9, y: true, pick: 1 }, { p: 0.5, y: true, pick: 1 }, { p: 0.4, y: false, pick: 0 },
+  ] };
+  const bands = reliability([high,low]);
+  assert.deepEqual(bands.atLeast80, { heats: 1, slots: 1, hits: 0, accuracy: 0, expectedRate: .8 });
+  assert.deepEqual(bands.below80, { heats: 1, slots: 2, hits: 2, accuracy: 1, expectedRate: .7 });
+  const result = summary([high,low], {});
+  assert.equal(result.direct.hits, 2);
+  assert.equal(result.direct.slots, 3);
+  assert.equal(result.auxiliary.directHitsByTotalProbability, 3);
+  assert.equal(result.reliability.podium.below80.accuracy, null);
 });

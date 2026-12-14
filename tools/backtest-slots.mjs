@@ -4,14 +4,14 @@ import { parseArgs } from 'node:util';
 import { requiredAsset } from './forecast-data.mjs';
 import { auditDraws } from './prediction/draws.mjs';
 import { replay } from './prediction/replay.mjs';
-import { comparison } from './prediction/report.mjs';
+import { comparison, reportScores } from './prediction/report.mjs';
 import { train } from './prediction/train.mjs';
 import { checkpointBefore } from '../src/prediction/slot-context.mjs';
 import parameters from '../src/prediction/slot-parameters.mjs';
 
 const { values } = parseArgs({ options: {
   until: { type: 'string', default: '2026-12-06' },
-  'audit-draws': { type: 'boolean' },
+  'audit-draws': { type: 'boolean' }, 'season-check': { type: 'boolean' },
   'keep-dns': { type: 'boolean' }, 'no-supplement': { type: 'boolean' },
   json: { type: 'boolean' }, details: { type: 'boolean' },
 } });
@@ -39,6 +39,17 @@ if (values['audit-draws']) {
   scores.draws = await auditDraws({ ...options, details: values.details, baseline, current: candidate,
     candidate: { supplement, slotModel }, state });
 }
+if (values['season-check']) {
+  const fixed = { ...slotModel, checkpoints: slotModel.checkpoints.slice(0, 1) };
+  const through = fixed.checkpoints[0].through;
+  if (through !== fixed.baseThrough) throw new Error('Missing pre-season checkpoint');
+  const publishedRules = new Map((scores.draws?.rules ?? []).map(r => [r.key, r.code]));
+  scores.seasonCheck = { through };
+  for (const [name, resetHistory] of [['stationOnly', true], ['fixedFit', false]]) {
+    const variant = await replay({ ...options, publishedRules, resetHistory, context: { supplement, slotModel: fixed } });
+    scores.seasonCheck[name] = reportScores(variant, state);
+  }
+}
 if (values.details) scores.heats = { baseline, candidate };
 
 if (values.json || values.details) {
@@ -65,6 +76,18 @@ if (values.json || values.details) {
     row('verifiedEvaluation', v2.evaluation, current.evaluation);
   }
   console.table(rows);
+  if (scores.seasonCheck) {
+    const cases = [];
+    const { stationOnly, fixedFit } = scores.seasonCheck;
+    for (const scope of ['overall', 'evaluation']) {
+      for (const [history, model] of Object.entries({ stationOnly, fixedFit, updated: primary.current })) {
+        const data = model[scope];
+        if (data.all.slots) cases.push({ scope, history, direct: show(data.direct), podium: show(data.podium),
+          chinaHits: data.china.direct.hits, chinaPicked: data.china.direct.picked });
+      }
+    }
+    console.table(cases);
+  }
   const china = [];
   for (const scope of ['overall', 'evaluation']) {
     for (const [model, data] of [['V2', primary.v2], ['current', primary.current]]) {

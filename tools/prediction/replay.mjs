@@ -111,10 +111,32 @@ export function scoreRound({ station, key, rule, results }, forecasts) {
   return scores;
 }
 
+// The season ablation varies only the pre-meet evidence. Keep this station's
+// official results and give every variant the same published K as the main run.
+export function replayInputs(round, { resetHistory, publishedRules } = {}) {
+  const { context, station, key } = round;
+  const rule = publishedRules?.get(key) ?? round.rule;
+  const inputs = { ...context };
+  if (resetHistory) {
+    inputs.stations = [station];
+    inputs.sets = context.sets.slice(-1);
+  }
+  if (rule !== round.rule) {
+    inputs.optional = async path => {
+      const data = await context.optional(path);
+      if (path !== '/data/' + station.id + '.json') return data;
+      return { ...data, entries: data.entries.map(e => e.round_key !== key ? e :
+        { ...e, qualification: { ...e.qualification, code: rule } }) };
+    };
+  }
+  return { ...round, rule, context: inputs };
+}
+
 export async function replay(options = {}) {
   const scores = [];
-  for await (const round of seasonRounds(options)) {
-    if (round.results.every(h => h.round === 'final' && h.group !== 'A')) continue;
+  for await (const source of seasonRounds(options)) {
+    if (source.results.every(h => h.round === 'final' && h.group !== 'A')) continue;
+    const round = replayInputs(source, options);
     const { gender, distance_m } = round.results[0];
     const forecasts = await forecastRound({ ...round.context, ...options.context }, gender, distance_m, round.key);
     scores.push(...scoreRound(round, forecasts));

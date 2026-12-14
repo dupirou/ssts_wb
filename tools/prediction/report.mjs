@@ -1,5 +1,5 @@
 import { liveAthleteId } from '../../src/prediction/live-heat.mjs';
-import { summarize, skaterMetrics } from './metrics.mjs';
+import { summarize, skaterMetrics, slotShares } from './metrics.mjs';
 
 const sum = (a, fn) => a.reduce((s, v) => s + fn(v), 0);
 function by(heats, key, analyze) {
@@ -31,6 +31,12 @@ function auxiliary(heats) {
   const rows = heats.flatMap(h => h.rows);
   const planned = Object.values(by(heats, h => h.key, group => group[0].smallQ)).reduce((a, b) => a + b, 0);
   return {
+    // Sensitivity to sorting on the UI's total-advancement chip. Score
+    // against the very same direct Q labels even when a time slot exists.
+    directHitsByTotalProbability: sum(heats, h => {
+      const picks = slotShares(h.rows.map(p => Math.min(1, p.p + (p.pSmall ?? 0))), h.k);
+      return h.rows.reduce((hits, p, i) => hits + Number(p.y) * picks[i], 0);
+    }),
     plannedSmallQ: planned, actualSmallQ: sum(rows, p => Number(p.q)),
     pickedSmallQHits: sum(rows, p => p.q ? p.qPick ?? 0 : 0),
     advancedByReferee: sum(rows, p => Number(p.adv)),
@@ -40,6 +46,23 @@ function auxiliary(heats) {
   };
 }
 
+// The expected fraction of seats hit is the mean marginal probability
+// of the K picks, irrespective of dependence. Never filter the main scores.
+export function reliability(heats) {
+  const groups = { atLeast80: [], below80: [] };
+  for (const h of heats) {
+    const expected = sum(h.rows, p => p.pick * p.p);
+    groups[expected >= 0.8 * h.k ? 'atLeast80' : 'below80'].push({ ...h, expected });
+  }
+  const result = {};
+  for (const [name, group] of Object.entries(groups)) {
+    const { hits, slots, accuracy } = summarize(group);
+    result[name] = { heats: group.length, hits, slots, accuracy,
+      expectedRate: slots ? sum(group, h => h.expected) / slots : null };
+  }
+  return result;
+}
+
 export function summary(heats, state) {
   const q = heats.filter(h => !h.final), finals = heats.filter(h => h.final);
   return {
@@ -47,6 +70,7 @@ export function summary(heats, state) {
     medalOrder: [0, 1, 2].map(i => sum(finals, h => h.orderedHits[i])),
     china: { direct: china(q, state), podium: china(finals, state) },
     auxiliary: auxiliary(q),
+    reliability: { direct: reliability(q), podium: reliability(finals) },
     byK: by(q, h => h.k, summarize),
     byRound: by(q, h => h.session + '/' + h.round, summarize),
     byEvent: by(heats, h => h.gender + '/' + h.distance, g => ({
