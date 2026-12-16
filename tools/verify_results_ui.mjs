@@ -5,6 +5,7 @@ import {readFile,writeFile,mkdir,stat} from 'node:fs/promises';
 import {resolve,extname,join} from 'node:path';
 import assert from 'node:assert/strict';
 import '../web/results-model.js';
+import {verifyProfiles} from './verify_profiles_ui.mjs';
 const model=globalThis.SSTS.resultsModel;
 const resultIndex=JSON.parse(await readFile(resolve('dist/data/results/index.json'),'utf8'));
 const searchIndex=JSON.parse(await readFile(resolve('dist/data/results/search.json'),'utf8'));
@@ -67,6 +68,8 @@ async function measure(origin,path,width,label,screenshot){
   report.metrics.push({label,path,width,ready_ms:Math.round(median('ready_ms')),nodes:median('nodes'),rows:median('rows'),data_bytes:median('data_bytes'),script_bytes:median('script_bytes'),requests:values[0].data_requests});
 }
 try{
+  if(await verifyProfiles(pageAt,current.origin,resultIndex,out))
+    report.checks.push({name:'Athlete details, comparison, responsive layout and offline reload',passed:true});
   // Extend the same server/browser acceptance harness to the non-results routes.
   for(const width of [320,390,430,768,1024,1440]){
     // Freeze the race-day preview for layout checks; after the event ends there

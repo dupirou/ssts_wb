@@ -21,8 +21,12 @@
       if (k === 'class') el.className = v;
       else if (k === 'text') el.textContent = String(v);
       else if (k === 'dataset') Object.assign(el.dataset, v);
-      else if (k === 'style') Object.assign(el.style, v);
-      else if (k.startsWith('on')) el.addEventListener(k.slice(2), v);
+      else if (k === 'style') {
+        for (const [name, value] of Object.entries(v)) {
+          if (name.startsWith('--')) el.style.setProperty(name, value);
+          else el.style[name] = value;
+        }
+      } else if (k.startsWith('on')) el.addEventListener(k.slice(2), v);
       else el.setAttribute(k, v === true ? '' : String(v));
     }
   }
@@ -46,6 +50,25 @@
     );
     if (values.some(([id]) => id === value)) el.value = value;
     return el;
+  }
+  // Free-text lookup affects display only. The compiler joins results by ID.
+  function athleteMatches(p, text) {
+    const normal = (s) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+    const words = normal(text.trim()).split(/\s+/).filter(Boolean);
+    if (!words.length) return true;
+    const names = [p.name, p.name_latin, ...(p.aliases || [])].filter(Boolean).map(normal);
+    const tokens = [...names, normal(p.country || ''), p.country === 'CHN' ? '中国' : ''];
+    for (const name of names) {
+      const parts = name.split(/[\s-]+/);
+      if (parts.length > 1) {
+        tokens.push(parts.join(''), parts.at(-1) + parts.slice(0, -1).join(''));
+      }
+    }
+    return words.every((word) =>
+      /^#?\d+$/.test(word)
+        ? Number(word.replace('#', '')) === p.helmet_number
+        : tokens.some((s) => s.includes(word))
+    );
   }
   function writeFilters(controls, path) {
     const url = new URL(location.href);
@@ -115,6 +138,7 @@
     append,
     fill,
     select,
+    athleteMatches,
     writeFilters,
     tableScroll,
     findFocus,

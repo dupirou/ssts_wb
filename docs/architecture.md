@@ -19,6 +19,7 @@
 | `/results/cycles/<cycle_id>/` | 一个周期的逐季表现与项目成绩 |
 | `/results/compare/` | 两个或三个赛事、赛季或周期的并排比较 |
 | `/athletes/` | 本赛季运动员目录与已公布排名 |
+| `/athletes/<ath-id>/` | [个人档案、逐轮成绩与选手对比](profiles.md) |
 
 全站导航固定为首页、赛事、成绩、运动员。周期包含四个赛季，赛季包含具体赛事；“本赛季／历史”是查询条件，不重复建立栏目。`/?station=...`、`/history/`、`?view=history` 保留兼容。
 
@@ -42,6 +43,8 @@
 | `data/` 与 Python 同步脚本 | 校验并保存官方快照、身份与来源证据；复用 `tools/isu_transport.py` 请求和解析入口 |
 | `tools/history_data.py` | 合并历史与当季成绩，保留原始证据 |
 | `web/results-model.js` | 构建和页面共用的纯统计规则 |
+| `tools/build_profiles.mjs`、`web/profile-model.js` | 运动员数据投影、分圈校验、同项参照和个人统计 |
+| `web/profile.js`、`web/profile.css` | 个人页与对比交互，按路由加载 |
 | `tools/build_results.mjs` | 轻量目录、检索索引、赛季摘要、赛事明细 |
 | `web/results-store.js` | 按文件缓存、请求去重、并发限制、失败重试 |
 | `web/results.js` | 列表、回顾、共享统计表和原始成绩展开 |

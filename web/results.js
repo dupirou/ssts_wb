@@ -161,7 +161,20 @@
           )
         )
       );
-      const name = (r) => (r.format === 'relay' ? '中国队' : people[r.athlete_id]?.name || r.name);
+      const resultName = (r, season) => {
+        const text = r.format === 'relay' ? '中国队' : people[r.athlete_id]?.name || r.name;
+        const id = r.format === 'individual' && index.profiles?.[r.athlete_id];
+        const href =
+          id === 'wu-dajing'
+            ? '/athletes/wu-dajing/?distance=' +
+              r.distance_m +
+              '&season=' +
+              encodeURIComponent(season)
+            : id && site.navigation.profileHref(id, r.distance_m, season);
+        return href
+          ? h('a', { href, class: 'result-name profile-name', text })
+          : h('span', { class: 'result-name', text });
+      };
       const label = (r) =>
         ({ women: '女子', men: '男子', mixed: '混合' })[r.gender] +
         ' ' +
@@ -445,7 +458,7 @@
                 'tr',
                 { class: 'result-row' },
                 h('td', { text: label(r) }),
-                h('td', {}, h('span', { class: 'result-name', text: name(r) }), lineup(r)),
+                h('td', {}, resultName(r, e.season), lineup(r)),
                 h(
                   'td',
                   { class: 'result-place' },

@@ -34,9 +34,11 @@ BUNDLES = {
     'results-page.js': ('results-model.js', 'results-store.js', 'results-compare.js', 'results.js'),
     'round-detail.js': ('round-detail.js',),
     'roster-page.js': ('roster.js',),
+    'career-page.js': ('career.js',),
+    'profile-page.js': ('profile-model.js', 'profile.js'),
 }
 SCRIPTS = tuple(name for scripts in BUNDLES.values() for name in scripts)
-SHELL_FILES = ('index.html', *BUNDLES, 'site.css', 'manifest.webmanifest')
+SHELL_FILES = ('index.html', *BUNDLES, 'site.css', 'career.css', 'profile.css', 'manifest.webmanifest')
 # Initial engineering assumptions only, not calibrated ISU data (min, max minutes / heat).
 HEAT_DURATIONS = {
     ('I', 500): (2.5, 4.0),
@@ -265,6 +267,10 @@ def page_titles(config, results_index):
     pages = {
         'events': (f'{season} 赛事｜短道速滑', None),
         'athletes': ('运动员｜短道速滑', f'{season} 赛季短道速滑世巡赛运动员名单、头盔号与单项排名。'),
+        'athletes/wu-dajing': (
+            '武大靖 · 运动员生涯｜短道速滑',
+            '武大靖三届冬奥会成绩、分项奖牌、赛季走势、逐轮计时与同组交手记录。',
+        ),
         'roster': ('阵容｜短道速滑', f'{season} 赛季短道速滑 ISU 名额核算与中国队动态阵容预测。'),
     }
     prefix = 'events/' + season.replace('/', '-') + '/'
@@ -448,6 +454,8 @@ def _compile(now, out, prior, source_log):
             ';\n'.join((ROOT / 'web' / name).read_text(encoding='utf-8') for name in scripts), encoding='utf-8'
         )
     shutil.copyfile(ROOT / 'web/site.css', out / 'site.css')
+    shutil.copyfile(ROOT / 'web/career.css', out / 'career.css')
+    shutil.copyfile(ROOT / 'web/profile.css', out / 'profile.css')
     shutil.copyfile(ROOT / 'web/_headers', out / '_headers')
     shutil.copytree(ROOT / 'web/icons', out / 'icons', dirs_exist_ok=True)
     # The service worker cache name follows the published shell, so a new release replaces the old cache.
@@ -519,6 +527,7 @@ def _compile(now, out, prior, source_log):
             'results/compare',
             'history',
             'athletes',
+            'athletes/wu-dajing',
             'roster',
         ]
         + ['results/events/' + event['id'] for event in results_index['events']]
@@ -534,6 +543,20 @@ def _compile(now, out, prior, source_log):
         ]
     )
     titles, results_title = page_titles(config, results_index)
+    directory = json.loads((out / 'data/athletes.json').read_text(encoding='utf-8'))
+    profiles = {}
+    for athlete in directory['items'] + directory['results_only']:
+        athlete_id = athlete['id']
+        if not re.fullmatch(r'ath-[a-f0-9]{20}', athlete_id):
+            raise ValueError('Invalid athlete profile ID')
+        path = 'athletes/' + athlete_id
+        profiles[path] = athlete_id
+        name = athlete['name']
+        titles[path] = (
+            f'{name} · 运动员档案｜短道速滑',
+            f'{name}（{athlete["country"]}）的短道速滑单项成绩、分圈用时与同组交手记录。',
+        )
+    page_paths.extend(profiles)
     for page_path in page_paths:
         page_dir = out / page_path
         page_dir.mkdir(parents=True, exist_ok=True)
@@ -544,6 +567,20 @@ def _compile(now, out, prior, source_log):
             page_html = page_html.replace(
                 '<script defer src="/site.js"></script>',
                 '<link rel="preload" href="/results-page.js" as="script">\n<script defer src="/site.js"></script>',
+            )
+        elif page_path in profiles:
+            page_html = page_html.replace(
+                '<script defer src="/site.js"></script>',
+                '<link rel="stylesheet" href="/profile.css">\n'
+                '<link rel="preload" href="/profile-page.js" as="script">\n'
+                f'<link rel="preload" href="/data/profiles/{profiles[page_path]}.json" as="fetch" crossorigin>\n'
+                '<script defer src="/site.js"></script>',
+            )
+        elif page_path == 'athletes/wu-dajing':
+            page_html = page_html.replace(
+                '<script defer src="/site.js"></script>',
+                '<link rel="stylesheet" href="/career.css">\n'
+                '<link rel="preload" href="/career-page.js" as="script">\n<script defer src="/site.js"></script>',
             )
         elif page_path == 'roster':
             page_html = page_html.replace(

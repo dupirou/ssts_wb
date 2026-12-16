@@ -6784,3 +6784,56 @@ td.time {
     margin-left: 0;
   }
 }
+
+/* Athlete career. Only the directory link shares the current-season list. */
+.directory-career {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  margin-top: 14px;
+  padding: 13px 16px;
+  gap: 6px 14px;
+  color: var(--accent-text);
+  background: rgb(var(--cyan-rgb) / 0.06);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  font-size: 0.86rem;
+  text-decoration: none;
+}
+.directory-career strong {
+  margin-left: 14px;
+  font-size: 1rem;
+  color: var(--text);
+}
+.directory-career:hover {
+  border-color: var(--accent);
+}
+
+/* Deep links stay within the original roster and heat layouts. */
+.directory-card {
+  height: 100%;
+  text-decoration: none;
+  transition:
+    border-color 0.15s,
+    background-color 0.15s;
+}
+.directory-card:is(:hover, :focus-visible) {
+  border-color: var(--accent);
+  background: linear-gradient(120deg, var(--hero-a), var(--surface-hi));
+}
+.directory-arrow {
+  display: inline-block;
+  margin-left: 9px;
+  color: var(--sel-fg);
+  font: 650 1.12rem/0.75 var(--num);
+}
+.profile-name {
+  text-decoration: underline;
+  text-decoration-color: var(--sel-border);
+  text-underline-offset: 3px;
+}
+.profile-name:hover {
+  color: var(--sel-fg);
+  text-decoration-color: currentColor;
+}

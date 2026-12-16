@@ -836,7 +836,7 @@
                   h(
                     'b',
                     { class: 'athlete-name' },
-                    p.name,
+                    window.SSTS.navigation.profileName(p),
                     h('small', { class: 'athlete-events', text: gender[p.gender] || '' })
                   ),
                   h(
@@ -895,7 +895,7 @@
               : h(
                   'b',
                   { class: 'athlete-name' },
-                  p.name,
+                  window.SSTS.navigation.profileName(p),
                   h('small', {
                     class: 'athlete-events',
                     text: [gender[p.gender], p.distances && p.distances.join('/') + 'm']
@@ -2952,7 +2952,10 @@
     resultIndex?.catch(() => {});
     const quotaData = rosterPage ? fetchData('quota_roster/quotas_2026_27.json') : null;
     quotaData?.catch(() => {});
-    const calendar = resultsPage || rosterPage ? null : await fetchData('calendar.json');
+    const calendar =
+      resultsPage || rosterPage || route.page === 'career' || route.page === 'profile'
+        ? null
+        : await fetchData('calendar.json');
     calendarSeason = calendar?.season;
     const requested = route.page === 'event' ? route.event : null;
     const detailFor = (st) =>
@@ -3013,6 +3016,18 @@
         return fetchData(file);
       });
       await window.SSTS.results.render(context, null, route);
+    } else if (route.page === 'profile') {
+      if (!document.querySelector('link[href="/profile.css"]'))
+        document.head.append(h('link', { rel: 'stylesheet', href: '/profile.css' }));
+      await loadModule('profile', '/profile-page.js', '运动员档案');
+      await window.SSTS.profile.render(context, route.id);
+    } else if (route.page === 'career') {
+      document.title = '武大靖 · 运动员生涯｜短道速滑';
+      // Offline navigation may have restored another route's cached shell.
+      if (!document.querySelector('link[href="/career.css"]'))
+        document.head.append(h('link', { rel: 'stylesheet', href: '/career.css' }));
+      await loadModule('career', '/career-page.js', '运动员生涯');
+      await window.SSTS.career.render(context);
     } else if (route.page === 'athletes') {
       document.title = '运动员｜短道速滑';
       await window.SSTS.portal.athletes(context, calendar);
@@ -3044,7 +3059,9 @@
       'p',
       { class: 'offline-note', role: 'status', hidden: navigator.onLine !== false },
       h('span', { class: 'upd-dot', 'aria-hidden': 'true' }),
-      '当前离线，显示的是上次联网时保存的赛程'
+      route.section === 'athletes'
+        ? '当前离线，显示上次保存的运动员数据'
+        : '当前离线，显示的是上次联网时保存的赛程'
     );
     root.prepend(offline);
     addEventListener('online', () => {

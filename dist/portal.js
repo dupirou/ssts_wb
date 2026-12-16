@@ -80,6 +80,7 @@
     try {
       const penalties = fetchData('penalties/index.json').catch(() => null);
       const index = await fetchData('athletes.json');
+      const directory = [...index.items, ...(index.results_only || [])];
       const form = h('form', {
         class: 'directory-tools',
         role: 'search',
@@ -88,7 +89,7 @@
       const q = h('input', {
         type: 'search',
         name: 'q',
-        placeholder: '姓名或国家代码',
+        placeholder: '姓名、头盔号或国家代码',
         'aria-label': '搜索运动员',
         autocomplete: 'off'
       });
@@ -96,7 +97,7 @@
         'select',
         { name: 'country', 'aria-label': '运动员国家或地区' },
         h('option', { value: 'all', text: '全部国家 / 地区' }),
-        [...new Set(index.items.map((p) => p.country))]
+        [...new Set(directory.map((p) => p.country))]
           .sort()
           .map((c) => h('option', { value: c, text: c }))
       );
@@ -115,6 +116,13 @@
         country.value = params.get('country');
       if (['women', 'men'].includes(params.get('gender'))) sex.value = params.get('gender');
       const count = h('p', { class: 'directory-count faint', role: 'status' });
+      // A retired skater's archive is separate from the current season's roster and count.
+      const career = h(
+        'a',
+        { class: 'directory-career', href: '/athletes/wu-dajing/' },
+        h('span', {}, '生涯档案', h('strong', { text: '武大靖' })),
+        h('span', { text: '三届冬奥会 · 分项成绩与逐轮分析 →' })
+      );
       const list = h('ul', { class: 'directory-grid' });
       const numberOf = (p) =>
         Number.isInteger(p.helmet_number) && p.helmet_number > 0
@@ -122,20 +130,18 @@
           : Number.POSITIVE_INFINITY;
       const draw = () => {
         const query = q.value.trim().toLocaleLowerCase();
-        const people = index.items
+        career.hidden =
+          !['all', 'CHN'].includes(country.value) ||
+          !['all', 'men'].includes(sex.value) ||
+          !query
+            .split(/\s+/)
+            .every((token) => '武大靖 wu dajing wudajing dajingwu chn 中国 主教练'.includes(token));
+        const people = directory
           .filter(
             (p) =>
               (country.value === 'all' || p.country === country.value) &&
               (sex.value === 'all' || p.gender === sex.value) &&
-              (!query ||
-                query
-                  .split(/\s+/)
-                  .every((token) =>
-                    [p.name, p.name_latin, p.country, ...(p.aliases || [])]
-                      .join(' ')
-                      .toLocaleLowerCase()
-                      .includes(token)
-                  ))
+              site.ui.athleteMatches(p, query)
           )
           .sort((a, b) => {
             const first = numberOf(a);
@@ -148,55 +154,68 @@
                   a.id.localeCompare(b.id)
               : first - second;
           });
-        count.textContent = '显示 ' + people.length + ' 人 · 共 ' + index.items.length + ' 人';
+        count.textContent = '显示 ' + people.length + ' 人 · 共 ' + directory.length + ' 人';
         list.replaceChildren(
           ...people.map((p) =>
             h(
               'li',
-              { class: 'panel directory-card' },
+              {},
               h(
-                'div',
-                { class: 'directory-identity' },
-                Number.isInteger(p.helmet_number) && p.helmet_number > 0
-                  ? h('span', {
-                      class: 'directory-helmet num',
-                      'aria-label': '赛季头盔号 ' + p.helmet_number,
-                      text: String(p.helmet_number)
-                    })
-                  : null,
-                h('span', {
-                  class: p.country === 'CHN' ? 'athlete-china' : 'athlete-nation',
-                  text: p.country
-                }),
-                h('h2', { text: p.name }),
-                h('small', { class: 'faint', text: p.gender === 'women' ? '女子' : '男子' })
-              ),
-              p.season_rankings?.length
-                ? h(
-                    'section',
-                    { class: 'directory-rankings', 'aria-label': '单项排名' },
-                    h(
-                      'dl',
-                      {},
-                      p.season_rankings.map((r) =>
-                        h(
-                          'div',
-                          {},
-                          h('dt', { text: r.distance_m + 'm' }),
-                          h('dd', {
-                            class: 'num',
-                            'aria-label': '第 ' + r.rank + ' 名',
-                            text: r.rank + '名'
-                          })
+                'a',
+                {
+                  class: 'panel directory-card',
+                  href: p.id ? site.navigation.profileHref(p.id) : null,
+                  'aria-label': p.name + ' · ' + p.country + ' · 查看档案'
+                },
+                h(
+                  'div',
+                  { class: 'directory-identity' },
+                  Number.isInteger(p.helmet_number) && p.helmet_number > 0
+                    ? h('span', {
+                        class: 'directory-helmet num',
+                        'aria-label': '赛季头盔号 ' + p.helmet_number,
+                        text: String(p.helmet_number)
+                      })
+                    : null,
+                  h('span', {
+                    class: p.country === 'CHN' ? 'athlete-china' : 'athlete-nation',
+                    text: p.country
+                  }),
+                  h('h2', { text: p.name }),
+                  h(
+                    'small',
+                    { class: 'faint' },
+                    p.gender === 'women' ? '女子' : '男子',
+                    h('span', { class: 'directory-arrow', 'aria-hidden': 'true', text: '›' })
+                  )
+                ),
+                p.season_rankings?.length
+                  ? h(
+                      'section',
+                      { class: 'directory-rankings', 'aria-label': '单项排名' },
+                      h(
+                        'dl',
+                        {},
+                        p.season_rankings.map((r) =>
+                          h(
+                            'div',
+                            {},
+                            h('dt', { text: r.distance_m + 'm' }),
+                            h('dd', {
+                              class: 'num',
+                              'aria-label': '第 ' + r.rank + ' 名',
+                              text: r.rank + '名'
+                            })
+                          )
                         )
                       )
                     )
-                  )
-                : null
+                  : null
+              )
             )
           )
         );
-        if (!people.length)
+        if (!people.length && career.hidden)
           list.append(h('li', { class: 'panel empty-state', text: '没有符合条件的运动员' }));
       };
       const update = () => {
@@ -214,7 +233,7 @@
         h(
           'label',
           { class: 'directory-search' },
-          h('span', { class: 'sr-only', text: '姓名或国家代码' }),
+          h('span', { class: 'sr-only', text: '姓名、头盔号或国家代码' }),
           q
         ),
         country,
@@ -367,6 +386,7 @@
         header(h, '运动员', calendar.season),
         penaltySlot,
         form,
+        career,
         index.items.some((p) => p.season_rankings?.length)
           ? h(
               'div',
