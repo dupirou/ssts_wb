@@ -202,4 +202,5 @@ export async function buildCareer(out, catalog) {
   const target = resolve(out, 'data/careers');
   await mkdir(target, { recursive: true });
   await writeFile(resolve(target, 'wu-dajing.json'), JSON.stringify(projection) + '\n');
+  return projection.athlete.id;
 }

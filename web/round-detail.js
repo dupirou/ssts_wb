@@ -773,7 +773,12 @@
               h(
                 'div',
                 { class: 'result-identity' },
-                h('div', { class: 'result-name-row' }, h('b', { text: p.name }), metrics),
+                h(
+                  'div',
+                  { class: 'result-name-row' },
+                  h('b', {}, window.SSTS.navigation.profileName(p, heat.distance_m)),
+                  metrics
+                ),
                 h(
                   'div',
                   { class: 'result-meta-row' },

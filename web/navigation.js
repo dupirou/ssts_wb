@@ -43,11 +43,42 @@
     if (path === '/results/compare')
       return { page: 'results', section: 'results', view: 'compare' };
     if (path === '/athletes/wu-dajing') return { page: 'career', section: 'athletes' };
+    const skater = path.match(/^\/athletes\/(ath-[a-f0-9]{20})$/);
+    if (skater) return { page: 'profile', section: 'athletes', id: skater[1] };
     const section = sections.find((s) => s.href.replace(/\/$/, '') === path);
     if (section) return { page: section.id, section: section.id };
     const event = path.match(/^\/events\/(\d{4}-\d{2})\/([a-z0-9-]+)$/);
     if (event) return { page: 'event', section: 'events', season: event[1], event: event[2] };
     return { page: 'not-found', section: null };
+  }
+  const validProfile = (id) => /^ath-[a-f0-9]{20}$/.test(id);
+  function profileHref(id, meters, season) {
+    if (!validProfile(id)) return null;
+    const path = '/athletes/' + id + '/';
+    if (![500, 1000, 1500].includes(meters)) return path;
+    const year = /^(all|\d{4}\/\d{2})$/.test(season) ? '&season=' + season.replace('/', '-') : '';
+    return path + '?distance=' + meters + year;
+  }
+  // Some event rosters and classifications use different IDs. Enhance only
+  // names with a published destination. Rendering never waits for this file.
+  let links;
+  function profileName(person, meters) {
+    const { h, requestJSON } = site.ui;
+    if (!validProfile(person.athlete_id)) return person.name;
+    const label = h('span', { text: person.name });
+    links ??= requestJSON('/data/profile-links.json').catch(() => {
+      links = null;
+      return null;
+    });
+    links.then((map) => {
+      if (!label.isConnected) return;
+      const href = profileHref(map?.[person.athlete_id], meters);
+      if (href)
+        label.replaceWith(
+          h('a', { href, class: 'profile-name', text: person.name, title: '查看运动员档案' })
+        );
+    });
+    return label;
   }
   function eventHref(id, season) {
     return (
@@ -98,6 +129,8 @@
   site.navigation = {
     sections,
     resolve,
+    profileHref,
+    profileName,
     eventHref,
     roundLocation,
     roundHref,

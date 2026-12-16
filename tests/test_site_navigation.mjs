@@ -235,12 +235,13 @@ test('the athlete directory filters real roster data, tolerates name order, and 
   assert.doesNotMatch(d.querySelector('.directory-card').textContent, /Kun LI/);
   assert.equal(d.querySelector('.directory-helmet').textContent, '67');
   assert.doesNotMatch(d.querySelector('.directory-card').textContent, /头盔号|#/);
-  assert.equal(d.querySelector('.directory-card a'), null);
+  assert.ok(d.querySelector('.directory-card').matches('a[aria-label*="查看档案"]'));
   assert.doesNotMatch(d.querySelector('.directory-card').textContent, /报名/);
   // ISU updates WCD standings after each station; the card must agree
   // with the currently published season index, not a frozen Vancouver rank.
   const currentDirectory = JSON.parse(await file('dist/data/athletes.json'));
   const kun = currentDirectory.items.find(p => p.name_latin === 'Kun LI');
+  assert.equal(d.querySelector('.directory-card').getAttribute('href'), '/athletes/' + kun.id + '/');
   assert.ok(kun?.season_rankings?.length);
   assert.equal(
     d.querySelector('.directory-rankings').textContent,
@@ -290,7 +291,7 @@ test('athlete cards sort by numeric helmet number, then names, with one ranking 
   // The roster grows as the next station publishes entries; compare against
   // the current generated index instead of freezing Vancouver's 12 skaters.
   const index = JSON.parse(await file('dist/data/athletes.json'));
-  const expected = index.items.filter(p => p.country === 'CHN');
+  const expected = [...index.items, ...index.results_only].filter(p => p.country === 'CHN');
   assert.equal(chinese.length, expected.length);
   assert.deepEqual(
     chinese.map(card => card.querySelector('.directory-identity h2').textContent).sort(),

@@ -21,8 +21,12 @@
       if (k === 'class') el.className = v;
       else if (k === 'text') el.textContent = String(v);
       else if (k === 'dataset') Object.assign(el.dataset, v);
-      else if (k === 'style') Object.assign(el.style, v);
-      else if (k.startsWith('on')) el.addEventListener(k.slice(2), v);
+      else if (k === 'style') {
+        for (const [name, value] of Object.entries(v)) {
+          if (name.startsWith('--')) el.style.setProperty(name, value);
+          else el.style[name] = value;
+        }
+      } else if (k.startsWith('on')) el.addEventListener(k.slice(2), v);
       else el.setAttribute(k, v === true ? '' : String(v));
     }
   }
@@ -46,6 +50,25 @@
     );
     if (values.some(([id]) => id === value)) el.value = value;
     return el;
+  }
+  // Free-text lookup affects display only. The compiler joins results by ID.
+  function athleteMatches(p, text) {
+    const normal = (s) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+    const words = normal(text.trim()).split(/\s+/).filter(Boolean);
+    if (!words.length) return true;
+    const names = [p.name, p.name_latin, ...(p.aliases || [])].filter(Boolean).map(normal);
+    const tokens = [...names, normal(p.country || ''), p.country === 'CHN' ? '中国' : ''];
+    for (const name of names) {
+      const parts = name.split(/[\s-]+/);
+      if (parts.length > 1) {
+        tokens.push(parts.join(''), parts.at(-1) + parts.slice(0, -1).join(''));
+      }
+    }
+    return words.every((word) =>
+      /^#?\d+$/.test(word)
+        ? Number(word.replace('#', '')) === p.helmet_number
+        : tokens.some((s) => s.includes(word))
+    );
   }
   function writeFilters(controls, path) {
     const url = new URL(location.href);
@@ -115,6 +138,7 @@
     append,
     fill,
     select,
+    athleteMatches,
     writeFilters,
     tableScroll,
     findFocus,
@@ -169,11 +193,42 @@
     if (path === '/results/compare')
       return { page: 'results', section: 'results', view: 'compare' };
     if (path === '/athletes/wu-dajing') return { page: 'career', section: 'athletes' };
+    const skater = path.match(/^\/athletes\/(ath-[a-f0-9]{20})$/);
+    if (skater) return { page: 'profile', section: 'athletes', id: skater[1] };
     const section = sections.find((s) => s.href.replace(/\/$/, '') === path);
     if (section) return { page: section.id, section: section.id };
     const event = path.match(/^\/events\/(\d{4}-\d{2})\/([a-z0-9-]+)$/);
     if (event) return { page: 'event', section: 'events', season: event[1], event: event[2] };
     return { page: 'not-found', section: null };
+  }
+  const validProfile = (id) => /^ath-[a-f0-9]{20}$/.test(id);
+  function profileHref(id, meters, season) {
+    if (!validProfile(id)) return null;
+    const path = '/athletes/' + id + '/';
+    if (![500, 1000, 1500].includes(meters)) return path;
+    const year = /^(all|\d{4}\/\d{2})$/.test(season) ? '&season=' + season.replace('/', '-') : '';
+    return path + '?distance=' + meters + year;
+  }
+  // Some event rosters and classifications use different IDs. Enhance only
+  // names with a published destination. Rendering never waits for this file.
+  let links;
+  function profileName(person, meters) {
+    const { h, requestJSON } = site.ui;
+    if (!validProfile(person.athlete_id)) return person.name;
+    const label = h('span', { text: person.name });
+    links ??= requestJSON('/data/profile-links.json').catch(() => {
+      links = null;
+      return null;
+    });
+    links.then((map) => {
+      if (!label.isConnected) return;
+      const href = profileHref(map?.[person.athlete_id], meters);
+      if (href)
+        label.replaceWith(
+          h('a', { href, class: 'profile-name', text: person.name, title: '查看运动员档案' })
+        );
+    });
+    return label;
   }
   function eventHref(id, season) {
     return (
@@ -224,6 +279,8 @@
   site.navigation = {
     sections,
     resolve,
+    profileHref,
+    profileName,
     eventHref,
     roundLocation,
     roundHref,
@@ -314,6 +371,7 @@
     try {
       const penalties = fetchData('penalties/index.json').catch(() => null);
       const index = await fetchData('athletes.json');
+      const directory = [...index.items, ...(index.results_only || [])];
       const form = h('form', {
         class: 'directory-tools',
         role: 'search',
@@ -322,7 +380,7 @@
       const q = h('input', {
         type: 'search',
         name: 'q',
-        placeholder: '姓名或国家代码',
+        placeholder: '姓名、头盔号或国家代码',
         'aria-label': '搜索运动员',
         autocomplete: 'off'
       });
@@ -330,7 +388,7 @@
         'select',
         { name: 'country', 'aria-label': '运动员国家或地区' },
         h('option', { value: 'all', text: '全部国家 / 地区' }),
-        [...new Set(index.items.map((p) => p.country))]
+        [...new Set(directory.map((p) => p.country))]
           .sort()
           .map((c) => h('option', { value: c, text: c }))
       );
@@ -369,20 +427,12 @@
           !query
             .split(/\s+/)
             .every((token) => '武大靖 wu dajing wudajing dajingwu chn 中国 主教练'.includes(token));
-        const people = index.items
+        const people = directory
           .filter(
             (p) =>
               (country.value === 'all' || p.country === country.value) &&
               (sex.value === 'all' || p.gender === sex.value) &&
-              (!query ||
-                query
-                  .split(/\s+/)
-                  .every((token) =>
-                    [p.name, p.name_latin, p.country, ...(p.aliases || [])]
-                      .join(' ')
-                      .toLocaleLowerCase()
-                      .includes(token)
-                  ))
+              site.ui.athleteMatches(p, query)
           )
           .sort((a, b) => {
             const first = numberOf(a);
@@ -395,51 +445,64 @@
                   a.id.localeCompare(b.id)
               : first - second;
           });
-        count.textContent = '显示 ' + people.length + ' 人 · 共 ' + index.items.length + ' 人';
+        count.textContent = '显示 ' + people.length + ' 人 · 共 ' + directory.length + ' 人';
         list.replaceChildren(
           ...people.map((p) =>
             h(
               'li',
-              { class: 'panel directory-card' },
+              {},
               h(
-                'div',
-                { class: 'directory-identity' },
-                Number.isInteger(p.helmet_number) && p.helmet_number > 0
-                  ? h('span', {
-                      class: 'directory-helmet num',
-                      'aria-label': '赛季头盔号 ' + p.helmet_number,
-                      text: String(p.helmet_number)
-                    })
-                  : null,
-                h('span', {
-                  class: p.country === 'CHN' ? 'athlete-china' : 'athlete-nation',
-                  text: p.country
-                }),
-                h('h2', { text: p.name }),
-                h('small', { class: 'faint', text: p.gender === 'women' ? '女子' : '男子' })
-              ),
-              p.season_rankings?.length
-                ? h(
-                    'section',
-                    { class: 'directory-rankings', 'aria-label': '单项排名' },
-                    h(
-                      'dl',
-                      {},
-                      p.season_rankings.map((r) =>
-                        h(
-                          'div',
-                          {},
-                          h('dt', { text: r.distance_m + 'm' }),
-                          h('dd', {
-                            class: 'num',
-                            'aria-label': '第 ' + r.rank + ' 名',
-                            text: r.rank + '名'
-                          })
+                'a',
+                {
+                  class: 'panel directory-card',
+                  href: p.id ? site.navigation.profileHref(p.id) : null,
+                  'aria-label': p.name + ' · ' + p.country + ' · 查看档案'
+                },
+                h(
+                  'div',
+                  { class: 'directory-identity' },
+                  Number.isInteger(p.helmet_number) && p.helmet_number > 0
+                    ? h('span', {
+                        class: 'directory-helmet num',
+                        'aria-label': '赛季头盔号 ' + p.helmet_number,
+                        text: String(p.helmet_number)
+                      })
+                    : null,
+                  h('span', {
+                    class: p.country === 'CHN' ? 'athlete-china' : 'athlete-nation',
+                    text: p.country
+                  }),
+                  h('h2', { text: p.name }),
+                  h(
+                    'small',
+                    { class: 'faint' },
+                    p.gender === 'women' ? '女子' : '男子',
+                    h('span', { class: 'directory-arrow', 'aria-hidden': 'true', text: '›' })
+                  )
+                ),
+                p.season_rankings?.length
+                  ? h(
+                      'section',
+                      { class: 'directory-rankings', 'aria-label': '单项排名' },
+                      h(
+                        'dl',
+                        {},
+                        p.season_rankings.map((r) =>
+                          h(
+                            'div',
+                            {},
+                            h('dt', { text: r.distance_m + 'm' }),
+                            h('dd', {
+                              class: 'num',
+                              'aria-label': '第 ' + r.rank + ' 名',
+                              text: r.rank + '名'
+                            })
+                          )
                         )
                       )
                     )
-                  )
-                : null
+                  : null
+              )
             )
           )
         );
@@ -461,7 +524,7 @@
         h(
           'label',
           { class: 'directory-search' },
-          h('span', { class: 'sr-only', text: '姓名或国家代码' }),
+          h('span', { class: 'sr-only', text: '姓名、头盔号或国家代码' }),
           q
         ),
         country,
@@ -1505,7 +1568,7 @@
                   h(
                     'b',
                     { class: 'athlete-name' },
-                    p.name,
+                    window.SSTS.navigation.profileName(p),
                     h('small', { class: 'athlete-events', text: gender[p.gender] || '' })
                   ),
                   h(
@@ -1564,7 +1627,7 @@
               : h(
                   'b',
                   { class: 'athlete-name' },
-                  p.name,
+                  window.SSTS.navigation.profileName(p),
                   h('small', {
                     class: 'athlete-events',
                     text: [gender[p.gender], p.distances && p.distances.join('/') + 'm']
@@ -3622,7 +3685,7 @@
     const quotaData = rosterPage ? fetchData('quota_roster/quotas_2026_27.json') : null;
     quotaData?.catch(() => {});
     const calendar =
-      resultsPage || rosterPage || route.page === 'career'
+      resultsPage || rosterPage || route.page === 'career' || route.page === 'profile'
         ? null
         : await fetchData('calendar.json');
     calendarSeason = calendar?.season;
@@ -3685,6 +3748,11 @@
         return fetchData(file);
       });
       await window.SSTS.results.render(context, null, route);
+    } else if (route.page === 'profile') {
+      if (!document.querySelector('link[href="/profile.css"]'))
+        document.head.append(h('link', { rel: 'stylesheet', href: '/profile.css' }));
+      await loadModule('profile', '/profile-page.js', '运动员档案');
+      await window.SSTS.profile.render(context, route.id);
     } else if (route.page === 'career') {
       document.title = '武大靖 · 运动员生涯｜短道速滑';
       // Offline navigation may have restored another route's cached shell.
@@ -3723,7 +3791,9 @@
       'p',
       { class: 'offline-note', role: 'status', hidden: navigator.onLine !== false },
       h('span', { class: 'upd-dot', 'aria-hidden': 'true' }),
-      '当前离线，显示的是上次联网时保存的赛程'
+      route.section === 'athletes'
+        ? '当前离线，显示上次保存的运动员数据'
+        : '当前离线，显示的是上次联网时保存的赛程'
     );
     root.prepend(offline);
     addEventListener('online', () => {
