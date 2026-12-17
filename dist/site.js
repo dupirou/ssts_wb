@@ -86,16 +86,36 @@
   const findFocus = (events, phase) =>
     events.find((event) => phase(event.win) === 'live') ||
     events.find((event) => phase(event.win) === 'upcoming');
-  async function requestJSON(url, options = {}) {
+  async function readResponse(url, options, read) {
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 8000);
     try {
       const response = await fetch(url, { ...options, signal: controller.signal });
       if (!response.ok) throw new Error('数据请求失败: ' + response.status);
-      return await response.json();
+      return await read(response);
     } finally {
       clearTimeout(timeout);
     }
+  }
+  function requestJSON(url, options = {}) {
+    return readResponse(url, options, (response) => response.json());
+  }
+  // A previously cached shell can be missing this block or belong to a
+  // different athlete. Callers check both the schema and the requested ID.
+  function embeddedAthlete(doc = document) {
+    const block = doc.querySelector('script#athlete-data[type="application/json"]');
+    if (!block) return null;
+    try {
+      return JSON.parse(block.textContent);
+    } catch {
+      return null;
+    }
+  }
+  function requestAthletePage(path) {
+    return readResponse(path, {}, async (response) => {
+      const doc = new DOMParser().parseFromString(await response.text(), 'text/html');
+      return embeddedAthlete(doc);
+    });
   }
   // One event's Chinese-team recap, from the compact summary the build attaches to lists.
   const MEDALS = ['金', '银', '铜'];
@@ -143,6 +163,8 @@
     tableScroll,
     findFocus,
     requestJSON,
+    embeddedAthlete,
+    requestAthletePage,
     chinaRecap,
     icons
   };

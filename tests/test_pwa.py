@@ -21,6 +21,14 @@ def png_size(path):
 
 
 class PwaTests(unittest.TestCase):
+    def test_athlete_data_cannot_break_out_of_json_element(self):
+        payload = {'name': '</script><img src=x onerror=alert(1)> & 孙龙', 'rivals': ['<!--', '<script>']}
+        page = build.with_athlete_data('<body></body>', payload)
+        self.assertEqual(page.count('</script>'), 1)
+        self.assertNotIn('<img', page)
+        block = re.search(r'id="athlete-data">([^<]*)</script>', page)[1]
+        self.assertEqual(json.loads(block), payload)
+
     def test_static_security_headers_are_built(self):
         source = (ROOT / 'web/_headers').read_text(encoding='utf-8')
         built = (ROOT / 'dist/_headers').read_text(encoding='utf-8')

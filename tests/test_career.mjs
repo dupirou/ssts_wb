@@ -143,7 +143,8 @@ async function page(t, path) {
 test('career loads its own data only, reports comparable heats, and preserves URL filters', async (t) => {
   assert.match(html, /stylesheet" href="\/career.css/);
   const { w, one, all, change, requests } = await page(t, '/athletes/wu-dajing/?theme=light');
-  assert.deepEqual(requests, ['/career-page.js', '/data/careers/wu-dajing.json']);
+  assert.deepEqual(requests, ['/career-page.js']);
+  assert.deepEqual(JSON.parse(one('#athlete-data').textContent), data);
   assert.equal(one('body').dataset.page, 'career');
   assert.equal(one('a[aria-current="page"]').pathname, '/athletes/');
   assert.match(one('h1').textContent, /武大靖/);

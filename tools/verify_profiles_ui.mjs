@@ -16,7 +16,9 @@ export async function verifyProfiles(pageAt, origin, index, output) {
         .map((r) => new URL(r.name).pathname)
         .filter((p) => p.endsWith('.json'))
     );
-    assert.deepEqual(json, ['/data/profiles/' + sun + '.json']);
+    assert.deepEqual(json, []);
+    // A slow or filtered JSON endpoint must not block even the first visit.
+    await page.route(/\/data\/(?:profiles|careers)\//, (route) => route.abort('connectionreset'));
     for (const width of [1280, 820, 390, 320]) {
       await page.setViewportSize({ width, height: 956 });
       await page.emulateMedia({ colorScheme: width === 390 ? 'dark' : 'light' });
@@ -80,6 +82,9 @@ export async function verifyProfiles(pageAt, origin, index, output) {
     await page.locator('[data-signal="gain"]').click();
     await page.waitForSelector('.sk-sample-head');
     assert.equal(await page.locator('.sk-sample-line').count(), 7);
+    await page.goto(origin + '/athletes/wu-dajing/');
+    await page.waitForSelector('.career-row');
+    assert.match(await page.locator('h1').textContent(), /武大靖/);
     // The regular directory and results page must keep their own navigation.
     await page.goto(origin + '/athletes/?q=Sunlong');
     await page.waitForSelector('.directory-card');
@@ -131,9 +136,22 @@ export async function verifyProfiles(pageAt, origin, index, output) {
     });
     await saved.page.reload();
     await saved.page.waitForSelector('.sk-trend');
+    await saved.page.locator('.sk-compare-btn').click();
+    await saved.page.locator('dialog input').fill('张子夏');
+    await saved.page.locator('.sk-candidate').click();
+    await saved.page.waitForSelector('.sk-comparison');
+    const peer = new URL(saved.page.url()).searchParams.get('vs');
+    assert.match(peer, /^ath-[a-f0-9]{20}$/);
+    await saved.page.goto(origin + '/athletes/wu-dajing/');
+    await saved.page.waitForSelector('.career-row');
     await saved.context.setOffline(true);
-    await saved.page.reload();
+    await saved.page.goto(origin + '/athletes/' + peer + '/?distance=1000');
+    await saved.page.waitForSelector('.sk-profile');
+    assert.equal(await saved.page.locator('h1').textContent(), '张子夏');
+    await saved.page.goto(origin + url + '&vs=' + peer);
     await saved.page.waitForSelector('.sk-trend');
+    await saved.page.waitForSelector('.sk-comparison');
+    assert.equal(await saved.page.locator('h1').textContent(), '孙龙');
     await saved.page.locator('.sk-personal-best').click();
     await saved.page.waitForSelector('.sk-laps');
   } finally {

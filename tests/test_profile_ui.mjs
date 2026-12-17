@@ -21,7 +21,7 @@ const tick = async (check) => {
   assert.fail('Expected profile state did not appear');
 };
 
-async function open(t, route, failed = '') {
+async function open(t, route, { failed = '', shellData } = {}) {
   const html = await file(route.split('?')[0].slice(1) + 'index.html');
   const dom = new JSDOM(html, {
     url: 'https://skating.test' + route,
@@ -32,6 +32,8 @@ async function open(t, route, failed = '') {
   const w = dom.window;
   t.after(() => w.close());
   const one = (selector) => w.document.querySelector(selector);
+  if (shellData === null) one('#athlete-data').remove();
+  else if (shellData !== undefined) one('#athlete-data').textContent = shellData;
   const all = (selector) => [...w.document.querySelectorAll(selector)];
   const query = (key) => new URL(w.location.href).searchParams.get(key);
   const change = (selector, value, event = 'change') => {
@@ -58,7 +60,9 @@ async function open(t, route, failed = '') {
       failed = '';
       return new Response('', { status: 503 });
     }
-    return new Response(await file(pathname.slice(1)));
+    return new Response(
+      await file(pathname.slice(1) + (pathname.endsWith('/') ? 'index.html' : ''))
+    );
   };
   const head = w.document.head;
   const append = head.append.bind(head);
@@ -84,10 +88,7 @@ inSeason(
     );
     assert.match(w.document.title, /孙龙/);
     assert.match(one('.sk-back').href, /athletes\/\?q=Li&country=CHN/);
-    assert.deepEqual(
-      requests.filter((s) => s.endsWith('.json')),
-      ['/data/profiles/' + lookup('孙龙').id + '.json']
-    );
+    assert.deepEqual(requests, ['/profile-page.js']);
     assert.equal(all('link[href="/profile.css"]').length, 1);
     assert.equal(one('.sk-controls button[aria-pressed=true]').dataset.value, '1000');
     assert.match(one('.sk-personal-best').textContent, /1:24\.802/);
@@ -127,10 +128,7 @@ inSeason(
     assert.ok(one('.sk-trend').textContent.includes('历季表现'));
     one('.sk-point').click();
     assert.notEqual(one('select[name=season]').value, 'all');
-    assert.deepEqual(
-      requests.filter((s) => s.includes('/profiles/')),
-      ['/data/profiles/' + lookup('孙龙').id + '.json']
-    );
+    assert.deepEqual(requests, ['/profile-page.js']);
   }
 );
 
@@ -190,7 +188,7 @@ inSeason(
     assert.equal(query('vs'), rival.id);
     assert.match(one('.sk-versus').textContent, /孙龙.*张子夏/);
     assert.equal(all('.sk-joint-row').length, 3);
-    assert.equal(requests.filter((s) => s.includes('profiles/')).length, 2);
+    assert.deepEqual(requests, ['/profile-page.js', '/data/athletes.json', path('张子夏')]);
     const other = await open(t, w.location.pathname + w.location.search);
     await tick(() => other.one('.sk-comparison'));
     assert.equal(other.one('.sk-wins').textContent, one('.sk-wins').textContent);
@@ -224,7 +222,7 @@ inSeason(
     const { one, requests, query } = await open(
       t,
       path('李坤') + '?distance=666&season=2039&vs=..%2Fother&sample=__proto__&tab=constructor',
-      '/data/profiles'
+      { failed: '/data/profiles', shellData: null }
     );
     assert.match(one('.sk-error').textContent, /暂时无法加载/);
     one('.sk-error button').click();
@@ -240,3 +238,27 @@ inSeason(
     assert.ok(!blocked.one('.sk-comparison'));
   }
 );
+
+inSeason('a malformed or stale offline shell cannot show another athlete', async (t) => {
+  const stale = await file('data/profiles/' + lookup('张子夏').id + '.json');
+  for (const shellData of ['{', stale, '{"schema_version":2}']) {
+    const { one, requests } = await open(t, path('孙龙'), { shellData });
+    assert.equal(one('.sk-profile h1').textContent, '孙龙');
+    assert.deepEqual(requests, [
+      '/profile-page.js',
+      '/data/profiles/' + lookup('孙龙').id + '.json'
+    ]);
+  }
+});
+
+inSeason('a missing comparison document falls back to the matching JSON only', async (t) => {
+  const peer = lookup('张子夏').id;
+  const { one, requests } = await open(t, path('孙龙') + '?vs=' + peer, { failed: path('张子夏') });
+  await tick(() => one('.sk-comparison'));
+  assert.match(one('.sk-versus').textContent, /孙龙.*张子夏/);
+  assert.deepEqual(requests, [
+    '/profile-page.js',
+    path('张子夏'),
+    '/data/profiles/' + peer + '.json'
+  ]);
+});

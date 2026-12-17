@@ -769,7 +769,13 @@
     );
   }
   async function render({ root, fetchData }) {
-    const data = await fetchData('careers/wu-dajing.json');
+    const record = site.ui.embeddedAthlete?.();
+    const data =
+      record?.schema_version === 1 &&
+      record.athlete?.id === 'isu-7792' &&
+      Array.isArray(record.entries)
+        ? record
+        : await fetchData('careers/wu-dajing.json');
     const { entries } = data;
     const years = entries.map((r) => Number(r.season.slice(0, 4)));
     const first = Math.min(...years);

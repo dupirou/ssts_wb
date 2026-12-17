@@ -1641,14 +1641,9 @@
       sync();
       fill(compareSlot, el('p', 'blank', '正在读取对比数据…'));
       try {
-        const other = await ctx.fetchData('profiles/' + id + '.json');
+        const other = await loadProfile(ctx, id, true);
         if (serial !== request) return;
-        if (
-          other?.person?.id !== id ||
-          other.person.gender !== p.gender ||
-          other.schema_version !== 1
-        )
-          throw new Error('Invalid comparison');
+        if (other.person.gender !== p.gender) throw new Error('Invalid comparison');
         peerData = other;
         drawCompare();
         if (scroll) jump('.sk-compare');
@@ -1782,12 +1777,28 @@
       initialHeat && scope.rows.find((r) => heatId(r) === initialHeat && contains(r, state.sample));
     if (linked) actions.reveal(linked, state.sample);
   }
+  async function loadProfile(ctx, id, compare = false) {
+    const path = profileHref(id);
+    if (!path) throw new Error('Invalid athlete ID');
+    const valid = (d) => d?.schema_version === 1 && d.person?.id === id && Array.isArray(d.heats);
+    if (!compare) {
+      const local = site.ui.embeddedAthlete?.();
+      if (valid(local)) return local;
+    } else if (document.getElementById('athlete-data') && site.ui.requestAthletePage) {
+      // The comparison uses the same cacheable URL as a direct visit. Read
+      // only its non-executable data block; never mount the fetched markup.
+      const peer = await site.ui.requestAthletePage(path).catch(() => null);
+      if (valid(peer)) return peer;
+    }
+    // Backwards compatibility for older shells and the standalone archive.
+    const data = await ctx.fetchData('profiles/' + id + '.json');
+    if (!valid(data)) throw new Error('Invalid athlete profile');
+    return data;
+  }
   async function render(ctx, id) {
     let data;
     try {
-      data = await ctx.fetchData('profiles/' + id + '.json');
-      if (data?.schema_version !== 1 || data.person?.id !== id || !Array.isArray(data.heats))
-        throw new Error('Invalid athlete profile');
+      data = await loadProfile(ctx, id);
     } catch {
       fill(
         ctx.root,

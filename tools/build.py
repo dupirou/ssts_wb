@@ -259,6 +259,17 @@ def page_head(page_html, title, description=None):
     return re.sub(r'<title>[^<]*</title>', lambda _: card, page_html, count=1)
 
 
+def with_athlete_data(page_html, payload):
+    """Ship one public record with its page, without a second network dependency."""
+    # This is a raw-text HTML element. In particular, a name containing </script>
+    # must never be able to close it. Use JSON escapes, not HTML entities.
+    data = json.dumps(payload, ensure_ascii=False, separators=(',', ':'))
+    data = data.replace('&', r'\u0026').replace('<', r'\u003c').replace('>', r'\u003e')
+    if page_html.count('</body>') != 1:
+        raise ValueError('Expected one closing body tag for athlete data')
+    return page_html.replace('</body>', f'<script type="application/json" id="athlete-data">{data}</script>\n</body>')
+
+
 def page_titles(config, results_index):
     """Title and description for every built path; matches what the app shows after loading."""
     season = config['season']
@@ -569,18 +580,25 @@ def _compile(now, out, prior, source_log):
                 '<link rel="preload" href="/results-page.js" as="script">\n<script defer src="/site.js"></script>',
             )
         elif page_path in profiles:
+            athlete_id = profiles[page_path]
+            record = json.loads((out / 'data/profiles' / f'{athlete_id}.json').read_text(encoding='utf-8'))
+            if record['person']['id'] != athlete_id:
+                raise ValueError('Mismatched athlete page and data')
             page_html = page_html.replace(
                 '<script defer src="/site.js"></script>',
                 '<link rel="stylesheet" href="/profile.css">\n'
                 '<link rel="preload" href="/profile-page.js" as="script">\n'
-                f'<link rel="preload" href="/data/profiles/{profiles[page_path]}.json" as="fetch" crossorigin>\n'
                 '<script defer src="/site.js"></script>',
             )
+            page_html = with_athlete_data(page_html, record)
         elif page_path == 'athletes/wu-dajing':
             page_html = page_html.replace(
                 '<script defer src="/site.js"></script>',
                 '<link rel="stylesheet" href="/career.css">\n'
                 '<link rel="preload" href="/career-page.js" as="script">\n<script defer src="/site.js"></script>',
+            )
+            page_html = with_athlete_data(
+                page_html, json.loads((out / 'data/careers/wu-dajing.json').read_text(encoding='utf-8'))
             )
         elif page_path == 'roster':
             page_html = page_html.replace(

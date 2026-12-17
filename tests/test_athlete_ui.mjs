@@ -54,7 +54,7 @@ async function page({data = snapshot, fails = () => false, view = 'athletes', de
 const change = (dom, el, value) => {el.value=value;el.dispatchEvent(new dom.window.Event('change'));};
 
 test('race-day schedule and rounds refresh only while visible, and resume after returning', async t => {
-  let clock = Date.parse(schedule.entries[0].utc_start), refresh, hidden = false;
+  let clock = Date.parse(schedule.entries[0].utc_start), refresh, resumed, hidden = false;
   const dom = await page({view:'schedule', before(w) {
     w.Date.now = () => clock;
     Object.defineProperty(w.document, 'hidden', {get: () => hidden});
@@ -62,6 +62,15 @@ test('race-day schedule and rounds refresh only while visible, and resume after 
     w.setInterval = (fn, ms) => {
       if (ms === 300000) { refresh = fn; return 0; }
       return interval(fn, ms);
+    };
+    // dispatchEvent does not return promises from async listeners. Await the
+    // real refresh, including its separate schedule read, before the next tick.
+    const listen = w.document.addEventListener.bind(w.document);
+    w.document.addEventListener = (type, fn, options) => {
+      if (type === 'visibilitychange' && fn === refresh) {
+        return listen(type, event => { resumed = fn(event); }, options);
+      }
+      return listen(type, fn, options);
     };
   }});
   t.after(() => dom.window.close());
@@ -76,9 +85,8 @@ test('race-day schedule and rounds refresh only while visible, and resume after 
   assert.equal(times(), 1);
   hidden = false;
   dom.window.document.dispatchEvent(new dom.window.Event('visibilitychange'));
+  await resumed;
   await settle(dom, () => count() === 2 && times() === 2 && !dom.window.document.querySelector('[data-resource=rounds][aria-busy]'));
-  // The schedule response may resolve after the already-settled rounds response.
-  await new Promise(resolve => setTimeout(resolve, 10));
   clock += 300000;
   await refresh();
   assert.equal(count(), 3);

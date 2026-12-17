@@ -37,27 +37,43 @@ self.addEventListener('activate', (event) => {
   );
 });
 
-// Every page is the same app shell, so all navigations share one entry; other requests with a
-// query string (filtered API calls) are never stored, which keeps the cache to a fixed set of files.
+// Athlete documents contain their own results. Keep one copy per athlete,
+// independent of filters, and reuse it when comparing two skaters.
+const home = () => new URL('./', self.registration.scope).href;
 function cacheKey(request) {
-  if (request.mode === 'navigate') return new URL('./', self.registration.scope).href;
-  return new URL(request.url).search ? null : request;
+  const url = new URL(request.url);
+  const athlete = url.pathname.match(/^\/athletes\/(ath-[a-f0-9]{20}|wu-dajing)\/?$/);
+  if (athlete) return new URL('/athletes/' + athlete[1] + '/', url).href;
+  if (request.mode === 'navigate') return home();
+  return url.search ? null : request;
 }
 
 async function networkFirst(request) {
   const key = cacheKey(request);
   if (!key) return fetch(request);
-  const cache = await caches.open(CACHE);
+  const cache = await caches.open(CACHE).catch(() => null);
+  if (!cache) return fetch(request);
   const shellAsset = /\.(?:js|css)$/.test(new URL(request.url).pathname);
   const network = fetch(request, shellAsset ? { cache: 'no-cache' } : {}).then((response) => {
-    if (response.ok && response.type === 'basic') cache.put(key, response.clone());
+    if (response.ok && response.type === 'basic') cache.put(key, response.clone()).catch(() => {});
     return response;
   });
   network.catch(() => {}); // a late failure after the cache already answered is expected offline
   const slow = new Promise((resolve) => setTimeout(resolve, SLOW_MS, null));
   const first = await Promise.race([network.catch(() => null), slow]);
-  if (first) return first;
-  return (await cache.match(key)) || network;
+  if (first && first.status < 500) return first;
+  const saved = await cache.match(key);
+  if (saved) return saved;
+  try {
+    // Do not replace a slow first visit with another skater's cached shell.
+    return await network;
+  } catch (error) {
+    if (request.mode === 'navigate' && key !== home()) {
+      const shell = await cache.match(home());
+      if (shell) return shell;
+    }
+    throw error;
+  }
 }
 
 self.addEventListener('fetch', (event) => {

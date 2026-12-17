@@ -125,7 +125,11 @@ test('every directory card has a static deep link, a compact payload and resolva
     assert.equal(d.season, index.season);
     const page = await file('athletes/' + id + '/index.html');
     assert.ok(page.includes('<title>') && page.includes('运动员档案'));
-    assert.ok(page.includes('href="/data/profiles/' + id + '.json"'));
+    const block = page.match(
+      /<script type="application\/json" id="athlete-data">([^<]+)<\/script>/
+    );
+    assert.ok(block && !page.includes('/data/profiles/'), id);
+    assert.deepEqual(JSON.parse(block[1]), d, id);
     assert.ok(page.includes('href="/profile.css"') && page.includes('href="/profile-page.js"'));
     assert.ok(!page.includes('results-page.js'));
     assert.equal(new Set(d.relays.map((r) => r.key)).size, d.relays.length);

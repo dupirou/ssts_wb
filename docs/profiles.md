@@ -36,7 +36,9 @@
 
 ## 构建与核验
 
-`tools/build_profiles.mjs` 在常规构建时生成按人拆分的 JSON 与姓名链接索引。`web/profile-model.js` 供构建与浏览器共享，`web/profile.js`、`web/profile.css` 只在个人页加载。首屏只读当前运动员的数据。打开对比框才请求目录，选定对手后再读取另一份档案。构建不请求外部服务，不写入原始库或预测参数。
+`tools/build_profiles.mjs` 在常规构建时生成按人拆分的 JSON 与姓名链接索引。`web/profile-model.js` 供构建与浏览器共享，`web/profile.js`、`web/profile.css` 只在个人页加载。构建不请求外部服务，不写入原始库或预测参数。
+
+个人页和武大靖生涯页的 HTML 内各带一份只读 JSON，首屏无需再请求个人数据。打开对比框才加载目录，选定对手后只读取对方页面的数据块。离线缓存以运动员路径区分，忽略项目、赛季和对比参数。旧版页面缺少数据块，或编号、版本不符时，仍可读取独立 JSON。
 
 ```sh
 bash tools/ci_run.sh build
